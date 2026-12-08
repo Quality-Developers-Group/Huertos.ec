@@ -52,7 +52,7 @@ Los 40 Issues tienen responsable y milestone; sus cuerpos identifican dependenci
 ## Pendientes para arrancar
 
 - Emilio: publicar las HU/HUC y enlazar los Issues de construcción y QA; no rehacer historias ya preparadas.
-- Óscar: completar campos e incorporación al Project privado y comprobar accesos tras el traslado del repositorio.
+- Óscar: revisar diariamente estados y bloqueos. El Project privado ya contiene 60 tarjetas (7 iniciales, 40 actividades y 13 HU/HUC); los campos Rol y Característica ISO están creados y las etiquetas y los hitos visibles en la vista compartida. Se verificaron los cinco accesos Write.
 - Mateo: conectar SonarCloud y validar el CI del PR #43.
 - Velky: resolver el defecto ESLint #42 para que Quality gate pueda aprobarse.
 - Jorge: preparar Qase y validar los entregables de M1.
