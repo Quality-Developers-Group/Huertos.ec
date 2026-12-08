@@ -54,8 +54,12 @@ Los 40 Issues tienen responsable y milestone; sus cuerpos identifican dependenci
 - Emilio: publicar las HU/HUC y enlazar los Issues de construcción y QA; no rehacer historias ya preparadas.
 - Óscar: revisar diariamente estados y bloqueos. El Project privado ya contiene 60 tarjetas (7 iniciales, 40 actividades y 13 HU/HUC); los campos Rol y Característica ISO están creados y las etiquetas y los hitos visibles en la vista compartida. Se verificaron los cinco accesos Write.
 - Mateo: conectar SonarCloud y validar el CI del PR #43.
-- Velky: resolver el defecto ESLint #42 para que Quality gate pueda aprobarse.
+- Equipo y QA: revisar la corrección de ESLint #42 incluida en el PR #43 y verificar invitación, ingreso al gremio y clima. El análisis local ya termina sin errores ni advertencias; falta la validación funcional de estos flujos.
 - Jorge: preparar Qase y validar los entregables de M1.
 - Equipo: revisar y aprobar el PR #43 cuando todos los controles pasen.
 
 No se declara que el kickoff del 7 ocurrió ni se cierran tareas sin evidencia. El informe, video, mediciones y etiqueta v2.0 se completan en M4.
+
+## Corrección de ESLint del 8 de diciembre
+
+Se corrigió la carga asíncrona del código de invitación, se documentaron los dos casos de recuperación de datos locales al unirse, se eliminó una redirección duplicada al juego y se completaron las dependencias del clima. El análisis local termina con cero errores y cero advertencias; las cuatro pruebas existentes del frontend pasan y la compilación finaliza correctamente. Se conserva la advertencia de tamaño del bundle. No se desactivaron reglas de ESLint. QA debe comprobar también los flujos interactivos antes de cerrar #42.
