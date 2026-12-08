@@ -4,7 +4,7 @@
 **Gestor Óscar Tamayo**  
 **Inicio de preparación 1 de diciembre de 2026**
 
-Este documento organiza el trabajo de V2 y las evidencias necesarias para revisarlo. Las fechas de los hitos están pendientes de acuerdo del equipo. La implementación de cada funcionalidad y la aprobación de sus resultados se registrarán en su Issue y PR.
+Este documento organiza el trabajo de V2 y las evidencias necesarias para revisarlo. El plan actualizado fija ejecución del 7 al 16 de diciembre de 2026; el 17 se reserva para verificar enlaces y entregar. La implementación de cada funcionalidad y la aprobación de sus resultados se registrarán en su Issue y PR.
 
 ## Roles y responsabilidades
 
@@ -13,27 +13,27 @@ Este documento organiza el trabajo de V2 y las evidencias necesarias para revisa
 | Óscar Tamayo | OscarTamayoL | Gestor | Tablero, hitos, seguimiento, organización de la entrega, video e informe |
 | Emilio Camino | Emilio-Camino | Analista | Matriz ISO, HU/HUC, criterios de aceptación y curación de datos MSP |
 | Karen Mosquera | 2005Kamt | Diseñadora | Prototipos, adaptación a dispositivos, arquitectura y MER |
-| Velky Jibaja | amsipan | Programador Track A | Usos medicinales, región/altitud, rangos, correcciones y refactorización |
-| Mateo Aguirre | Mateo-Aguirre-04 | Programador Track B | Perfiles MSP, Foro IA, checklist ancestral, seguridad, CI y despliegue |
+| Velky Jibaja | amsipan | Programador Track A | Usos medicinales, región/altitud, rangos, checklist ancestral, correcciones y refactorización |
+| Mateo Aguirre | Mateo-Aguirre-04 | Programador Track B | Perfiles MSP, evidencias condicionadas al alcance, seguridad, CI y despliegue |
 | Jorge Oviedo | Yaisein | Tester | Regresión, pruebas funcionales y de calidad, defectos y validación de QA |
 
 ## Tablero Kanban
 
-El [tablero de Huertos.ec V2](https://github.com/users/OscarTamayoL/projects/1) contiene las siete tareas de arranque y agrupa las tarjetas por el campo `Status`. Está alojado en la cuenta OscarTamayoL. Óscar decidió mantenerlo privado y dar edición a los otros cinco integrantes. La profesora necesitará acceso autorizado o una demostración del tablero para revisar la evidencia.
+El [tablero de Huertos.ec V2](https://github.com/users/OscarTamayoL/projects/1) contiene las tareas de arranque de gestión y agrupa las tarjetas por el campo `Status`. Está alojado en la cuenta OscarTamayoL. Óscar decidió mantenerlo privado y dar edición a los otros cinco integrantes. La profesora necesitará acceso autorizado o una demostración del tablero para revisar la evidencia.
 
-Los accesos Write de Emilio-Camino, 2005Kamt, amsipan, Mateo-Aguirre-04 y Yaisein se verificaron en la configuración del Project. Para mostrar el tablero en la pestaña Projects del repositorio, Mateo debe crear una copia en su cuenta y vincularla, porque GitHub exige el mismo propietario para esa asociación. Los siete Issues ya están incorporados al tablero de Óscar y pueden gestionarse mediante su enlace directo.
+Los accesos Write de Emilio-Camino, 2005Kamt, amsipan, Mateo-Aguirre-04 y Yaisein se verificaron al preparar el Project. El repositorio ahora pertenece a Quality-Developers-Group. Para mostrar el tablero en su pestaña Projects, debe existir un Project de la misma organización y vincularse al repositorio. El tablero personal conserva las siete tareas iniciales; falta verificar su actualización y asociación tras el traslado.
 
-Los cuatro hitos y las quince etiquetas previstas existen en el repositorio. Se reutilizó la etiqueta `bug`, que ya estaba creada.
+Los cuatro hitos tienen las fechas del plan actualizado. Se añadieron las etiquetas test, iso:mantenibilidad y bloqueado a las etiquetas iniciales. Se reutilizó la etiqueta `bug`, que ya estaba creada.
 
 | Issue de arranque | Responsable |
 |---|---|
-| [#36 Gestión y flujo de revisión](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/issues/36) | Óscar |
-| [#37 ISO, HU/HUC y datos MSP](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/issues/37) | Emilio |
-| [#38 Diseño, arquitectura y MER](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/issues/38) | Karen |
-| [#39 Preparación del Track A](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/issues/39) | Velky |
-| [#40 CI y preparación del Track B](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/issues/40) | Mateo |
-| [#41 Plan de pruebas V2](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/issues/41) | Jorge |
-| [#42 Defectos de ESLint de la línea base](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/issues/42) | Velky |
+| [#36 Gestión y flujo de revisión](https://github.com/Quality-Developers-Group/Huertos.ec/issues/36) | Óscar |
+| [#37 ISO, HU/HUC y datos MSP](https://github.com/Quality-Developers-Group/Huertos.ec/issues/37) | Emilio |
+| [#38 Diseño, arquitectura y MER](https://github.com/Quality-Developers-Group/Huertos.ec/issues/38) | Karen |
+| [#39 Preparación del Track A](https://github.com/Quality-Developers-Group/Huertos.ec/issues/39) | Velky |
+| [#40 CI y preparación del Track B](https://github.com/Quality-Developers-Group/Huertos.ec/issues/40) | Mateo |
+| [#41 Plan de pruebas V2](https://github.com/Quality-Developers-Group/Huertos.ec/issues/41) | Jorge |
+| [#42 Defectos de ESLint de la línea base](https://github.com/Quality-Developers-Group/Huertos.ec/issues/42) | Velky |
 
 | Estado | Cuándo utilizarlo |
 |---|---|
@@ -51,12 +51,12 @@ Las automatizaciones del tablero deben respetar esta validación. Una fusión o 
 
 | Hito | Entregable | Fecha límite | Criterio de cierre |
 |---|---|---|---|
-| M1 Análisis ISO 25010, HU V2 y Diseño | Matriz ISO, HU/HUC, datos MSP, prototipos, arquitectura y trabajo asignado | Pendiente de acuerdo | Documentos revisados y aceptados por el equipo |
-| M2 Implementación Core y CI | Tracks A y B integrados mediante PR | Pendiente de acuerdo | Revisión de pares, controles correctos y evidencia de QA |
-| M3 Refactorización, Despliegue V2 y Pruebas | Aplicación desplegada y regresión completa | Pendiente de acuerdo | Cero defectos críticos abiertos y casos de prueba actualizados |
-| M4 Repo V2, Video e Informe Final | Repositorio organizado, video e informe PDF | Pendiente de acuerdo | Enlaces accesibles y entregables revisados |
+| M1 Análisis ISO 25010, HU V2 y Diseño | Matriz ISO, HU/HUC, datos MSP, prototipos, arquitectura y trabajo asignado | 8 de diciembre de 2026 | Documentos revisados y aceptados por el equipo |
+| M2 Implementación Core y CI | Tracks A y B integrados mediante PR | 11 de diciembre de 2026 | Revisión de pares, controles correctos y evidencia de QA |
+| M3 Refactorización, Despliegue V2 y Pruebas | Aplicación desplegada y regresión completa | 14 de diciembre de 2026 | Cero defectos críticos abiertos y casos de prueba actualizados |
+| M4 Repo V2, Video e Informe Final | Repositorio organizado, video e informe PDF | 16 de diciembre de 2026 | Enlaces accesibles y entregables revisados |
 
-Al acordar las fechas, Óscar las registra en los Milestones de GitHub y en esta tabla. Un bloqueo debe indicarse en el Issue con su causa, la dependencia y el siguiente paso. El seguimiento registra avances, revisiones y pruebas por integrante para reconocer el trabajo de cada rol.
+Las fechas están registradas en los Milestones de GitHub. El cierre de M1 está previsto para el 8 a las 20:00, el feature freeze para el 11 a las 20:00 y la salida de M3 para el 14 a las 20:00 (hora de Ecuador). Un bloqueo debe indicarse en el Issue con su causa, la dependencia y el siguiente paso. El seguimiento registra avances, revisiones y pruebas por integrante para reconocer el trabajo de cada rol.
 
 ## Etiquetas y trazabilidad
 
@@ -93,7 +93,7 @@ El workflow `Quality CI` comprueba backend, frontend, ESLint, build y MkDocs. La
 | Documentation build | `mkdocs build` en la raíz |
 | Quality gate | Resultado conjunto de los cinco controles |
 
-Un administrador debe configurar la regla de `main` en Settings → Branches o Rulesets. La cuenta OscarTamayoL tiene permiso de escritura, pero no de administración al preparar este trabajo.
+El 8 de diciembre se verificó que OscarTamayoL tiene administración en el repositorio de la organización. Se aplicó y comprobó la protección de main: PR obligatorio, una aprobación, descarte de aprobaciones obsoletas, Quality gate obligatorio con rama actualizada, aplicación a administradores y prohibición de force push y eliminación.
 
 - Exigir Pull Request antes de fusionar.
 - Exigir una aprobación de otro integrante.
@@ -103,7 +103,7 @@ Un administrador debe configurar la regla de `main` en Settings → Branches o R
 
 El botón de fusión debe utilizarse después de la validación de QA. La aprobación de código y CI representan verificaciones distintas de la aceptación funcional.
 
-La configuración y los documentos se revisan en el [PR #43](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/pull/43), abierto en borrador desde `oscar/gestion-calidad-v2`.
+La configuración y los documentos se revisan en el [PR #43](https://github.com/Quality-Developers-Group/Huertos.ec/pull/43), abierto en borrador desde `oscar/gestion-calidad-v2`.
 
 ## Verificación local del arranque
 
@@ -117,13 +117,13 @@ La línea base revisada proviene del commit `d394428` de main.
 | ESLint | 4 errores y 2 advertencias existentes | Corrección asignada al Track A antes de aprobar el check |
 | MkDocs | Compilación correcta | Verificar también el check Documentation build del PR |
 
-La [ejecución de CI del commit c8ef1e4](https://github.com/Mateo-Aguirre-04/GR2_Calidad_Proyecto/actions/runs/46741765161) completó correctamente Backend tests, Frontend tests, Frontend build y Documentation build. Frontend lint y Quality gate fallaron por el defecto #42. Se corrigió una fixture de integración que usaba la fecha real de PostgreSQL en lugar del reloj simulado del caso.
+La [ejecución de CI del commit c8ef1e4](https://github.com/Quality-Developers-Group/Huertos.ec/actions/runs/46741765161) completó correctamente Backend tests, Frontend tests, Frontend build y Documentation build. Frontend lint y Quality gate fallaron por el defecto #42. Se corrigió una fixture de integración que usaba la fecha real de PostgreSQL en lugar del reloj simulado del caso.
 
 Los errores de ESLint afectan a ModalInvitar, ModalUnirse y SeleccionGremio. Las advertencias señalan dependencias de efectos en ModalInvitar y useClima. La evidencia de cierre debe incluir una ejecución posterior de `pnpm lint` y pruebas de invitación e ingreso al gremio.
 
 ## Organización de la entrega V2
 
-La documentación de gestión de V2 se encuentra en `docs/v2/`. El código de la línea base está en `backend/` y `huertos-ecuador/`. En M4 se debe preparar la carpeta específica de código V2 y la de documentos V2 exigidas por la entrega, actualizar sus rutas en el README, CI, MkDocs y despliegue, y verificar que el proyecto siga arrancando desde los comandos publicados.
+La documentación de gestión de V2 se encuentra en `docs/v2/`. El código de la línea base está en `backend/` y `huertos-ecuador/`. Se adopta la opción A de la sección 6.2 del plan: conservar backend/ y huertos-ecuador/ como código V2, conservar V1 mediante la etiqueta v1.0 y separar documentación en docs/v1/ y docs/v2/ en M4. La reorganización y la etiqueta v2.0 se validan al cierre con Mateo; no se duplica el código durante la construcción.
 
 El Issue de organización debe registrar la estructura aprobada, el commit entregado y la validación de instalación desde un clon limpio. La reorganización se completa cuando esas comprobaciones pasan.
 
@@ -136,7 +136,7 @@ El video dura de 5 a 10 minutos. Antes de grabarlo, el equipo prepara cuentas de
 | 0:00–0:30 | Presentación del equipo y la versión | Nombre del equipo, URL desplegada y commit |
 | 0:30–3:00 | Recorrido del Jugador | Usos medicinales, filtros, altitud, siembra y checklist |
 | 3:00–4:00 | Oficial o Maestro | Acciones y permisos del perfil |
-| 4:00–5:30 | MSP y Foro IA | Funciones implementadas, contexto MSP y advertencias |
+| 4:00–5:30 | Supervisión MSP | Funciones implementadas y permisos; evidencias solo si permanecen en el alcance |
 | 5:30–7:30 | Organización y calidad | Issues, tablero, PR aprobado, CI, HU/HUC y casos de prueba |
 | 7:30–8:00 | Cierre | Enlaces a repositorio, despliegue, documentación e informe |
 
@@ -167,3 +167,11 @@ El PDF final, el enlace al video y las mediciones de V2 quedan pendientes de las
 - [Protección de ramas en la API de GitHub](https://docs.github.com/en/rest/branches/branch-protection)
 - [GitHub Projects y sus campos en GraphQL](https://docs.github.com/en/graphql/reference/projects)
 - [Asociación de un Project al repositorio y restricción de propietario](https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/adding-your-project-to-a-repository)
+
+## Revisión del plan del 8 de diciembre
+
+El [seguimiento de las 40 actividades](seguimiento-diciembre.md) registra responsables, hitos y dependencias de la sección 5 del PDF. Emilio publica las HU/HUC y enlaza cada historia con estas actividades; las tareas de planificación no sustituyen sus criterios de aceptación.
+
+El Foro IA pasa a Backlog V3. HU-014/015 requieren PR abierto el 10 de diciembre a las 18:00; de lo contrario Óscar y Emilio las pasan a V3 antes del congelamiento documental. HU-013 e Insular solo se incorporan si hay holgura el viernes 11. Máximo dos tareas en progreso por persona. Las métricas y porcentajes del PDF son objetivos, no resultados medidos.
+
+El tablero continúa privado por decisión de Óscar. Incorporar las 40 actividades y los campos Rol y Característica ISO requiere completar la configuración del Project. No se declara hecho hasta verificarlo en el tablero. Qase corresponde a Jorge y SonarCloud/CI a Mateo; no se han creado cuentas ni credenciales por ellos.

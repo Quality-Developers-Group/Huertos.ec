@@ -72,6 +72,20 @@ Herramientas utilizadas para generar y publicar la documentación del proyecto:
 
 El workflow `ci.yml` propuesto para V2 comprueba las pruebas del backend y del frontend, ESLint, la compilación del frontend y la documentación MkDocs. El backend se prueba con un PostgreSQL temporal de GitHub Actions. Su incorporación y validación se trazan mediante un PR.
 
-El Foro con Asistente IA está previsto para el Track B de V2. La selección del proveedor, el manejo de la clave desde el backend y el contexto documental del MSP deberán documentarse al implementar esa historia.
+El Foro con Asistente IA queda en Backlog V3 según el plan actualizado. En V2 se prevé ocultar el botón Foro; el cambio de interfaz corresponde al Track A.
 
 ChatGPT y Codex se usaron como apoyo para preparar la configuración de gestión, las plantillas de Issue y PR, el borrador de CI y la documentación de arranque. El equipo debe revisar los cambios y comprobar sus resultados antes de aprobarlos.
+
+### Herramientas previstas para la evaluación de V2
+
+| Herramienta | Uso y responsable | Estado |
+|---|---|---|
+| Qase.io | Jorge: suites por HU, ejecuciones y evidencias | Preparación asignada en M1-11; validar el límite del plan gratuito |
+| SonarCloud | Mateo: análisis estático y Quality Gate | Conexión pendiente en M1-03; repositorio público verificado el 8 de diciembre |
+| Postman | Jorge: contratos de API y respuestas 401/403 | Colección por preparar y exportar al repositorio |
+| Selenium IDE | Jorge: flujos de interfaz y regresión | Flujos por preparar |
+| Apache JMeter | Jorge: latencia p95 bajo carga ligera | Plan y resultados por registrar |
+| PageSpeed Insights | Jorge: rendimiento y accesibilidad móvil/escritorio | Medición pendiente sobre el despliegue V2 |
+| SortSite | Jorge: compatibilidad, estándares y enlaces | Validar disponibilidad de la prueba y registrar informe |
+
+Esta lista identifica el uso previsto; no acredita instalaciones, cuentas o resultados que todavía no existen.
