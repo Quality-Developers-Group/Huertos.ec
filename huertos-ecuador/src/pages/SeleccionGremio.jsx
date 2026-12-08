@@ -12,7 +12,7 @@ function SeleccionGremio() {
     const [error, setError] = useState('')
     const [usuario] = useState(() => { try { return JSON.parse(localStorage.getItem('usuario_actual')) } catch { return null } })
     useEffect(() => {
-        if (usuario?.gremioId && localStorage.getItem('huerto_activo_id')) {
+        if (usuario?.gremioId) {
             navigate('/juego', { replace: true })
         }
     }, [usuario, navigate])
@@ -29,19 +29,6 @@ function SeleccionGremio() {
         }
     }
     const [modalAbierto, setModalAbierto] = useState(false)
-
-    // Si el usuario ya pertenece a un gremio, redirigir directamente al juego
-    useEffect(() => {
-        try {
-            const raw = localStorage.getItem('usuario_actual')
-            if (raw) {
-                const u = JSON.parse(raw)
-                if (u.gremioId) {
-                    navigate('/juego', { replace: true })
-                }
-            }
-        } catch {}
-    }, [navigate])
 
     return (
         <div className={`pagina ${styles.conVideo}`}>
