@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import Login from './pages/Login'
 import Registro from './pages/Registro'
 import SeleccionGremio from './pages/SeleccionGremio'
@@ -6,7 +6,6 @@ import CrearGremio from "./pages/CrearGremio"
 import Catalogo from './pages/Catalogo'
 import Juego from './pages/Juego'
 import Gremio from './pages/Gremio'
-import Foro from './pages/Foro'
 import { usePresencia } from './hooks/usePresencia'
 
 function App() {
@@ -21,7 +20,7 @@ function App() {
         <Route path="/catalogo-plantas" element={<Catalogo />} />
         <Route path="/juego" element={<Juego />} />
         <Route path="/gremio" element={<Gremio />} />
-        <Route path="/foro" element={<Foro />} />
+        <Route path="/foro" element={<Navigate to="/juego" replace />} />
       </Routes>
     </BrowserRouter>
   )
