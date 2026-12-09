@@ -115,6 +115,8 @@ Se ejecutan desde `backend`. Los scripts con `--apply` trabajan en una transacci
 
 La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida: no volver a ejecutarla allí. En la base compartida ya están aplicadas de la 001 a la 006.
 
+Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. La migración calcula el rango de los jugadores existentes a partir de sus puntos y lo mantiene actualizado con cada recompensa. El rol de cada miembro sigue determinando sus permisos en el gremio.
+
 ### Imágenes en Supabase Storage
 
 | Comando | Qué sube |

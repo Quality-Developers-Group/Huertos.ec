@@ -94,6 +94,7 @@ function Juego() {
       const receipt=result.comprobante||result
       const premio=result.puntosOtorgados??receipt.recompensas?.find(r=>String(r.usuarioId)===String(usuarioActual.id))?.puntos
       setMensajeAccion(premio!=null?`Actividad guardada. Sumaste ${premio} puntos.`:'Acción guardada.')
+      recargarPerfil()
       const cosecha=checklist.tareas.find(t=>t.id===receipt.id&&t.actividad.codigo==='cosecha')
       if(cosecha) {
         setModal(null)
@@ -103,7 +104,6 @@ function Juego() {
         setCosechaAnimada(null)
       }
       recargar()
-      recargarPerfil()
       return result
     } catch(error) { setErrorAccion(error.message); return null }
     finally {enCurso.current=false;setLoadingAccion(false)}

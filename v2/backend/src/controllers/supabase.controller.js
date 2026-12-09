@@ -36,7 +36,7 @@ export const getGremio = handle(async (req, res) => {
     WHERE g.id_gremio=$1 AND m.id_usuario=$2`, [id, userId])
   if (!guild.rows.length) throw httpError(403, 'No perteneces a este gremio.')
   const members = await query(`SELECT u.id_usuario AS id, concat_ws(' ',u.nombres,u.apellidos) AS nombre,
-    ug.nombre_usuario AS usuario, ug.puntos, m.rol AS "rolGremio", ug.last_seen AS "lastSeen",
+    ug.nombre_usuario AS usuario, ug.puntos, ug.rango, m.rol AS "rolGremio", ug.last_seen AS "lastSeen",
     COALESCE(ug.last_seen > CURRENT_TIMESTAMP - ($2 * interval '1 millisecond'), FALSE) AS "enLinea"
     FROM miembro_gremio m JOIN usuario u USING(id_usuario) JOIN usuario_general ug USING(id_usuario)
     WHERE m.id_gremio=$1 ORDER BY ug.puntos DESC,u.id_usuario`, [id, presenceConfig.onlineWindowMs])
@@ -168,7 +168,7 @@ export const getPerfil = handle(async (req,res) => {
   if (Number(req.params.id)!==Number(userId)) throw httpError(403,'Solo puedes consultar tu perfil.')
   const {rows}=await query(`SELECT u.id_usuario AS id,concat_ws(' ',u.nombres,u.apellidos) AS nombre,
     ug.nombre_usuario AS usuario,ug.descripcion,ug.puntos AS puntuacion,
-    g.nombre_gremio AS gremio,m.rol AS rango,
+    g.nombre_gremio AS gremio,ug.rango,
     CASE WHEN m.id_gremio IS NULL THEN NULL ELSE (
       SELECT count(*)+1 FROM miembro_gremio ranked JOIN usuario_general scores USING(id_usuario)
       WHERE ranked.id_gremio=m.id_gremio AND (scores.puntos>ug.puntos OR (scores.puntos=ug.puntos AND scores.id_usuario<ug.id_usuario))
