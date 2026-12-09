@@ -104,7 +104,7 @@ El 8 de diciembre se verificó que OscarTamayoL tiene administración en el repo
 
 El botón de fusión debe utilizarse después de la validación de QA. La aprobación de código y CI representan verificaciones distintas de la aceptación funcional.
 
-La configuración y los documentos se revisan en el [PR #43](https://github.com/Quality-Developers-Group/Huertos.ec/pull/43), abierto en borrador desde `oscar/gestion-calidad-v2`.
+El equipo fusionó la preparación inicial y las correcciones de ESLint mediante el PR #43. La separación de código y documentos V2 se revisa ahora en el [PR #97](https://github.com/Quality-Developers-Group/Huertos.ec/pull/97), desde oscar/gestion-calidad-v2.
 
 ## Verificación local del arranque
 

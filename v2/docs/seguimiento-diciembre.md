@@ -67,3 +67,5 @@ Se corrigió la carga asíncrona del código de invitación, se documentaron los
 ## Organización de versiones
 
 Por decisión de Óscar y Emilio, se adopta la copia en v2/backend/ y v2/huertos-ecuador/, con documentos en v2/docs/. Las carpetas originales conservan v1.0. Los cambios y correcciones previos del PR se trasladaron a la copia V2. Todos los controles locales pasan desde las rutas nuevas (47 pruebas backend y 4 frontend; 5 integraciones PostgreSQL pendientes de CI localmente). El alcance del PDF de Emilio conserva prioridad; no se añadieron funcionalidades al reorganizar.
+
+La separación de versiones se revisa en el [PR #97](https://github.com/Quality-Developers-Group/Huertos.ec/pull/97). El PR #43 de preparación inicial ya fue fusionado por el equipo. La nueva estructura requiere su propia aprobación y CI antes de fusionarse.
