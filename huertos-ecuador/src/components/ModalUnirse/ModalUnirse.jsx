@@ -44,9 +44,7 @@ function ModalUnirse({ onCerrar }) {
           const parseado = JSON.parse(u)
           usuarioId = parseado.id || parseado.id_usuario
         }
-      } catch {
-        // Sin datos locales válidos, conservar el valor nulo para la validación del servidor.
-      }
+      } catch {}
 
       const res = await fetch('/api/gremios/unirse', {
         method: 'POST',
@@ -73,9 +71,7 @@ function ModalUnirse({ onCerrar }) {
               u.rolGremio = 'Miembro'
               localStorage.setItem('usuario_actual', JSON.stringify(u))
             }
-          } catch {
-            // La unión ya se confirmó; el gremio activo se guardó antes de actualizar esta copia local.
-          }
+          } catch {}
         }
 
         setTimeout(() => {

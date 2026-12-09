@@ -13,6 +13,7 @@ Indicar los comandos ejecutados, el resultado y las evidencias. Identificar las 
 - [ ] El PR referencia su Issue y tiene etiquetas y milestone.
 - [ ] Los controles de CI pasaron.
 - [ ] La documentación relacionada está actualizada.
+- [ ] Los cambios de producto están en `v2/backend/`, `v2/huertos-ecuador/` o `v2/docs/`; V1 permanece intacta.
 - [ ] Otro integrante aprobó el código.
 - [ ] QA validó los criterios de aceptación e incorporó la evidencia al caso de prueba.
 

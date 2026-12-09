@@ -36,9 +36,6 @@ function generarConsejo(temp, hum, lluvia, probLluvia) {
  * a través de la API oficial Open-Meteo según la ubicación geográfica del huerto.
  */
 export function useClima(ubicacion) {
-  const lat = ubicacion?.lat
-  const lng = ubicacion?.lng
-  const lugar = ubicacion?.direccion?.split(',')?.[0]?.trim() || ubicacion?.nombre || 'Huerto'
   const [clima, setClima] = useState({
     clave: 'soleado',
     ...ESTADOS.soleado,
@@ -51,8 +48,9 @@ export function useClima(ubicacion) {
   })
 
   useEffect(() => {
-    if (!lat || !lng) return
+    if (!ubicacion?.lat || !ubicacion?.lng) return
     const controlador = new AbortController()
+    const { lat, lng } = ubicacion
 
     async function cargar() {
       try {
@@ -89,6 +87,7 @@ export function useClima(ubicacion) {
           })),
         }
 
+        const lugar = ubicacion?.direccion?.split(',')?.[0]?.trim() || ubicacion?.nombre || 'Huerto'
         const consejo = generarConsejo(temp, hum, precip, probLluvia)
         const descripcion = `Clima en ${lugar} (${estado.etiqueta}): ${temp}°C · Humedad: ${hum}% · Lluvia: ${precip}mm. Pronóstico: mín ${tMin}° / máx ${tMax}°C (${probLluvia}% lluvia). ${consejo}`
 
@@ -116,7 +115,7 @@ export function useClima(ubicacion) {
       controlador.abort()
       clearInterval(id)
     }
-  }, [lat, lng, lugar])
+  }, [ubicacion?.lat, ubicacion?.lng])
 
   return clima
 }
