@@ -98,7 +98,7 @@ Vite redirige `/api/*` al backend, así que en desarrollo no hay problemas de CO
 | `backend/database/01_esquema.sql` | Modelo completo de referencia. Contiene `DROP`: **no ejecutarlo en la base compartida**. |
 | `backend/database/02_datos_iniciales.sql` | Datos de catálogo iniciales |
 | `backend/database/03_plantas_ecuador.sql` | Plantas andinas con sus seis fases e imágenes |
-| `backend/database/migrations/*.sql` | Migraciones del checklist, en orden numérico |
+| `backend/database/migrations/*.sql` | Migraciones del checklist y del catálogo, en orden numérico |
 
 ### Migraciones
 
@@ -114,6 +114,8 @@ Se ejecutan desde `backend`. Los scripts con `--apply` trabajan en una transacci
 | `node scripts/migrate-medicinal-catalog.js [--apply]` | Migración 006: catálogo medicinal |
 
 La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida: no volver a ejecutarla allí. En la base compartida ya están aplicadas de la 001 a la 006.
+
+La migración `007` agrega `uso_medicinal` a `huertos.planta`. La carga del JSON curado del MSP se hace por separado. `GET /api/plantas` y `GET /api/plantas/:id` devuelven `usoMedicinal`, `altitudMinima` y `altitudMaxima`. Las altitudes se expresan como números en metros sobre el nivel del mar. Los datos faltantes se devuelven como `null`.
 
 Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. La migración calcula el rango de los jugadores existentes a partir de sus puntos y lo mantiene actualizado con cada recompensa. El rol de cada miembro sigue determinando sus permisos en el gremio.
 
