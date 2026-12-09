@@ -1,0 +1,71 @@
+# Seguimiento de gestión: diciembre de 2026
+
+Revisión del 8 de diciembre. Fuente: plan_gestion_calidad_v2.pdf, secciones 4, 5, 6 y 8. Equipo QualityDevelopersGroup.
+
+## Actividades del plan
+
+Los 40 Issues tienen responsable y milestone; sus cuerpos identifican dependencias. El estado de ejecución lo confirma cada responsable con evidencia.
+
+| Actividad | Issue |
+|---|---|
+| M1-01 | [#44](https://github.com/Quality-Developers-Group/Huertos.ec/issues/44) |
+| M1-02 | [#45](https://github.com/Quality-Developers-Group/Huertos.ec/issues/45) |
+| M1-03 | [#46](https://github.com/Quality-Developers-Group/Huertos.ec/issues/46) |
+| M1-04 | [#47](https://github.com/Quality-Developers-Group/Huertos.ec/issues/47) |
+| M1-05 | [#48](https://github.com/Quality-Developers-Group/Huertos.ec/issues/48) |
+| M1-06 | [#49](https://github.com/Quality-Developers-Group/Huertos.ec/issues/49) |
+| M1-07 | [#50](https://github.com/Quality-Developers-Group/Huertos.ec/issues/50) |
+| M1-08 | [#51](https://github.com/Quality-Developers-Group/Huertos.ec/issues/51) |
+| M1-09 | [#52](https://github.com/Quality-Developers-Group/Huertos.ec/issues/52) |
+| M1-10 | [#53](https://github.com/Quality-Developers-Group/Huertos.ec/issues/53) |
+| M1-11 | [#54](https://github.com/Quality-Developers-Group/Huertos.ec/issues/54) |
+| M1-12 | [#55](https://github.com/Quality-Developers-Group/Huertos.ec/issues/55) |
+| M2-01 | [#56](https://github.com/Quality-Developers-Group/Huertos.ec/issues/56) |
+| M2-02 | [#57](https://github.com/Quality-Developers-Group/Huertos.ec/issues/57) |
+| M2-03 | [#58](https://github.com/Quality-Developers-Group/Huertos.ec/issues/58) |
+| M2-04 | [#59](https://github.com/Quality-Developers-Group/Huertos.ec/issues/59) |
+| M2-05 | [#60](https://github.com/Quality-Developers-Group/Huertos.ec/issues/60) |
+| M2-06 | [#61](https://github.com/Quality-Developers-Group/Huertos.ec/issues/61) |
+| M2-07 | [#62](https://github.com/Quality-Developers-Group/Huertos.ec/issues/62) |
+| M2-08 | [#63](https://github.com/Quality-Developers-Group/Huertos.ec/issues/63) |
+| M2-09 | [#64](https://github.com/Quality-Developers-Group/Huertos.ec/issues/64) |
+| M2-10 | [#65](https://github.com/Quality-Developers-Group/Huertos.ec/issues/65) |
+| M2-11 | [#66](https://github.com/Quality-Developers-Group/Huertos.ec/issues/66) |
+| M2-12 | [#67](https://github.com/Quality-Developers-Group/Huertos.ec/issues/67) |
+| M2-13 | [#68](https://github.com/Quality-Developers-Group/Huertos.ec/issues/68) |
+| M2-14 | [#69](https://github.com/Quality-Developers-Group/Huertos.ec/issues/69) |
+| M3-01 | [#70](https://github.com/Quality-Developers-Group/Huertos.ec/issues/70) |
+| M3-02 | [#71](https://github.com/Quality-Developers-Group/Huertos.ec/issues/71) |
+| M3-03 | [#72](https://github.com/Quality-Developers-Group/Huertos.ec/issues/72) |
+| M3-04 | [#73](https://github.com/Quality-Developers-Group/Huertos.ec/issues/73) |
+| M3-05 | [#74](https://github.com/Quality-Developers-Group/Huertos.ec/issues/74) |
+| M3-06 | [#75](https://github.com/Quality-Developers-Group/Huertos.ec/issues/75) |
+| M3-07 | [#76](https://github.com/Quality-Developers-Group/Huertos.ec/issues/76) |
+| M4-01 | [#77](https://github.com/Quality-Developers-Group/Huertos.ec/issues/77) |
+| M4-02 | [#78](https://github.com/Quality-Developers-Group/Huertos.ec/issues/78) |
+| M4-03 | [#79](https://github.com/Quality-Developers-Group/Huertos.ec/issues/79) |
+| M4-04 | [#80](https://github.com/Quality-Developers-Group/Huertos.ec/issues/80) |
+| M4-05 | [#81](https://github.com/Quality-Developers-Group/Huertos.ec/issues/81) |
+| M4-06 | [#82](https://github.com/Quality-Developers-Group/Huertos.ec/issues/82) |
+| M4-07 | [#83](https://github.com/Quality-Developers-Group/Huertos.ec/issues/83) |
+
+## Pendientes para arrancar
+
+- Emilio: publicar las HU/HUC y enlazar los Issues de construcción y QA; no rehacer historias ya preparadas.
+- Óscar: revisar diariamente estados y bloqueos. El Project privado ya contiene 60 tarjetas (7 iniciales, 40 actividades y 13 HU/HUC); los campos Rol y Característica ISO están creados y las etiquetas y los hitos visibles en la vista compartida. Se verificaron los cinco accesos Write.
+- Mateo: conectar SonarCloud y validar el CI del PR #43.
+- Equipo y QA: revisar la corrección de ESLint #42 incluida en el PR #43 y verificar invitación, ingreso al gremio y clima. El análisis local ya termina sin errores ni advertencias; falta la validación funcional de estos flujos.
+- Jorge: preparar Qase y validar los entregables de M1.
+- Equipo: revisar y aprobar el PR #43 cuando todos los controles pasen.
+
+No se declara que el kickoff del 7 ocurrió ni se cierran tareas sin evidencia. El informe, video, mediciones y etiqueta v2.0 se completan en M4.
+
+## Corrección de ESLint del 8 de diciembre
+
+Se corrigió la carga asíncrona del código de invitación, se documentaron los dos casos de recuperación de datos locales al unirse, se eliminó una redirección duplicada al juego y se completaron las dependencias del clima. El análisis local termina con cero errores y cero advertencias; las cuatro pruebas existentes del frontend pasan y la compilación finaliza correctamente. Se conserva la advertencia de tamaño del bundle. No se desactivaron reglas de ESLint. QA debe comprobar también los flujos interactivos antes de cerrar #42.
+
+## Organización de versiones
+
+Por decisión de Óscar y Emilio, se adopta la copia en v2/backend/ y v2/huertos-ecuador/, con documentos en v2/docs/. Las carpetas originales conservan v1.0. Los cambios y correcciones previos del PR se trasladaron a la copia V2. Todos los controles locales pasan desde las rutas nuevas (47 pruebas backend y 4 frontend; 5 integraciones PostgreSQL pendientes de CI localmente). El alcance del PDF de Emilio conserva prioridad; no se añadieron funcionalidades al reorganizar.
+
+La separación de versiones se revisa en el [PR #97](https://github.com/Quality-Developers-Group/Huertos.ec/pull/97). El PR #43 de preparación inicial ya fue fusionado por el equipo. La nueva estructura requiere su propia aprobación y CI antes de fusionarse.

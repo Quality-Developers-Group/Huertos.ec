@@ -5,11 +5,9 @@ import Button from '../Button/Button'
 import styles from './ModalInvitar.module.css'
 
 function ModalInvitar({ gremioId, gremioNombre, onCerrar }) {
-  const [intento, setIntento] = useState(0)
-  const [resultado, setResultado] = useState(null)
-  const cargando = resultado?.gremioId !== gremioId || resultado?.intento !== intento
-  const codigo = cargando ? '' : resultado.codigo
-  const error = cargando ? '' : resultado.error
+  const [codigo, setCodigo] = useState('')
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState('')
   const [copiado, setCopiado] = useState(false)
 
   useEffect(() => {
@@ -20,30 +18,32 @@ function ModalInvitar({ gremioId, gremioNombre, onCerrar }) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [onCerrar])
 
-  useEffect(() => {
-    let vigente = true
-    async function cargarInvitacion() {
-      try {
-        const res = await authenticatedFetch(`/api/gremios/${gremioId}/invitacion`, { method: 'POST' })
-        const data = await res.json()
-        if (vigente) {
-          setResultado({
-            gremioId, intento,
-            codigo: res.ok && data.codigo ? data.codigo : '',
-            error: res.ok && data.codigo ? '' : data.error || 'No se pudo generar la invitación.',
-          })
-        }
-      } catch {
-        if (vigente) {
-          setResultado({ gremioId, intento, codigo: '', error: 'Error al conectar con el servidor.' })
-        }
-      }
-    }
-    if (gremioId) cargarInvitacion()
-    return () => { vigente = false }
-  }, [gremioId, intento])
+  // Obtener código de invitación del backend
+  const generarInvitacion = async () => {
+    setCargando(true)
+    setError('')
+    try {
+      // El backend toma el usuario de la sesión y comprueba que sea miembro del gremio.
+      const res = await authenticatedFetch(`/api/gremios/${gremioId}/invitacion`, { method: 'POST' })
 
-  const generarInvitacion = () => setIntento((actual) => actual + 1)
+      const data = await res.json()
+      if (res.ok && data.codigo) {
+        setCodigo(data.codigo)
+      } else {
+        setError(data.error || 'No se pudo generar la invitación.')
+      }
+    } catch {
+      setError('Error al conectar con el servidor.')
+    } finally {
+      setCargando(false)
+    }
+  }
+
+  useEffect(() => {
+    if (gremioId) {
+      generarInvitacion()
+    }
+  }, [gremioId])
 
   const copiarCodigo = async () => {
     if (!codigo) return

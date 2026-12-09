@@ -31,7 +31,7 @@ body:
     id: evidence
     attributes:
       label: Dependencias y evidencia prevista
-      placeholder: HU relacionada, característica ISO, caso de prueba y documento que se actualizará.
+      placeholder: HU relacionada, característica ISO, caso de prueba y documento en v2/docs/. Código en v2/backend/ o v2/huertos-ecuador/.
     validations:
       required: true
   - type: checkboxes

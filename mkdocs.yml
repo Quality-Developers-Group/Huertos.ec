@@ -1,7 +1,7 @@
 site_name: "Huertos.ec - Documentación del Proyecto"
 site_description: "Documentación del proyecto Huertos.ec: Historias de Usuario, Arquitectura, Diseño, Herramientas y Casos de Prueba."
 site_author: "Grupo 2 - Aguirre Mateo, Camino Emilio, Jibaja Velky, Mosquera Karen, Oviedo Jorge, Tamayo Oscar"
-docs_dir: docs
+docs_dir: v2/docs
 site_dir: site
 exclude_docs: |
   *.docx
@@ -50,5 +50,6 @@ nav:
   - Arquitectura y Diseño: arquitectura.md
   - Herramientas y Tecnologías: herramientas_tecnologias.md
   - Casos de Prueba con Resultados: casos_prueba.md
-  - Gestión V2: v2/gestion.md
-  - Seguimiento de diciembre: v2/seguimiento-diciembre.md
+  - Gestión V2: gestion.md
+  - Seguimiento de diciembre: seguimiento-diciembre.md
+  - Referencia de retroalimentación V1: retroalimentacion-v1.md

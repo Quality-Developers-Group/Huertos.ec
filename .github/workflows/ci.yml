@@ -15,6 +15,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  version_boundary:
+    name: Preserve V1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verificar que los cambios de producto están en V2
+        run: git diff --exit-code v1.0 -- backend huertos-ecuador docs
+
   backend_tests:
     name: Backend tests
     runs-on: ubuntu-latest
@@ -43,11 +53,11 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: backend/pnpm-lock.yaml
+          cache-dependency-path: v2/backend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-        working-directory: backend
+        working-directory: v2/backend
       - run: pnpm test
-        working-directory: backend
+        working-directory: v2/backend
 
   frontend_tests:
     name: Frontend tests
@@ -62,11 +72,11 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: huertos-ecuador/pnpm-lock.yaml
+          cache-dependency-path: v2/huertos-ecuador/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-        working-directory: huertos-ecuador
+        working-directory: v2/huertos-ecuador
       - run: pnpm test
-        working-directory: huertos-ecuador
+        working-directory: v2/huertos-ecuador
 
   frontend_lint:
     name: Frontend lint
@@ -81,11 +91,11 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: huertos-ecuador/pnpm-lock.yaml
+          cache-dependency-path: v2/huertos-ecuador/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-        working-directory: huertos-ecuador
+        working-directory: v2/huertos-ecuador
       - run: pnpm lint
-        working-directory: huertos-ecuador
+        working-directory: v2/huertos-ecuador
 
   frontend_build:
     name: Frontend build
@@ -100,11 +110,11 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: huertos-ecuador/pnpm-lock.yaml
+          cache-dependency-path: v2/huertos-ecuador/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-        working-directory: huertos-ecuador
+        working-directory: v2/huertos-ecuador
       - run: pnpm build
-        working-directory: huertos-ecuador
+        working-directory: v2/huertos-ecuador
 
   documentation_build:
     name: Documentation build
@@ -121,10 +131,10 @@ jobs:
   quality_gate:
     name: Quality gate
     if: always()
-    needs: [backend_tests, frontend_tests, frontend_lint, frontend_build, documentation_build]
+    needs: [version_boundary, backend_tests, frontend_tests, frontend_lint, frontend_build, documentation_build]
     runs-on: ubuntu-latest
     steps:
-      - name: Verificar los cinco controles
+      - name: Verificar los seis controles
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
