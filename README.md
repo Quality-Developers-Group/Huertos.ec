@@ -42,6 +42,10 @@ Ejecutar `pnpm test` en `v2/backend/`. En `v2/huertos-ecuador/`, ejecutar `pnpm 
 
 Instalar mkdocs-material y ejecutar `mkdocs build` o `mkdocs serve` desde la raíz. La configuración raíz publica `v2/docs/`; `.github/workflows/docs.yml` usa esa misma configuración.
 
+## Tablero del equipo
+
+[Kanban general de QualityDevelopersGroup](https://github.com/orgs/Quality-Developers-Group/projects/1). Es público para consulta y está vinculado a la pestaña Projects del repositorio. El equipo tiene permisos de edición; usar este tablero para el seguimiento de V2.
+
 ## Trabajo y entrega
 
 [Gestión V2](v2/docs/gestion.md) · [Actividades e hitos](v2/docs/seguimiento-diciembre.md) · [Retroalimentación V1](v2/docs/retroalimentacion-v1.md)

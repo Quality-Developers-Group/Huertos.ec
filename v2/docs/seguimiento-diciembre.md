@@ -52,7 +52,7 @@ Los 40 Issues tienen responsable y milestone; sus cuerpos identifican dependenci
 ## Pendientes para arrancar
 
 - Emilio: publicar las HU/HUC y enlazar los Issues de construcción y QA; no rehacer historias ya preparadas.
-- Óscar: revisar diariamente estados y bloqueos. El Project privado ya contiene 60 tarjetas (7 iniciales, 40 actividades y 13 HU/HUC); los campos Rol y Característica ISO están creados y las etiquetas y los hitos visibles en la vista compartida. Se verificaron los cinco accesos Write.
+- Óscar: revisar diariamente estados y bloqueos. El [Project general de la organización](https://github.com/orgs/Quality-Developers-Group/projects/1) contiene las 60 tarjetas y está vinculado al repositorio. Es público para consulta; los compañeros conservan edición y los propietarios tienen administración. Las vistas y los campos se copiaron del tablero personal, conservado como respaldo.
 - Mateo: conectar SonarCloud y validar el CI del PR #43.
 - Equipo y QA: revisar la corrección de ESLint #42 incluida en el PR #43 y verificar invitación, ingreso al gremio y clima. El análisis local ya termina sin errores ni advertencias; falta la validación funcional de estos flujos.
 - Jorge: preparar Qase y validar los entregables de M1.
@@ -69,3 +69,7 @@ Se corrigió la carga asíncrona del código de invitación, se documentaron los
 Por decisión de Óscar y Emilio, se adopta la copia en v2/backend/ y v2/huertos-ecuador/, con documentos en v2/docs/. Las carpetas originales conservan v1.0. Los cambios y correcciones previos del PR se trasladaron a la copia V2. Todos los controles locales pasan desde las rutas nuevas (47 pruebas backend y 4 frontend; 5 integraciones PostgreSQL pendientes de CI localmente). El alcance del PDF de Emilio conserva prioridad; no se añadieron funcionalidades al reorganizar.
 
 La separación de versiones se revisa en el [PR #97](https://github.com/Quality-Developers-Group/Huertos.ec/pull/97). El PR #43 de preparación inicial ya fue fusionado por el equipo. La nueva estructura requiere su propia aprobación y CI antes de fusionarse.
+
+## Migración del Kanban del 9 de diciembre
+
+El seguimiento se realiza en https://github.com/orgs/Quality-Developers-Group/projects/1 y también se abre desde la pestaña Projects de Huertos.ec. Se verificó la importación completa, la consulta pública, los permisos Write de Emilio, Karen, Velky y Jorge y la administración de los propietarios. La migración no cambia responsables, hitos, prioridades ni el alcance del plan de Emilio.
