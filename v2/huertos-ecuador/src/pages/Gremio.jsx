@@ -13,8 +13,7 @@ const PESTANAS = [
   { clave: 'ranking', titulo: 'Ranking de gremios' },
 ]
 
-// Únicos niveles dentro de un gremio
-const NIVELES = {
+const ICONOS_ROL = {
   Fundador: '👑',
   Maestro:  '🎖️',
   Oficial:  '🛡️',
@@ -218,7 +217,8 @@ function Gremio() {
                         <thead>
                           <tr>
                             <th scope="col">Ranking</th>
-                            <th scope="col">Nivel</th>
+                            <th scope="col">Rango</th>
+                            <th scope="col">Rol</th>
                             <th scope="col">En línea</th>
                             <th scope="col">Jugador</th>
                           </tr>
@@ -227,8 +227,9 @@ function Gremio() {
                           {ranking.map((m, i) => (
                             <tr key={m.id}>
                               <td>{i + 1}</td>
+                              <td>{m.rango ?? '—'}</td>
                               <td className={styles.nivel}>
-                                <span aria-hidden="true">{NIVELES[m.nivel] ?? NIVELES.Miembro}</span> {m.nivel}
+                                <span aria-hidden="true">{ICONOS_ROL[m.rol] ?? ICONOS_ROL.Miembro}</span> {m.rol}
                               </td>
                               <td>
                                 <span className={`${styles.punto} ${m.enLinea ? styles.conectado : ''}`} aria-hidden="true" />
