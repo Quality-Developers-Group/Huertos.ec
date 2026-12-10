@@ -1,0 +1,29 @@
+﻿ID local,Requisito / issue,Suite,Herramienta,Estado de diseño,ID asignado por Qase,Estado de ejecución
+QA-R001,HU-001,Regresión V1 sobre V2,Selenium: test_R001,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R002,HU-001,Regresión V1 sobre V2,Selenium: test_R002,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R003,HU-001,Regresión V1 sobre V2,Selenium: test_R003,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R004,HU-001,Regresión V1 sobre V2,Postman y Selenium: test_R004,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R005,HU-001,Regresión V1 sobre V2,Postman,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R006,HU-001,Regresión V1 sobre V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R007,HU-002,Regresión V1 sobre V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R008,HU-003,Regresión V1 sobre V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R009,HU-004,Regresión V1 sobre V2,Manual y Postman (consulta API),Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R010,HU-005,Regresión V1 sobre V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R011,HU-006,Regresión V1 sobre V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R012,HU-007,Regresión V1 sobre V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R013,HU-008,Regresión V1 sobre V2,Manual y Postman (lectura),Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R014,HU-009,Regresión V1 sobre V2,Manual y Postman (lectura),Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-R015,HU-010,Regresión V1 sobre V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-V201,HU-016 / #84,Funcional V2,Manual y Postman,Diseñado según la especificación de Emilio. Pendiente de revisión QA,HEC-16,No ejecutado
+QA-V202,HU-017 / #85,Funcional V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,HEC-17,No ejecutado
+QA-V203,HU-018 / #86,Funcional V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,HEC-18,No ejecutado
+QA-V204,HU-019 / #87,Funcional V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,HEC-19,No ejecutado
+QA-V205,HU-007 V2 / #88,Funcional V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,HEC-20,No ejecutado
+QA-V206,HU-011 / #89,Funcional V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,HEC-21,No ejecutado
+QA-V207,HU-012 / #90,Funcional V2,Manual,Diseñado según la especificación de Emilio. Pendiente de revisión QA,HEC-22,No ejecutado
+QA-V208,HU-014/HU-015 / #91,V2 condicional,Manual,Ejecución condicionada a confirmación del alcance V2,,No ejecutado
+QA-C001,HUC-001 / #92,Calidad V2,"JMeter, DevTools y PageSpeed Insights",Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-C002,HUC-002 / #93,Calidad V2,"Postman, revisión QA y SonarCloud",Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-C003,HUC-003 / #94,Calidad V2,"Manual, Selenium, SortSite y PageSpeed Insights",Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-C004,HUC-004 / #95,Calidad V2,"CI, ESLint, SonarCloud y Qase",Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado
+QA-C005,HUC-005 / #96,Calidad V2,Protocolo manual con participantes,Diseñado según la especificación de Emilio. Pendiente de revisión QA,,No ejecutado

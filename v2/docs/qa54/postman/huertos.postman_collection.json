@@ -1,0 +1,525 @@
+{
+  "info": {
+    "name": "Huertos.ec - preparación QA #54",
+    "description": "Smoke API de lectura y sesión y comprobación del mensaje uniforme de HU-001 V2. Configurar qaUser, qaPassword, qaUnknownUser y qaWrongPassword localmente. Mantener habilitado Cookie Jar y ejecutar en orden.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "qaUserId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/health",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "pm.test('Servicio disponible', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Catálogo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/plantas",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "pm.test('Catálogo como lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Login sin datos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "pm.test('Error informado', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Cerrar cualquier sesión previa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Ranking sin sesión",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/gremios",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "pm.test('Acceso rechazado', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Huerto sin sesión",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/huertos/1",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Perfil sin sesión",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/perfil/1",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Checklist sin sesión",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/recordatorios/huerto/1",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Contraseña incorrecta [QA-R005]",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "description": "Caso QA-R005 de HU-001 V2. Usar datos ficticios en el entorno QA. El mensaje esperado es el mismo para ambos intentos.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"usuario\": \"{{qaUser}}\", \"contrasena\": \"{{qaWrongPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('qaUser') || !pm.variables.get('qaWrongPassword')) { throw new Error('Configura qaUser y qaWrongPassword en el entorno QA'); }",
+              "if (pm.variables.get('qaWrongPassword') === pm.variables.get('qaPassword')) { throw new Error('qaWrongPassword debe ser distinta de la contraseña válida'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Mensaje uniforme', () => pm.expect(pm.response.json().error).to.eql('Usuario o contraseña incorrectos.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Usuario inexistente [QA-R005]",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "description": "Caso QA-R005 de HU-001 V2. Usar datos ficticios en el entorno QA. El mensaje esperado es el mismo para ambos intentos.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"usuario\": \"{{qaUnknownUser}}\", \"contrasena\": \"{{qaWrongPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('qaUnknownUser') || !pm.variables.get('qaWrongPassword')) { throw new Error('Configura qaUnknownUser y qaWrongPassword en el entorno QA'); }",
+              "if (pm.variables.get('qaWrongPassword') === pm.variables.get('qaPassword')) { throw new Error('qaWrongPassword debe ser distinta de la contraseña válida'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Mensaje uniforme', () => pm.expect(pm.response.json().error).to.eql('Usuario o contraseña incorrectos.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Ranking tras logins rechazados [QA-R005]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/gremios",
+        "description": "Verificar que ninguno de los dos intentos anteriores haya abierto una sesión."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "pm.test('Acceso rechazado', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 - Login válido [QA-R004]",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"usuario\": \"{{qaUser}}\", \"contrasena\": \"{{qaPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('qaUser') || !pm.variables.get('qaPassword')) { throw new Error('Configura qaUser y qaPassword en el entorno local de Postman'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "const data = pm.response.json();",
+              "pm.test('Identidad autenticada', () => pm.expect(data.usuario.id).to.be.a('number'));",
+              "pm.test('Cookie de sesión emitida', () => pm.expect(pm.response.headers.get('set-cookie') || '').to.include('huertos.sid='));",
+              "if (pm.response.code === 200 && data.usuario) pm.collectionVariables.set('qaUserId', String(data.usuario.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 - Perfil propio [QA-R013]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/perfil/{{qaUserId}}",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "pm.test('Perfil de la cuenta QA', () => pm.expect(Number(pm.response.json().id)).to.eql(Number(pm.collectionVariables.get('qaUserId'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 - Ranking autenticado [QA-R014]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/gremios",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "pm.test('Ranking como lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 - Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 - Acceso tras logout [QA-C002 parcial]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/gremios",
+        "description": "Preparación #54. Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

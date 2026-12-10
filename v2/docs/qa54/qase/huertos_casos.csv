@@ -1,0 +1,434 @@
+﻿v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,1,,Regresión V1 sobre V2,1,,
+,,,,,,,,,,,,,,,,,,,,2,,Funcional V2,1,,
+,,,,,,,,,,,,,,,,,,,,3,,V2 condicional,1,,
+,,,,,,,,,,,,,,,,,,,,4,,Calidad V2,1,,
+,[QA-R001] Formulario de inicio de sesión,"Requisito: HU-001
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Selenium: test_R001
+Issue de preparación: #54",Frontend V2 disponible; navegador sin sesión.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Abrir la página de inicio""
+2. ""Revisar el botón de acceso y el campo de contraseña""
+","1. ""Se muestran usuario y contraseña etiquetados""
+2. ""El botón está habilitado y la contraseña oculta""
+","1. """"
+2. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R002] Mostrar y ocultar contraseña,"Requisito: HU-001
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Selenium: test_R002
+Issue de preparación: #54",Pantalla de inicio; dato ficticio de contraseña.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Escribir una contraseña y pulsar Mostrar contraseña""
+2. ""Pulsar Ocultar contraseña""
+","1. ""Se muestra el texto conservando su valor""
+2. ""Se oculta el mismo valor""
+","1. """"
+2. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R003] Registro vacío y campos obligatorios,"Requisito: HU-001
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Selenium: test_R003
+Issue de preparación: #54",Frontend disponible; formulario de registro vacío.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Abrir /registro y pulsar Crear mi cuenta""
+2. ""Revisar la pantalla y los mensajes""
+","1. ""Se señalan los campos obligatorios""
+2. ""No se muestra un registro exitoso y se conserva el formulario""
+","1. """"
+2. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R004] Inicio de sesión válido,"Requisito: HU-001
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Postman y Selenium: test_R004
+Issue de preparación: #54",Cuenta QA existente; credenciales locales; frontend y backend V2 conectados a la base de prueba.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Ingresar usuario y contraseña correctos""
+2. ""Esperar la navegación""
+","1. ""La API responde 200 y establece la sesión""
+2. ""Con gremio abre /juego; sin gremio abre /seleccion-gremio""
+","1. """"
+2. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R005] Rechazo uniforme de credenciales incorrectas,"Requisito: HU-001
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Postman
+Issue de preparación: #54",Cuenta QA existente y nombre QA confirmado como inexistente. Sesión iniciada desde un navegador o cookie jar limpio.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Ingresar con la cuenta existente y una contraseña incorrecta""
+2. ""Repetir con el nombre de usuario inexistente""
+3. ""Consultar el ranking con la sesión de esos intentos""
+","1. ""HTTP 401 con «Usuario o contraseña incorrectos.» y acceso no concedido.""
+2. ""HTTP 401 y exactamente el mismo mensaje que en el intento anterior.""
+3. ""HTTP 401 y no se entregan datos del ranking.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R006] Registro nuevo y validaciones de cuenta,"Requisito: HU-001
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Base QA y datos ficticios completos, con nombre de usuario nuevo. Preparar otra cuenta con el mismo nombre para el caso duplicado una vez completado el alta.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Enviar un registro con contraseña de 7 caracteres""
+2. ""Usar una contraseña de 8 caracteres y registrar la cuenta""
+3. ""Repetir el registro con el mismo nombre""
+","1. ""El formulario indica mínimo 8 caracteres, conserva los demás valores y no crea la cuenta.""
+2. ""Se crea una cuenta con 0 puntos y rango Novato. La confirmación permite regresar al inicio de sesión.""
+3. ""El sistema rechaza el duplicado, muestra el campo a corregir y mantiene los otros valores.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R007] Creación de gremio y validación de ubicación,"Requisito: HU-002
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Usuario QA sin gremio y usuario QA con membresía. Mapa, coordenadas de referencia y posibilidad de simular el fallo de geocodificación o elevación.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Enviar con ubicación faltante, área no positiva o descripción de 121 caracteres, en intentos separados""
+2. ""Verificar validación en servidor con coordenadas fuera de latitud [-90, 90] o longitud [-180, 180], y con una cuenta que ya tiene gremio""
+3. ""Crear un gremio con ubicación válida, descripción de hasta 120 caracteres y demás datos válidos""
+4. ""Crear otro gremio de prueba con geocodificación o elevación indisponible y medir altas representativas en QA""
+","1. ""El formulario señala el dato inválido y no crea el gremio.""
+2. ""El servidor rechaza los valores fuera de rango y devuelve HTTP 409 por membresía existente.""
+3. ""Se guardan gremio, huerto y coordenadas. El creador figura como Fundador, obtiene un código único de seis dígitos y se abre el juego.""
+4. ""Se guardan las coordenadas y el p95 de creación es de 1,5 s o menos. Registrar el perfil de medición.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R008] Invitación por código y QR con caducidad,"Requisito: HU-003
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Cuentas QA sin membresía. Preparar códigos de seis dígitos vigente, inexistente y vencido, y QR válido.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Escribir menos de seis dígitos o caracteres no numéricos""
+2. ""Probar formato inválido por API y códigos inexistente y vencido, en intentos separados""
+3. ""Unir dos cuentas diferentes, una por código y otra por QR. Repetir el alta de una cuenta""
+","1. ""El botón Unirme permanece deshabilitado hasta ingresar exactamente seis dígitos.""
+2. ""Se distingue el formato inválido de un código inexistente o expirado. No se crea membresía. Registrar si los mensajes distinguen los casos según el criterio de la historia.""
+3. ""Cada cuenta accede al huerto con una sola membresía. La validación de vigencia de siete días y el alta son atómicas en PostgreSQL.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R009] Catálogo y ficha botánica,"Requisito: HU-004
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual y Postman (consulta API)
+Issue de preparación: #54","Catálogo QA con datos de región, tipo, altitud y al menos una especie con ficha de referencia.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Combinar región, tipo, altura y nombre y abrir una ficha de los resultados""
+2. ""Buscar un texto sin coincidencias y limpiar filtros""
+3. ""Inspeccionar tarjeta, ficha e imágenes""
+4. ""Revisar la medición del catálogo en QA-C001""
+","1. ""Las tarjetas coinciden con los filtros. La ficha presenta nombre científico, región, altitud, fases, cuidados y uso medicinal.""
+2. ""Se informa el estado vacío y se recuperan los resultados al limpiar los filtros.""
+3. ""El rango se muestra en m s. n. m., se distinguen las pestañas Fases, Cuidados y Uso medicinal, y las imágenes tienen carga diferida y texto alternativo apropiado.""
+4. ""GET /api/plantas tiene p95 ≤ 1,5 s y los cambios de filtro se reflejan en ≤ 300 ms.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R010] Siembra por parcela y fases de crecimiento,"Requisito: HU-005
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54",Parcela QA preparada y otra sin preparar. Planta con ciclo y capacidad conocidos. Cuenta miembro y cuenta de prueba ajena. Reloj controlable.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Intentar sembrar en la parcela sin preparar y superar la capacidad en la parcela preparada""
+2. ""Sembrar como miembro con los datos válidos y repetir la misma solicitud de prueba con su claveSolicitud""
+3. ""Consultar cultivos en fechas representativas, cosechar y contrastar las reglas de frontend y backend mediante node:test""
+","1. ""Cada intento se rechaza con explicación específica y el huerto no cambia.""
+2. ""Se conserva un cultivo en la parcela y una sola recompensa. El intento con la cuenta ajena responde HTTP 403.""
+3. ""Se ven las fases 1 a 4 en parcela y la 5 al cosechar. La fase y la capacidad coinciden en ambos lados en el 100 % de la muestra.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,"[QA-R011] Clima, fase lunar y tolerancia a fallos","Requisito: HU-006
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Huerto QA con ubicación y fecha conocidas. Servicio climático simulado para medir llamadas y probar timeout. Dispositivos de escritorio, tableta y celular.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Consultar el panel con clima disponible en las tres resoluciones""
+2. ""Repetir consultas del mismo huerto y simular caída o demora del proveedor""
+","1. ""Temperatura, humedad, probabilidad de lluvia, iluminación lunar y consejo de cultivo son legibles sin desbordamiento.""
+2. ""La caché del servidor es de 5 minutos y el timeout máximo de 5 s. Se muestra un respaldo sin afirmar que está soleado y la fase lunar se calcula localmente.""
+","1. """"
+2. """"
+",,,1,,Regresión V1 sobre V2,,,
+,"[QA-R012] Actividades, cosecha y recompensas","Requisito: HU-007
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54",Cuenta QA inscrita en una tarea habilitada y cultivo maduro. Registrar puntos del jugador y del gremio antes de probar.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Completar una tarea elegible y cosechar el cultivo""
+2. ""Repetir la finalización y la cosecha de forma secuencial y concurrente en la base QA""
+3. ""Contrastar los ascensos al cruzar umbrales con QA-V205""
+","1. ""Se guardan el estado de cada acción y los puntos que corresponden al jugador y gremio.""
+2. ""Ninguna repetición agrega puntos ni duplica la recompensa. Las pruebas de integración muestran que se conserva la consistencia en PostgreSQL.""
+3. ""Los puntos acreditados y el rango reflejan los umbrales documentados.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,"[QA-R013] Perfil: edición, límites y pertenencia","Requisito: HU-008
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual y Postman (lectura)
+Issue de preparación: #54",Dos cuentas QA. Copia del texto original. Posibilidad de simular fallo de red.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Editar la descripción de la cuenta activa y recargar""
+2. ""Probar un texto por encima del límite mostrado y simular un fallo de guardado""
+3. ""Consultar y editar otro perfil QA mediante las operaciones documentadas con la cuenta activa""
+","1. ""El guardado se confirma y persiste. Se ven los puntos y la medalla actual.""
+2. ""El contador se actualiza en tiempo real. El mensaje explica el problema y el borrador se conserva.""
+3. ""GET /api/perfil/:id y PUT /api/perfil/:id/descripcion responden HTTP 403 para el perfil ajeno. Restaurar el texto propio al finalizar.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,[QA-R014] Presencia y ranking de gremios,"Requisito: HU-009
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual y Postman (lectura)
+Issue de preparación: #54","Dos cuentas QA de un gremio, otra ajena y ranking con puntos conocidos. Controlar el reloj y registrar el intervalo de escrituras configurado.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Consultar miembros activos, cerrar una sesión y comprobar a otra tras más de 15 minutos de inactividad""
+2. ""Consultar detalle del gremio como miembro y como cuenta ajena. Actualizar presencia sin sesión""
+3. ""Actualizar el ranking y verificar posiciones, puntos y miembros. Medir ranking y miembros en QA""
+","1. ""Se muestran activos en los últimos 15 min y pasan a desconectados cuando cierran sesión o exceden ese plazo.""
+2. ""El detalle autorizado incluye Cache-Control: no-store. La cuenta ajena recibe HTTP 403 y sin sesión la actualización de presencia recibe HTTP 401.""
+3. ""Los gremios están ordenados por puntaje y ambas consultas tienen p95 ≤ 1,5 s. La presencia respeta el intervalo mínimo de escrituras.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,"[QA-R015] Permisos, texto y auditoría del perfil del gremio","Requisito: HU-010
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Cuentas QA Oficial, Maestro, Aprendiz, Novato, Miembro, Fundador sin rango suficiente y cuenta externa. Copia de descripción y anuncio.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Editar como Oficial y Maestro con textos de 120 y 160 caracteres respectivamente""
+2. ""Superar cada límite y probar edición con roles no autorizados""
+3. ""Verificar la decisión RBAC en el servidor y revisar auditoria_acciones para los cambios autorizados""
+","1. ""Se muestran los contadores, el guardado se confirma y otros miembros ven el cambio.""
+2. ""Se rechazan entradas demasiado largas. Para roles no autorizados se oculta la edición y la API responde HTTP 403 sin guardar.""
+3. ""El permiso sale del rol almacenado, con FOR SHARE dentro de la transacción. Cada actualización registra usuario y hora UTC. Restaurar los textos originales.""
+","1. """"
+2. """"
+3. """"
+",,,1,,Regresión V1 sobre V2,,,
+,"[QA-V201] Ficha medicinal: fidelidad, advertencias y cobertura","Requisito: HU-016 / #84
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md | Datos MSP: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/datos_msp_plantas.md
+Método: Manual y Postman
+Issue de preparación: #54",Catálogo QA con las 29 plantas activas y datos curados del MSP (2017). Preparar una planta con ficha completa y otra sin receta detallada en Anexo 2.1.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Abrir Uso medicinal en una planta con ficha completa y contrastar los campos con la fuente""
+2. ""Abrir una planta sin receta detallada en Anexo 2.1""
+3. ""Revisar todas las fichas activas y consultar GET /api/plantas y GET /api/plantas/:id para contrastar sus datos""
+","1. ""Se muestran partes utilizadas, preparación, indicaciones, cualidad andina y fuente MSP según los datos curados.""
+2. ""Se muestra la clasificación respaldada por los anexos aplicables y se omiten recetas o dosis sin respaldo.""
+3. ""Las 29 de 29 plantas exponen datos medicinales respaldados. Cada ficha destaca sus contraindicaciones aplicables y mantiene visible el aviso de orientación y no sustitución de valoración médica.""
+","1. """"
+2. """"
+3. """"
+",,,2,,Funcional V2,,,
+,"[QA-V202] Región, piso altitudinal y compatibilidad","Requisito: HU-017 / #85
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Datos QA de Costa, Sierra y Amazonía con rangos que se cruzan y que quedan fuera. Huerto con altitud conocida.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Aplicar región, piso altitudinal y Compatibles con mi huerto en catálogo y selector de siembra""
+2. ""Combinar filtros y nombre sin resultados, y restablecerlos""
+3. ""Medir desde el cambio hasta la actualización de tarjetas y revisar la prueba unitaria de intersección""
+","1. ""Solo se ven plantas con coincidencia de región y altitud según los rangos de la muestra. Tarjeta y ficha muestran m s. n. m.""
+2. ""Aparece un mensaje informativo y un control que restablece todos los filtros en un clic.""
+3. ""La vista cambia en ≤ 300 ms. La prueba de intersección cubre conjuntos que coinciden y que no coinciden.""
+","1. """"
+2. """"
+3. """"
+",,,2,,Funcional V2,,,
+,[QA-V203] Altitud del huerto y advertencia al sembrar,"Requisito: HU-018 / #86
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Huerto QA con altitud conocida, planta con límites conocidos y parcela apta. Poder simular indisponibilidad de Open-Meteo.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Crear un gremio con coordenadas válidas y elevación disponible""
+2. ""Intentar sembrar a la altitud mínima, máxima y un valor interior del rango""
+3. ""Intentar sembrar fuera de rango. Probar Elegir otra planta y repetir con Sembrar de todas formas""
+4. ""Simular falla al consultar la elevación. Crear el gremio e intentar sembrar sin altitud registrada""
+","1. ""Se consulta Open-Meteo, se guarda altitud_msnm y el dato aparece en la información del huerto.""
+2. ""Los tres valores son compatibles y la siembra válida continúa sin advertencia. Los límites exactos están cubiertos en node:test.""
+3. ""Se muestran los valores de altitud y rango. Cancelar conserva la parcela. Tras la confirmación explícita, la siembra puede continuar si cumple las demás reglas.""
+4. ""Creación y siembra válidas continúan y se omite la advertencia de altitud.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,2,,Funcional V2,,,
+,"[QA-V204] Saberes ancestrales: contenido, progreso y permisos","Requisito: HU-019 / #87
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Huerto QA con ítems cumplidos y pendientes. Cuentas miembro, MSP y ajena. Fuente MSP y usuarios nuevos para la comprobación de comprensión.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Abrir Saberes ancestrales y contrastar los ítems con la lista de referencia del MSP""
+2. ""Confirmar un ítem como miembro. Abrir el mismo huerto como MSP""
+3. ""Verificar el rechazo sin sesión y como cuenta ajena para confirmar un ítem""
+4. ""Pedir a usuarios nuevos que identifiquen lo pendiente y el avance en celular y escritorio""
+","1. ""Se muestran las actividades, fases y referencias, con estados y porcentaje coherentes con los ítems registrados.""
+2. ""Se conserva quién confirmó el ítem y cuándo, y se actualiza el avance. MSP puede consultar el mismo estado en modo de solo lectura.""
+3. ""Las respuestas son HTTP 401 y 403 respectivamente. El estado y porcentaje permanecen iguales.""
+4. ""El estado y progreso se comprenden en menos de 30 s.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,2,,Funcional V2,,,
+,[QA-V205] Ascenso automático de rango en los tres umbrales,"Requisito: HU-007 V2 / #88
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Cuentas QA con puntos preparados alrededor de 50/51, 120/121 y 250/251. Tareas elegibles con recompensa conocida.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Acreditar puntos y verificar los valores 50, 51, 120, 121, 250 y 251""
+2. ""Revisar perfil, placa del juego y tabla de miembros inmediatamente después de un ascenso, y recargar""
+3. ""Repetir una finalización y verificar el registro de recompensa, puntos del gremio y rango en la prueba de integración""
+","1. ""Novato de 0 a 50, Aprendiz de 51 a 120, Oficial de 121 a 250 y Maestro desde 251.""
+2. ""Las tres vistas muestran el rango correcto de inmediato. El rango está guardado en PostgreSQL y se conserva al recargar.""
+3. ""Se acredita una sola recompensa. Jugador, gremio y rango quedan consistentes al finalizar la transacción.""
+","1. """"
+2. """"
+3. """"
+",,,2,,Funcional V2,,,
+,[QA-V206] Panel de supervisión MSP,"Requisito: HU-011 / #89
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Cuenta MSP creada administrativamente y cuenta jugador QA. Gremio con miembros, cultivos y checklist conocidos.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Abrir un gremio como supervisor en escritorio y celular""
+2. ""Consultar las operaciones MSP documentadas sin sesión y con cuenta jugador. Abrir la vista MSP con el jugador""
+3. ""Revisar pruebas automatizadas y Postman cuando estén disponibles las rutas MSP""
+","1. ""El encabezado indica Panel de Supervisión MSP (Solo lectura). Se ven miembros, rangos, puntos, cultivos y cumplimiento. Los controles para jugar o sembrar están ausentes.""
+2. ""La API responde HTTP 401 sin sesión y 403 con rol jugador. El jugador vuelve a su pantalla normal de juego.""
+3. ""El servidor verifica sesión y rol ministerial antes de consultar otros gremios.""
+","1. """"
+2. """"
+3. """"
+",,,2,,Funcional V2,,,
+,"[QA-V207] Ficha física MSP: guardado, validación y auditoría","Requisito: HU-012 / #90
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Cuenta QA MSP, cuenta jugador y huerto QA con datos originales. Rutas y catálogos de ficha física disponibles.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Guardar diseño, cerca, área positiva, suelo, riego, abono y observaciones. Volver a abrir la ficha""
+2. ""Omitir un catálogo obligatorio y probar área cero o negativa por separado. Verificar también la cuenta jugador""
+3. ""Revisar auditoria_acciones y medir una muestra de guardados QA""
+","1. ""Se conservan los datos técnicos y la fecha de revisión.""
+2. ""Cliente y servidor rechazan datos inválidos. La interfaz señala los campos y mantiene el borrador. El jugador no puede guardar.""
+3. ""Cada actualización válida registra supervisor, rol, huerto, acción, resumen y hora UTC. El registro es inmutable desde la aplicación y el guardado tiene p95 ≤ 1,5 s. Restaurar el huerto al terminar.""
+","1. """"
+2. """"
+3. """"
+",,,2,,Funcional V2,,,
+,[QA-V208] Evidencia fotográfica y revisión MSP,"Requisito: HU-014/HU-015 / #91
+Diseño: Ejecución condicionada a confirmación del alcance V2
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual
+Issue de preparación: #54","Confirmar HU-014/HU-015 en V2 tras el control del 10 de diciembre a las 18:00 de Ecuador. Actividades y cuentas QA. Imágenes ficticias, incluida una de cada tipo permitido.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Adjuntar y subir JPEG, PNG o WebP de hasta 5 MB por archivo como miembro autorizado""
+2. ""Repetir sin imagen, con formato inválido, con un archivo mayor de 5 MB y con cuenta ajena""
+3. ""Aprobar una entrega y rechazar otra con motivo. Probar rechazo sin motivo y repetir una aprobación""
+4. ""Revisar miniaturas, auditoría y medición de decisiones MSP""
+","1. ""Hay vista previa y progreso. Storage contiene el objeto, la base guarda su referencia y la entrega queda Pendiente de revisión.""
+2. ""El servidor rechaza las entradas y el acceso no autorizado. La interfaz conserva el contexto e indica el formato y tamaño permitidos cuando corresponde.""
+3. ""Aprobar acredita los puntos una sola vez. Rechazar exige motivo, lo muestra al gremio y permite reenviar sin acreditar puntos. Reaprobar devuelve HTTP 409.""
+4. ""Miniaturas con carga diferida. Cada decisión registra supervisor, decisión, motivo y hora UTC de forma inmutable. Aprobar o rechazar tiene p95 ≤ 1,5 s.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,3,,V2 condicional,,,
+,"[QA-C001] Carga API, filtros y rendimiento web","Requisito: HUC-001 / #92
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: JMeter, DevTools y PageSpeed Insights
+Issue de preparación: #54","Entorno QA autorizado. Cuentas jugador y MSP y recursos de prueba. Registrar versión, perfiles de carga, rampa, duración y datos usados.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Ejecutar JMeter con 10 a 25 usuarios concurrentes sobre plantas, gremios, huerto y rutas MSP de consulta implementadas, con el rol apropiado""
+2. ""Medir los cambios de búsqueda y filtros de región, tipo y altura en catálogo y selector""
+3. ""Generar reportes PageSpeed Insights Desktop y Mobile del despliegue y revisar los recursos indicados""
+","1. ""p95 ≤ 1,5 s y 0 % de HTTP 5xx. Conservar JTL y verificar respuestas exitosas para que errores de autorización no se cuenten como consultas válidas.""
+2. ""Las tarjetas se actualizan en ≤ 300 ms desde cada interacción medida.""
+3. ""Se guardan ambos reportes y se documentan imágenes optimizadas, carga diferida y bundle Vite de producción.""
+","1. """"
+2. """"
+3. """"
+",,,4,,Calidad V2,,,
+,"[QA-C002] Sesiones, acceso por rol, auditoría y SonarCloud","Requisito: HUC-002 / #93
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Postman, revisión QA y SonarCloud
+Issue de preparación: #54","Base QA, cuentas ficticias para cada rol, lista de rutas privadas y de operaciones críticas, acceso de revisión autorizado a configuración y reportes.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Revisar el almacenamiento de credenciales y comprobar QA-R005 y la persistencia de sesión con un reinicio controlado del backend""
+2. ""Validar la matriz de rutas con sesión ausente, rol no autorizado y rol autorizado usando pruebas automatizadas y Postman""
+3. ""Revisar eventos de ficha física MSP, decisiones sobre evidencias si aplican y cambios de perfil/anuncios de gremio""
+4. ""Revisar el análisis SonarCloud de main para la versión evaluada""
+","1. ""El 100 % de las contraseñas se almacena con bcrypt. HU-001 exige costo ≥ 12. La sesión persiste en PostgreSQL con cookie firmada HttpOnly y SameSite=Lax, además de Secure en producción. Repositorio y frontend carecen de secretos y archivos .env reales.""
+2. ""El 100 % de rutas privadas comprueba sesión y rol. Sin sesión devuelve HTTP 401. Con rol insuficiente devuelve HTTP 403.""
+3. ""Toda operación crítica aplicable conserva auditoría inmutable con ID, rol, acción, entidad y hora UTC.""
+4. ""Hay 0 vulnerabilidades abiertas, todos los Security Hotspots están revisados y Seguridad tiene calificación A.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,4,,Calidad V2,,,
+,"[QA-C003] Interacción, accesibilidad y adaptación","Requisito: HUC-003 / #94
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Manual, Selenium, SortSite y PageSpeed Insights
+Issue de preparación: #54","Despliegue QA, formularios y flujos principales inventariados, cuatro tipos de dispositivo y Chrome, Edge y Firefox.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Recorrer los errores de los formularios y las acciones del inventario""
+2. ""Ejecutar PageSpeed Insights Desktop y Mobile y guardar ambos reportes""
+3. ""Ejecutar los flujos en escritorio, laptop, tableta y celular con cobertura de Chrome, Edge y Firefox""
+4. ""Revisar rutas visibles y escanear enlaces internos con SortSite""
+","1. ""El 100 % informa en español qué pasó y cómo corregirlo, usando role=alert o role=status según corresponda.""
+2. ""Accessibility ≥ 85 en ambos modos. Revisar contraste, etiquetas y atributos alt.""
+3. ""Los flujos son operables sin desbordamiento horizontal. Adjuntar reporte SortSite y evidencias visuales.""
+4. ""Hay 0 enlaces internos rotos y ninguna pantalla Próximamente queda accesible desde controles o rutas visibles.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,4,,Calidad V2,,,
+,"[QA-C004] Mantenibilidad, análisis y CI","Requisito: HUC-004 / #95
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: CI, ESLint, SonarCloud y Qase
+Issue de preparación: #54",PR con commit identificado. Reportes de CI y SonarCloud. Matriz de casos e IDs Qase.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Revisar el Quality Gate de SonarCloud para la versión evaluada""
+2. ""Ejecutar ESLint en frontend y backend y revisar el nombre de ModalCantidadSiembra y comentarios en lógica de negocio""
+3. ""Revisar Quality CI en el PR hacia main y comparar Qase con la matriz""
+","1. ""Gate aprobado, 0 bugs críticos y duplicación ≤ 3 %. Registrar la complejidad ciclomática y el criterio de control usado por el equipo.""
+2. ""0 errores de ESLint en ambos. Nombre corregido y comentarios pertinentes. Registrar si el backend carece de una configuración ejecutable.""
+3. ""Pruebas node:test en frontend y backend, lint, build Vite y MkDocs en verde. Los casos funcionales y de calidad están registrados en Qase.""
+","1. """"
+2. """"
+3. """"
+",,,4,,Calidad V2,,,
+,[QA-C005] Evaluación de calidad en uso con participantes,"Requisito: HUC-005 / #96
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Protocolo manual con participantes
+Issue de preparación: #54","Convocar 3 a 5 usuarios externos. Preparar cuentas Jugador y MSP, computador y celular/tableta reales, 10 preguntas y una referencia de experto. Acordar el margen de tiempo antes de medir.","Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Pedir a cada persona cuatro tareas: consultar uso medicinal y contraindicaciones, reaccionar al aviso de altitud al sembrar, usar el checklist ancestral y supervisar como MSP""
+2. ""Aplicar el cuestionario de 10 ítems y clasificar respuestas conforme al método acordado""
+3. ""Pedir que identifiquen las contraindicaciones y el aviso de no sustitución médica. Registrar incidentes""
+4. ""Comparar tiempos promedio con la referencia de experto y documentar dispositivos y perfiles utilizados""
+","1. ""Al menos 85 % de las tareas se completan sin asistencia. Registrar intentos y ayuda por tarea. La efectividad representa 30 % de la evaluación.""
+2. ""Al menos 80 % de respuestas satisfactorias. Satisfacción representa 25 %.""
+3. ""El 100 % los identifica correctamente y se registran 0 incidentes de riesgo. Libertad de riesgo representa 20 %.""
+4. ""Cada tarea cumple el margen acordado. Se cubren al menos un computador y un celular o tableta, y ambos perfiles. Eficiencia y contexto representan 25 %.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,4,,Calidad V2,,,

@@ -52,6 +52,10 @@ nav:
   - Arquitectura y Diseño: arquitectura.md
   - Herramientas y Tecnologías: herramientas_tecnologias.md
   - Casos de Prueba con Resultados: casos_prueba.md
+  - Preparación QA:
+      - Guía de la issue 54: qa54/README.md
+      - Catálogo de casos: qa54/catalogo.md
+      - Validación de preparación: qa54/validacion_preparacion.md
   - Gestión V2: gestion.md
   - Seguimiento de diciembre: seguimiento-diciembre.md
   - Referencia de retroalimentación V1: retroalimentacion-v1.md
