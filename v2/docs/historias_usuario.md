@@ -37,7 +37,8 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
       <td colspan="3">
         <p><strong>Sabré que he terminado cuando se cumplan todos los criterios de aceptación a continuación:</strong></p>
         <ul>
-          <li><strong>Registro correcto de un nuevo jugador: Dada </strong>una persona sin cuenta que llena el formulario con su nombre, apellido, nombre de usuario, fecha de nacimiento, género y una contraseña de mínimo 8 caracteres, <strong>cuando </strong>presiona el botón de registrarse <strong>entonces </strong>el sistema guarda el nuevo usuario con 0 puntos y rango Novato, protege su contraseña y lo lleva a la pantalla de inicio de sesión. [ESCENARIO IDEAL]</li>
+          <li><strong>Registro correcto de un nuevo jugador: Dada </strong>una persona sin cuenta que llena el formulario con su nombre, apellido, nombre de usuario, fecha de nacimiento, género, una contraseña de mínimo 8 caracteres y marca los tres consentimientos obligatorios (términos y condiciones de uso, uso de datos personales y reglas de participación en el foro), <strong>cuando </strong>presiona el botón de registrarse <strong>entonces </strong>el sistema guarda el nuevo usuario con 0 puntos y rango Novato, registra sus aceptaciones, protege su contraseña y lo lleva a la pantalla de inicio de sesión. [ESCENARIO IDEAL]</li>
+          <li><strong>Registro sin consentimientos obligatorios: Dada </strong>una persona que intenta registrarse sin aceptar los términos y condiciones de uso, el uso de datos personales o las reglas de participación en el foro, <strong>cuando </strong>presiona el botón de registrarse <strong>entonces </strong>el sistema bloquea la creación de la cuenta y señala claramente los consentimientos pendientes. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
           <li><strong>Inicio de sesión correcto: Dada </strong>una cuenta de jugador ya registrada, <strong>cuando </strong>el usuario escribe su nombre de usuario y contraseña correctos y presiona iniciar sesión <strong>entonces </strong>el sistema inicia su sesión y lo lleva a la pantalla de selección de gremio (o directo al huerto si ya pertenece a uno). [ESCENARIO IDEAL]</li>
           <li><strong>Contraseña muy corta o nombre de usuario repetido: Dada </strong>una contraseña de menos de 8 caracteres o un nombre de usuario que ya está ocupado por otra persona, <strong>cuando </strong>el usuario intenta registrarse <strong>entonces </strong>el sistema no crea la cuenta y muestra un mensaje claro indicando qué dato debe corregir. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
           <li><strong>Datos incorrectos al iniciar sesión: Dada </strong>una contraseña equivocada o un usuario que no existe, <strong>cuando </strong>el jugador intenta iniciar sesión <strong>entonces </strong>el sistema rechaza el ingreso con HTTP 401 y muestra el mensaje unificado <code>"Usuario o contraseña incorrectos."</code> sin revelar si el usuario existe o no. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
@@ -233,6 +234,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <ul>
           <li><strong>Sembrar una planta en una posición del huerto: Dada </strong>la pantalla del huerto abierta con una parcela preparada y el selector de plantas activo, <strong>cuando </strong>el jugador escoge una planta, ingresa una cantidad válida dentro de la capacidad de la parcela, elige la parte a cosechar y confirma el ritual <strong>entonces </strong>el sistema dibuja la planta recién sembrada en esa parcela, guarda el cultivo y suma los puntos correspondientes. [ESCENARIO IDEAL]</li>
           <li><strong>Cambio de imagen de la planta según sus días de crecimiento: Dada </strong>una o más plantas ya sembradas en el huerto en diferentes fechas, <strong>cuando </strong>el jugador abre la pantalla del huerto <strong>entonces </strong>cada planta se muestra con el dibujo que corresponde a su etapa actual (fases 1 a 4 en parcela y fase 5 al cosechar). [ESCENARIO IDEAL]</li>
+          <li><strong>Reflejo visual del tipo de huerto y tipo de cerca: Dada </strong>la configuración física registrada para el huerto del gremio (tipo de huerto y tipo de cerca), <strong>cuando </strong>se renderiza el huerto virtual <strong>entonces </strong>la escena refleja visualmente el tipo de huerto, el tipo de cerca y las plantas sembradas en sus parcelas. [ESCENARIO IDEAL]</li>
           <li><strong>Intento de sembrar sin preparación o cantidad fuera de rango: Dada </strong>una parcela sin preparar o una cantidad que excede el máximo permitido, <strong>cuando </strong>se intenta guardar la siembra <strong>entonces </strong>el sistema impide el registro y muestra un aviso claro explicando el requisito faltante. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
           <li><strong>Exactitud de fases y capacidad:</strong> El cálculo de la fase visual según <code>ciclo_cultivo</code> y el límite máximo de plantas por área de parcela coincide al 100 % entre frontend y backend, verificado mediante pruebas automatizadas en <code>node:test</code>. [CALIDAD - ISO 25010: Adecuación funcional / Corrección funcional]</li>
           <li><strong>Idempotencia y control de pertenencia:</strong> La operación exige sesión activa y pertenencia al gremio (HTTP 403 para externos) y usa clave de idempotencia (<code>claveSolicitud</code>) para evitar cultivos o recompensas duplicadas ante doble clic o reintentos de red. [CALIDAD - ISO 25010: Seguridad / Integridad]</li>
@@ -328,7 +330,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
       <td colspan="3">
         <p><strong>Sabré que he terminado cuando se cumplan todos los criterios de aceptación a continuación:</strong></p>
         <ul>
-          <li><strong>Suma de puntos al completar tareas o cosechar: Dada </strong>una tarea pendiente en la lista de recordatorios o una planta lista para cosechar, <strong>cuando </strong>el jugador completa el recordatorio o cosecha la planta <strong>entonces </strong>el sistema le suma los puntos ganados y actualiza el puntaje acumulado del gremio. [ESCENARIO IDEAL]</li>
+          <li><strong>Suma de puntos al completar tareas o cosechar: Dada </strong>una tarea pendiente en la lista de recordatorios (preparación, siembra, cuidados de crecimiento, baño de las plantas, cosecha, limpieza, secado o empaquetado acorde al calendario lunar y conocimientos ancestrales) o una planta lista para cosechar, <strong>cuando </strong>el jugador completa el recordatorio o cosecha la planta <strong>entonces </strong>el sistema le suma los puntos ganados y actualiza el puntaje acumulado del gremio. [ESCENARIO IDEAL]</li>
           <li><strong>Ascenso automático de rango en tiempo real (V2): Dada </strong>una acreditación de puntos que hace que el jugador cruce un umbral de rango (Novato: 0–50, Aprendiz: 51–120, Oficial: 121–250, Maestro: &gt; 250), <strong>cuando </strong>se guarda la actividad completada <strong>entonces </strong>el sistema actualiza automáticamente el rango del jugador en la base de datos y lo refleja de inmediato en su perfil, en la placa del juego y en la tabla de miembros del gremio (corrigiendo la lectura de <code>rolGremio</code>). [ESCENARIO IDEAL]</li>
           <li><strong>Evitar puntos dobles si se intenta cosechar o completar dos veces lo mismo: Dada </strong>una planta que ya fue cosechada o un recordatorio que ya estaba completado, <strong>cuando </strong>el jugador intenta repetir la misma acción <strong>entonces </strong>el sistema no vuelve a sumar puntos ni permite completar dos veces la misma tarea. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
           <li><strong>Integridad transaccional bajo concurrencia:</strong> La acreditación de puntos, la sincronización del gremio y el recalculo de rango se ejecutan dentro de transacciones atómicas y triggers inmutables en PostgreSQL, verificados con pruebas automatizadas que descartan duplicación de recompensas. [CALIDAD - ISO 25010: Seguridad / Integridad]</li>
@@ -852,7 +854,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
       <td colspan="3">
         <p><strong>Sabré que he terminado cuando se cumplan todos los criterios de aceptación a continuación:</strong></p>
         <ul>
-          <li><strong>Consulta y registro del checklist de saberes ancestrales: Dada </strong>una sesión activa en el huerto de un gremio, <strong>cuando </strong>el jugador abre la sección de «Saberes ancestrales» (integrada al panel de actividades) <strong>entonces </strong>visualiza el listado estructurado según los Lineamientos MSP (preparación en luna oscura, siembra en cuarto creciente/llena, rituales de siembra/cosecha, asociación de cultivos sin fumigación química, señalética con nombre local/kichwa y color cálido-frío, secado a la sombra sin lavado post-cosecha, y etiquetado con caducidad de 6 o 12 meses según región) junto con el porcentaje de cumplimiento del huerto. [ESCENARIO IDEAL]</li>
+          <li><strong>Consulta y registro del checklist de saberes ancestrales: Dada </strong>una sesión activa en el huerto de un gremio, <strong>cuando </strong>el jugador abre la sección de «Saberes ancestrales» (integrada al panel de actividades) <strong>entonces </strong>visualiza el listado estructurado según los Lineamientos MSP cubriendo preparación en luna oscura, siembra en cuarto creciente/llena, cuidados y baño de las plantas, rituales de siembra y cosecha, asociación de cultivos sin fumigación química, señalética con nombre local/kichwa y color cálido-frío, limpieza y secado a la sombra sin lavado post-cosecha, y empaquetado/etiquetado con caducidad de 6 o 12 meses según región, junto con el porcentaje de cumplimiento y la visualización de las fuentes de información MSP (2017). [ESCENARIO IDEAL]</li>
           <li><strong>Visualización por el supervisor MSP: Dada </strong>una sesión de supervisor MSP revisando un gremio, <strong>cuando </strong>abre el detalle del huerto <strong>entonces </strong>puede ver el estado y porcentaje de la lista de chequeo de saberes ancestrales en modo solo lectura. [ESCENARIO IDEAL]</li>
           <li><strong>Intento de edición no autorizada o sin sesión: Dada </strong>una petición sin sesión o de un usuario ajeno al gremio intentando marcar ítems del checklist, <strong>cuando </strong>se envía al servidor <strong>entonces </strong>el backend la rechaza con HTTP 401/403 sin modificar los datos. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
           <li><strong>Pertinencia cultural y trazabilidad:</strong> Cada ítem del checklist está vinculado a su fase y referencia de los Lineamientos MSP (2017) y guarda quién y cuándo lo confirmó, asegurando consistencia con las tareas del huerto. [CALIDAD - ISO 25010: Adecuación funcional / Pertinencia funcional y Seguridad / Integridad]</li>
@@ -874,12 +876,59 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
   </tbody>
 </table>
 
+### HU-021: Mapa interactivo del Ecuador con los huertos y gremios registrados
+
+<table class="hu-table">
+  <tbody>
+    <tr>
+      <td class="hu-col-nro">
+        <p><strong>Nro:</strong> HU-021</p>
+      </td>
+      <td class="hu-col-titulo">
+        <p><strong>Título: Mapa interactivo del Ecuador con los huertos y gremios registrados</strong></p>
+      </td>
+      <td class="hu-col-meta">
+        <p><strong>Prioridad:</strong> Alta</p>
+        <p><strong>Estimación:</strong> 10 horas</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3">
+        <p><strong>Historia de usuario:</strong></p>
+        <p><strong>Como </strong>jugador o personal del Ministerio de Salud Pública <strong>quiero </strong>acceder a una pestaña con el mapa interactivo del Ecuador donde se muestren todos los gremios y huertos registrados con posibilidad de hacer zoom y consultar su información resumida, <strong>para </strong>ubicar geográficamente los huertos medicinales comunitarios activos en el país.</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3">
+        <p><strong>Sabré que he terminado cuando se cumplan todos los criterios de aceptación a continuación:</strong></p>
+        <ul>
+          <li><strong>Visualización de todos los huertos sobre el mapa del Ecuador: Dada </strong>una sesión activa en la pestaña del mapa nacional, <strong>cuando </strong>el usuario abre la vista <strong>entonces </strong>el sistema despliega el mapa interactivo del Ecuador usando Leaflet y OpenStreetMap con un marcador en las coordenadas reales de cada gremio registrado y permite hacer zoom y desplazamiento libremente. [ESCENARIO IDEAL]</li>
+          <li><strong>Consulta resumida al seleccionar un marcador: Dada </strong>la vista del mapa con marcadores visibles, <strong>cuando </strong>el usuario hace clic sobre el pin de un gremio <strong>entonces </strong>se muestra una tarjeta emergente con el nombre del gremio, su ubicación aproximada, su altitud en m s. n. m., sus puntos acumulados y el número de cultivos activos. [ESCENARIO IDEAL]</li>
+          <li><strong>Gremios sin coordenadas válidas o falla de carga de mosaicos del mapa: Dada </strong>una falla temporal de red al cargar las capas de OpenStreetMap o un gremio antiguo sin coordenadas, <strong>cuando </strong>se abre el mapa <strong>entonces </strong>el sistema omite marcadores inválidos sin romper la vista y muestra un aviso claro de recuperación si los mosaicos no cargan. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
+          <li><strong>Adaptabilidad y respuesta ágil del mapa:</strong> El mapa nacional carga los marcadores desde la API en ≤ 1,5 s y es totalmente operable mediante gestos táctiles en celular y tableta y con ratón en escritorio. [CALIDAD - ISO 25010: Portabilidad / Adaptabilidad y Eficiencia de rendimiento]</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3">
+        <p><strong>Tareas de implementación:</strong></p>
+        <ul>
+          <li>Diseñar la pestaña del mapa nacional del Ecuador con marcadores y tarjeta resumen por gremio (2 horas).</li>
+          <li>Exponer endpoint de consulta de ubicaciones públicas de gremios (nombre, latitud, longitud, altitud, puntos y cultivos) en el backend (2 horas).</li>
+          <li>Implementar la vista interactiva con React-Leaflet, zoom, centrado en Ecuador y popups informativos (4 horas).</li>
+          <li>Probar visualización, zoom, selección de pines y comportamiento ante fallos de red en escritorio y móvil (2 horas).</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 ---
 
-## 3. HISTORIAS DE USUARIO DE CALIDAD TRANSVERSALES 25010 e  ISO 25019)
+## 3. HISTORIAS DE USUARIO DE CALIDAD TRANSVERSALES (ISO 25010 e ISO 25019)
 
 
-### HUC-001: Eficiencia de desempeño y comportamiento temporal
+### HUC-001: Fiabilidad y eficiencia de rendimiento
 
 <table class="hu-table">
   <tbody>
@@ -888,33 +937,34 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Nro:</strong> HUC-001</p>
       </td>
       <td class="hu-col-titulo">
-        <p><strong>Título: Eficiencia de desempeño y comportamiento temporal (ISO/IEC 25010:2023)</strong></p>
+        <p><strong>Título: Fiabilidad y eficiencia de rendimiento (ISO 25010)</strong></p>
       </td>
       <td class="hu-col-meta">
-        <p><strong>Prioridad:</strong> Alta (15 %)</p>
-        <p><strong>Característica:</strong> Eficiencia de desempeño</p>
+        <p><strong>Prioridad:</strong> Alta (Fiabilidad 12 %, Eficiencia 4 %)</p>
+        <p><strong>Característica:</strong> Fiabilidad y Eficiencia de rendimiento</p>
       </td>
     </tr>
     <tr>
       <td colspan="3">
         <p><strong>Historia de calidad:</strong></p>
-        <p><strong>Como </strong>usuario general del huerto virtual <strong>quiero </strong>que las pantallas, filtros y operaciones del servidor respondan de manera ágil y consistente, <strong>para </strong>completar mis tareas del huerto sin esperas prolongadas ni bloqueos.</p>
+        <p><strong>Como </strong>usuario general del huerto virtual <strong>quiero </strong>que la aplicación esté disponible sin caídas, libre de fallos críticos y responda con agilidad en sus pantallas y consultas, <strong>para </strong>completar mis actividades del huerto sin interrupciones ni bloqueos.</p>
       </td>
     </tr>
     <tr>
       <td colspan="3">
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
-          <li><strong>Tiempo de respuesta de API REST (JMeter):</strong> Bajo una prueba de carga ligera con Apache JMeter (10 a 25 usuarios concurrentes sobre <code>/api/plantas</code>, <code>/api/gremios</code>, <code>/api/huertos/:id</code> y <code>/api/msp/*</code>), el percentil 95 (p95) del tiempo de respuesta es ≤ 1,5 s y la tasa de errores HTTP 5xx es 0 %. [Comportamiento temporal]</li>
-          <li><strong>Respuesta de filtros en cliente:</strong> Las búsquedas y filtros de región, tipo y altura en el catálogo y en el selector de siembra actualizan la vista en ≤ 300 ms. [Comportamiento temporal]</li>
-          <li><strong>Rendimiento web medido (PageSpeed Insights):</strong> El producto desplegado cuenta con reportes documentados de Google PageSpeed Insights en modo <em>Desktop</em> y <em>Mobile</em>, aplicando las optimizaciones críticas (imágenes optimizadas, carga diferida <code>loading="lazy"</code> y bundle de producción Vite). [Comportamiento temporal / Utilización de recursos]</li>
+          <li><strong>Ausencia de fallos y cobertura de pruebas:</strong> La suite automatizada del backend y frontend pasa al 100 % en CI y los casos ejecutados en Qase reportan 0 fallos críticos abiertos antes de la entrega. [Fiabilidad / Ausencia de fallos]</li>
+          <li><strong>Disponibilidad y tolerancia a fallos externos:</strong> La aplicación desplegada permanece en línea durante toda la evaluación, bloquea operaciones repetidas que dupliquen puntos y continúa operando sin caídas si falla el servicio de clima o elevación. [Fiabilidad / Disponibilidad y Tolerancia a fallos]</li>
+          <li><strong>Tiempo de respuesta de API REST y filtros:</strong> Bajo prueba de carga en Apache JMeter de 10 a 25 usuarios concurrentes sobre <code>/api/plantas</code>, <code>/api/gremios</code>, <code>/api/huertos/:id</code> y <code>/api/msp/*</code>, el percentil 95 del tiempo de respuesta es ≤ 1,5 s con 0 % de errores HTTP 5xx, y los filtros de catálogo en cliente responden en ≤ 300 ms. [Eficiencia de rendimiento / Comportamiento temporal]</li>
+          <li><strong>Rendimiento web medido:</strong> El producto desplegado cuenta con reportes documentados de PageSpeed Insights en escritorio y móvil, aplicando imágenes optimizadas, carga diferida <code>loading="lazy"</code> y compilación de producción Vite. [Eficiencia de rendimiento / Utilización de recursos]</li>
         </ul>
       </td>
     </tr>
   </tbody>
 </table>
 
-### HUC-002: Seguridad — Confidencialidad, integridad y no repudio
+### HUC-002: Seguridad — Confidencialidad, integridad y autenticidad
 
 <table class="hu-table">
   <tbody>
@@ -923,7 +973,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Nro:</strong> HUC-002</p>
       </td>
       <td class="hu-col-titulo">
-        <p><strong>Título: Seguridad — Confidencialidad, integridad y no repudio (ISO/IEC 25010:2023)</strong></p>
+        <p><strong>Título: Seguridad — Confidencialidad, integridad y autenticidad (ISO 25010)</strong></p>
       </td>
       <td class="hu-col-meta">
         <p><strong>Prioridad:</strong> Alta (20 %)</p>
@@ -933,7 +983,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
     <tr>
       <td colspan="3">
         <p><strong>Historia de calidad:</strong></p>
-        <p><strong>Como </strong>usuario general del huerto virtual <strong>quiero </strong>que las cuentas, sesiones, permisos por rol y acciones críticas estén protegidos y auditados en el servidor, <strong>para </strong>evitar accesos indebidos, manipulación de puntos o pérdida de trazabilidad institucional.</p>
+        <p><strong>Como </strong>usuario general del huerto virtual <strong>quiero </strong>que las cuentas, sesiones, permisos por rol y acciones críticas estén protegidos, autenticados y auditados en el servidor, <strong>para </strong>evitar accesos indebidos, suplantación, manipulación de puntos o pérdida de trazabilidad institucional.</p>
       </td>
     </tr>
     <tr>
@@ -941,16 +991,16 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
           <li><strong>Confidencialidad de credenciales y sesiones:</strong> El 100 % de las contraseñas se guarda con <code>bcrypt</code>, el login responde un mensaje único sin enumeración de usuarios, las sesiones persisten en PostgreSQL con cookies <code>HttpOnly</code>, <code>SameSite=Lax</code> y <code>Secure</code> en producción, y ningún secreto o variable <code>.env</code> existe en el repositorio ni en el frontend. [Confidencialidad]</li>
-          <li><strong>Integridad y control de acceso por rol (RBAC):</strong> El 100 % de los endpoints privados valida sesión y rol en el servidor (<code>HTTP 401</code> sin sesión; <code>HTTP 403</code> para roles no autorizados como Jugador accediendo a <code>/api/msp/*</code> o Miembro editando perfil del gremio), verificado mediante pruebas automatizadas y colección Postman. [Integridad]</li>
-          <li><strong>No repudio y responsabilidad mediante auditoría:</strong> Toda operación crítica (registro/edición de ficha física MSP, aprobación/rechazo de evidencias, cambios de perfil/anuncios del gremio) escribe un registro inmutable en <code>auditoria_acciones</code> con ID de usuario, rol, acción, entidad afectada y timestamp UTC. [No repudio / Responsabilidad]</li>
-          <li><strong>Ausencia de vulnerabilidades en análisis estático:</strong> El análisis de SonarCloud sobre la rama <code>main</code> reporta 0 vulnerabilidades abiertas y todos los <em>Security Hotspots</em> revisados (calificación de Seguridad <code>A</code>). [Confidencialidad / Integridad]</li>
+          <li><strong>Autenticidad y segregación de cuentas:</strong> El sistema autentica de forma diferenciada a jugadores y supervisores MSP, impide crear cuentas MSP desde el registro público y valida sesiones activas persistentes en cada solicitud privada. [Autenticidad]</li>
+          <li><strong>Integridad y control de acceso por rol:</strong> El 100 % de los endpoints privados valida sesión y rol en el servidor con <code>HTTP 401</code> sin sesión y <code>HTTP 403</code> para roles no autorizados, verificado mediante pruebas automatizadas y colección Postman. [Integridad]</li>
+          <li><strong>No repudio, responsabilidad y análisis estático:</strong> Toda operación crítica escribe un registro inmutable en <code>auditoria_acciones</code> con usuario, rol, acción, entidad y fecha UTC, y SonarCloud reporta 0 vulnerabilidades abiertas con calificación de Seguridad <code>A</code>. [No repudio / Responsabilidad / Integridad]</li>
         </ul>
       </td>
     </tr>
   </tbody>
 </table>
 
-### HUC-003: Capacidad de interacción, mensajes claros y adaptabilidad multi-dispositivo
+### HUC-003: Capacidad de interacción y flexibilidad
 
 <table class="hu-table">
   <tbody>
@@ -959,27 +1009,27 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Nro:</strong> HUC-003</p>
       </td>
       <td class="hu-col-titulo">
-        <p><strong>Título: Capacidad de interacción, mensajes claros y adaptabilidad (ISO/IEC 25010:2023)</strong></p>
+        <p><strong>Título: Capacidad de interacción y flexibilidad (ISO 25010)</strong></p>
       </td>
       <td class="hu-col-meta">
-        <p><strong>Prioridad:</strong> Alta (25 %)</p>
-        <p><strong>Característica:</strong> Capacidad de interacción</p>
+        <p><strong>Prioridad:</strong> Alta (Usabilidad 20 %, Portabilidad y Flexibilidad 10 %)</p>
+        <p><strong>Característica:</strong> Usabilidad y Portabilidad</p>
       </td>
     </tr>
     <tr>
       <td colspan="3">
         <p><strong>Historia de calidad:</strong></p>
-        <p><strong>Como </strong>usuario general del huerto virtual <strong>quiero </strong>contar con una interfaz comprensible, accesible, adaptable a computador, laptop, tableta o celular y con mensajes claros ante cualquier acción o error, <strong>para </strong>operar el sistema sin capacitación previa ni bloqueos visuales.</p>
+        <p><strong>Como </strong>usuario general del huerto virtual <strong>quiero </strong>contar con una interfaz clara, inclusiva, motivadora, adaptable a distintos dispositivos y capaz de escalar con más usuarios, <strong>para </strong>operar el sistema sin capacitación previa ni bloqueos visuales.</p>
       </td>
     </tr>
     <tr>
       <td colspan="3">
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
-          <li><strong>Claridad y completitud de mensajes:</strong> El 100 % de los formularios y acciones con error muestran mensajes en español natural indicando qué ocurrió y cómo corregirlo, usando roles ARIA (<code>role="alert"</code> / <code>role="status"</code>). [Operabilidad / Protección frente a errores]</li>
-          <li><strong>Accesibilidad verificada:</strong> El reporte de Google PageSpeed Insights alcanza un puntaje de <em>Accessibility</em> ≥ 85 en escritorio y móvil, verificando contraste, etiquetas de formulario y atributos <code>alt</code>. [Inclusividad / Reconocibilidad de la adecuación]</li>
-          <li><strong>Compatibilidad multi-navegador y adaptabilidad responsiva:</strong> Todos los flujos principales son operables sin desbordamiento horizontal en escritorio, laptop, tableta y celular, y en al menos 3 navegadores (Chrome, Edge, Firefox), respaldado con reporte de SortSite y evidencias visuales. [Flexibilidad / Adaptabilidad]</li>
-          <li><strong>Sin enlaces rotos ni vistas incompletas:</strong> No existen botones ni rutas visibles hacia pantallas del estilo "Próximamente" en V2 y el escaneo de SortSite reporta 0 enlaces internos rotos. [Consistencia operacional]</li>
+          <li><strong>Facilidad de operación y protección contra errores:</strong> El 100 % de los formularios muestra mensajes claros en español con roles ARIA, valida entradas antes de guardar, incluye consentimientos obligatorios en registro y presenta fuentes de información visibles de MSP y Open-Meteo sin enlaces rotos en SortSite. [Facilidad de operación / Protección contra errores de usuario]</li>
+          <li><strong>Involucramiento del usuario:</strong> La interfaz integra mecánicas activas de gamificación con puntos, ascensos de rango, rankings de gremios, mapa nacional de huertos y seguimiento visual de saberes ancestrales. [Involucramiento del usuario]</li>
+          <li><strong>Inclusividad verificada:</strong> El reporte de PageSpeed Insights alcanza un puntaje de <em>Accessibility</em> ≥ 85 en escritorio y móvil, verificando contraste, etiquetas de formulario, textos alternativos y lenguaje comprensible. [Inclusividad]</li>
+          <li><strong>Adaptabilidad y escalabilidad:</strong> Todos los flujos principales funcionan sin desbordamiento horizontal en computador, laptop, tableta y celular y en Chrome, Edge y Firefox, mientras el backend sin estado en memoria y PostgreSQL sostienen de 10 a 25 usuarios concurrentes en JMeter con 0 % de errores 5xx. [Adaptabilidad / Escalabilidad]</li>
         </ul>
       </td>
     </tr>
@@ -995,33 +1045,33 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Nro:</strong> HUC-004</p>
       </td>
       <td class="hu-col-titulo">
-        <p><strong>Título: Mantenibilidad y calidad interna del código (ISO/IEC 25010:2023)</strong></p>
+        <p><strong>Título: Mantenibilidad y calidad interna del código (ISO 25010)</strong></p>
       </td>
       <td class="hu-col-meta">
-        <p><strong>Prioridad:</strong> Media (5 %)</p>
+        <p><strong>Prioridad:</strong> Alta (12 %)</p>
         <p><strong>Característica:</strong> Mantenibilidad</p>
       </td>
     </tr>
     <tr>
       <td colspan="3">
         <p><strong>Historia de calidad:</strong></p>
-        <p><strong>Como </strong>desarrollador <strong>quiero </strong>que el código cumpla estándares de estilo, modularidad, documentación y pruebas automatizadas en integración continua, <strong>para </strong>facilitar futuras evoluciones (como la Versión 3) con bajo riesgo de introducir defectos.</p>
+        <p><strong>Como </strong>desarrollador <strong>quiero </strong>que el código sea modular, fácil de analizar, fácil de modificar y completamente comprobable mediante pruebas automatizadas en integración continua, <strong>para </strong>facilitar futuras evoluciones con bajo riesgo de introducir defectos.</p>
       </td>
     </tr>
     <tr>
       <td colspan="3">
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
-          <li><strong>Compuerta de calidad aprobada (SonarCloud):</strong> El proyecto aprueba el <em>Quality Gate</em> en SonarCloud con 0 bugs críticos, duplicación de código ≤ 3 % y complejidad ciclomática controlada tras la refactorización de V2. [Modificabilidad / Analizabilidad]</li>
-          <li><strong>Estándares de codificación y nombrado:</strong> ESLint ejecuta con 0 errores en frontend y backend, se corrigen nombres con errores ortográficos (como <code>ModalCantidadSimebra</code> → <code>ModalCantidadSiembra</code>) y se incorporan comentarios útiles en la lógica de negocio. [Analizabilidad / Modificabilidad]</li>
-          <li><strong>Integración continua y cobertura de pruebas:</strong> El workflow <code>.github/workflows/ci.yml</code> ejecuta en verde en cada Pull Request hacia <code>main</code> las pruebas <code>node:test</code> (backend y frontend), lint, compilación Vite y compilación de documentación MkDocs, con todos los casos de prueba funcionales y de calidad registrados en Qase.io. [Capacidad de prueba]</li>
+          <li><strong>Modularidad y reusabilidad:</strong> El proyecto mantiene una separación clara en rutas, controladores, servicios y componentes reutilizables, verificada en revisión de PR y análisis de SonarCloud. [Modularidad / Reusabilidad]</li>
+          <li><strong>Fácil de analizar y fácil de modificar:</strong> El Quality Gate de SonarCloud aprueba con 0 bugs críticos, duplicación ≤ 3 % y complejidad ciclomática controlada, y ESLint ejecuta con 0 errores y nombres consistentes. [Fácil de analizar / Fácil de modificar]</li>
+          <li><strong>Capacidad para ser probado:</strong> El workflow <code>.github/workflows/ci.yml</code> ejecuta en verde en cada Pull Request las pruebas <code>node:test</code> del backend y frontend, lint, compilación Vite y compilación MkDocs, con los casos registrados en Qase. [Capacidad para ser probado]</li>
         </ul>
       </td>
     </tr>
   </tbody>
 </table>
 
-### HUC-005: Calidad en uso — Efectividad, eficiencia, satisfacción y libertad de riesgo
+### HUC-005: Calidad en uso — Efectividad, eficiencia, satisfacción, libertad de riesgo y cobertura de contexto
 
 <table class="hu-table">
   <tbody>
@@ -1030,11 +1080,11 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Nro:</strong> HUC-005</p>
       </td>
       <td class="hu-col-titulo">
-        <p><strong>Título: Calidad en uso — Efectividad, eficiencia, satisfacción y libertad de riesgo (ISO/IEC 25019:2023)</strong></p>
+        <p><strong>Título: Calidad en uso — Efectividad, eficiencia, satisfacción, libertad de riesgo y cobertura de contexto (ISO 25019)</strong></p>
       </td>
       <td class="hu-col-meta">
-        <p><strong>Prioridad:</strong> Alta (Matriz Calidad en Uso)</p>
-        <p><strong>Norma:</strong> ISO/IEC 25019:2023</p>
+        <p><strong>Prioridad:</strong> Alta (ISO 25019)</p>
+        <p><strong>Norma:</strong> ISO 25019</p>
       </td>
     </tr>
     <tr>
@@ -1047,10 +1097,11 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
       <td colspan="3">
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
-          <li><strong>Efectividad en prueba con usuarios reales (30 %):</strong> En una sesión guiada con 3 a 5 usuarios externos ejecutando 4 tareas clave (consultar uso medicinal y contraindicaciones, sembrar reaccionando a la alerta de altitud, usar la lista de chequeo de saberes ancestrales y supervisar un huerto como MSP), la tasa de tareas completadas sin asistencia es ≥ 85 %. [Efectividad]</li>
-          <li><strong>Satisfacción percibida (25 %):</strong> Al finalizar la sesión, el cuestionario de 10 ítems (escala Likert / SUS) obtiene ≥ 80 % de respuestas satisfactorias. [Satisfacción]</li>
-          <li><strong>Libertad de riesgo en salud y seguridad (20 %):</strong> El 100 % de los participantes identifica correctamente las contraindicaciones de las plantas medicinales y el aviso de no sustitución médica (0 incidentes de riesgo detectados). [Libertad de riesgo]</li>
-          <li><strong>Eficiencia y cobertura de contexto (25 %):</strong> El tiempo promedio de ejecución por tarea se mantiene dentro del margen esperado respecto a un usuario experto y las pruebas cubren al menos dos dispositivos reales (computador y celular/tableta) y ambos perfiles (jugador y MSP). [Eficiencia / Cobertura de contexto]</li>
+          <li><strong>Efectividad en prueba con usuarios reales (30 %):</strong> En una sesión guiada con 3 a 5 usuarios externos ejecutando 4 tareas clave (consultar uso medicinal y contraindicaciones, sembrar reaccionando a la alerta de altitud, usar el checklist de saberes ancestrales y supervisar un huerto como MSP), la tasa de tareas completadas sin asistencia es ≥ 85 % y las tareas con error son ≤ 15 %. [Efectividad]</li>
+          <li><strong>Satisfacción percibida (25 %):</strong> Al finalizar la sesión, el cuestionario de 10 ítems obtiene ≥ 80 % de respuestas satisfactorias sin quejas bloqueantes. [Satisfacción]</li>
+          <li><strong>Libertad de riesgo en salud y seguridad (20 %):</strong> El 100 % de los participantes identifica correctamente las contraindicaciones de las plantas medicinales y el aviso de no sustitución médica con 0 incidentes de riesgo. [Libertad de riesgo]</li>
+          <li><strong>Eficiencia en ejecución de tareas (15 %):</strong> El tiempo promedio de ejecución por tarea se mantiene cercano al tiempo de referencia de un usuario experto. [Eficiencia]</li>
+          <li><strong>Cobertura de contexto (10 %):</strong> Las pruebas cubren al menos dos dispositivos reales (computador y celular o tableta) y ambos perfiles de usuario (jugador y supervisor MSP) con 0 contextos inaceptables. [Cobertura de contexto]</li>
         </ul>
       </td>
     </tr>
