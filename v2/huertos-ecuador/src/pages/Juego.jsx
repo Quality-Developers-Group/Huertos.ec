@@ -12,7 +12,7 @@ import { DURACION_RIEGO_MS, HERRAMIENTAS_HUERTO } from '../data/herramientasHuer
 import { iconoHuerto } from '../data/iconosHuerto'
 import { DURACION_COSECHA_MS } from '../data/fasesPlanta'
 import Parcela from '../components/Parcela/Parcela'
-import ModalCantidadSiembra from '../components/ModalCantidadSimebra/ModalCantidadSiembra'
+import ModalCantidadSiembra from '../components/ModalCantidadSiembra/ModalCantidadSiembra'
 import BotonLateral from '../components/BotonLateral/BotonLateral'
 import IconoHerramienta from '../components/BotonLateral/IconoHerramienta'
 import IconoEstado from '../components/IconoEstado/IconoEstado'
@@ -28,7 +28,6 @@ import styles from './css/Juego.module.css'
 // Las descripciones son fijas, no vienen de la base.
 const BOTONES = [
   { clave: 'ajustes',       nombre: 'Ajustes',       etiqueta: 'Ajustes',       icono: { src: iconoHuerto('herramientas', 'ajustes') }, descripcion: 'Cambia las opciones de tu cuenta y del juego.', accion: 'panel' },
-  { clave: 'foro',          nombre: 'Foro',          etiqueta: 'Foro',          icono: { src: iconoHuerto('herramientas', 'foro') }, descripcion: 'Conversa con otros jardineros.',               accion: 'ruta', destino: '/foro' },
   { clave: 'gremio',        nombre: 'Gremio',        etiqueta: 'Gremio',        icono: { src: iconoHuerto('herramientas', 'gremio') }, descripcion: 'Mira a tu gremio y su ranking.',               accion: 'ruta', destino: '/gremio' },
   { clave: 'catalogo',      nombre: 'Catálogo',      etiqueta: 'Catálogo',      icono: { src: iconoHuerto('herramientas', 'catalogo') }, descripcion: 'Consulta las plantas disponibles.',            accion: 'ruta', destino: '/catalogo-plantas' },
   { clave: 'recordatorios', nombre: 'Recordatorios', etiqueta: 'Recordatorios', icono: { src: iconoHuerto('herramientas', 'recordatorios') }, descripcion: 'Revisa tus tareas pendientes.',                accion: 'pendiente' },
@@ -94,6 +93,7 @@ function Juego() {
       const receipt=result.comprobante||result
       const premio=result.puntosOtorgados??receipt.recompensas?.find(r=>String(r.usuarioId)===String(usuarioActual.id))?.puntos
       setMensajeAccion(premio!=null?`Actividad guardada. Sumaste ${premio} puntos.`:'Acción guardada.')
+      recargarPerfil()
       const cosecha=checklist.tareas.find(t=>t.id===receipt.id&&t.actividad.codigo==='cosecha')
       if(cosecha) {
         setModal(null)
@@ -103,7 +103,6 @@ function Juego() {
         setCosechaAnimada(null)
       }
       recargar()
-      recargarPerfil()
       return result
     } catch(error) { setErrorAccion(error.message); return null }
     finally {enCurso.current=false;setLoadingAccion(false)}

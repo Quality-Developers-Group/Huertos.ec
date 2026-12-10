@@ -350,6 +350,7 @@ test('PostgreSQL: finalizaciones concurrentes e inscripción simultánea no dupl
       await db.query(await readFile(new URL('../database/migrations/20261108_002_solicitudes_checklist.sql', import.meta.url), 'utf8'))
       await db.query(await readFile(new URL('../database/migrations/20261108_003_programacion_checklist.sql', import.meta.url), 'utf8'))
       await installCurrentSchema(db)
+      await db.query(await readFile(new URL('../database/migrations/20261209_008_rango_jugador.sql', import.meta.url), 'utf8'))
       await db.query(`INSERT INTO usuario_general(id_usuario) VALUES(5),(6),(8);
         INSERT INTO huerto VALUES(42,10);
         INSERT INTO miembro_gremio VALUES(5,10),(6,10),(8,10);
@@ -362,8 +363,8 @@ test('PostgreSQL: finalizaciones concurrentes e inscripción simultánea no dupl
     const results = await Promise.all(['5', '6', '5', '6'].map(user =>
       transaction(db => completeTask(db, user, '42', '1', allow))))
     for (const result of results) assert.deepEqual(result, results[0])
-    assert.deepEqual((await pool.query('SELECT puntos FROM usuario_general ORDER BY id_usuario')).rows,
-      [{ puntos: 30 }, { puntos: 30 }, { puntos: 0 }])
+    assert.deepEqual((await pool.query('SELECT puntos,rango FROM usuario_general ORDER BY id_usuario')).rows,
+      [{ puntos: 30, rango: 'Novato' }, { puntos: 30, rango: 'Novato' }, { puntos: 0, rango: 'Novato' }])
 
     const race = await Promise.allSettled([
       transaction(db => completeTask(db, '5', '42', '2', allow)),
@@ -385,7 +386,8 @@ test('PostgreSQL: finalizaciones concurrentes e inscripción simultánea no dupl
     const input = { claveSolicitud:'23f70b94-af20-46c5-9f88-7db0887a6cac',zonaId:'1' }
     const watering = await Promise.all([1, 2, 3, 4].map(() => transaction(db => recordWatering(db, '5', '42', input,{ahora:new Date(),zonaHoraria:'America/Guayaquil'}))))
     for (const result of watering) assert.deepEqual(result, watering[0])
-    assert.equal((await pool.query('SELECT puntos FROM usuario_general WHERE id_usuario=5')).rows[0].puntos, 125)
+    assert.deepEqual((await pool.query('SELECT puntos,rango FROM usuario_general WHERE id_usuario=5')).rows[0],
+      { puntos: 125, rango: 'Oficial' })
     assert.equal((await pool.query('SELECT count(*)::int AS n FROM solicitudes_checklist')).rows[0].n, 1)
     // Dos tareas legadas de abono para el mismo cultivo no pueden premiarse en paralelo.
     const fertilizerTasks=(await pool.query(`INSERT INTO tareas_huerto(codigo_actividad,id_huerto,id_planta,fecha_siembra,modalidad)
@@ -409,6 +411,32 @@ test('PostgreSQL: finalizaciones concurrentes e inscripción simultánea no dupl
     // Exclusivamente la base local de prueba validada arriba, creada por este test.
     if (created) await pool.query('DROP SCHEMA huertos CASCADE')
     await pool.end()
+  }
+})
+
+test('008: recalcula el rango de jugadores existentes y respeta todos los umbrales', { skip: !url }, async () => {
+  const target = new URL(url)
+  assert.ok(['localhost', '127.0.0.1'].includes(target.hostname))
+  assert.equal(target.pathname, '/gr2_checklist_test')
+  const db = new pg.Client({ connectionString: url })
+  await db.connect()
+  try {
+    await db.query(`BEGIN; CREATE SCHEMA huertos;
+      CREATE TABLE huertos.usuario_general(id_usuario bigint PRIMARY KEY, puntos integer DEFAULT 0);
+      INSERT INTO huertos.usuario_general VALUES (1, 0), (2, 50), (3, 51), (4, 120), (5, 121), (6, 250), (7, 251);`)
+    const migration = await readFile(new URL('../database/migrations/20261209_008_rango_jugador.sql', import.meta.url), 'utf8')
+    await db.query(migration)
+    await db.query(migration)
+    const { rows } = await db.query('SELECT puntos, rango FROM huertos.usuario_general ORDER BY id_usuario')
+    assert.deepEqual(rows.map(({ puntos, rango }) => [puntos, rango]), [
+      [0, 'Novato'], [50, 'Novato'], [51, 'Aprendiz'], [120, 'Aprendiz'],
+      [121, 'Oficial'], [250, 'Oficial'], [251, 'Maestro'],
+    ])
+    const updated = await db.query('UPDATE huertos.usuario_general SET puntos = puntos + 1 WHERE id_usuario = 6 RETURNING rango')
+    assert.equal(updated.rows[0].rango, 'Maestro')
+  } finally {
+    await db.query('ROLLBACK')
+    await db.end()
   }
 })
 
