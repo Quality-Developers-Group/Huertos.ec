@@ -1,0 +1,14 @@
+﻿v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,1,,Regresión V1 sobre V2,1,,
+,[QA-R001] Formulario de inicio de sesión,"Requisito: HU-001
+Diseño: Diseñado según la especificación de Emilio. Pendiente de revisión QA
+Ejecución: No ejecutado
+Fuente: Regresión V1: https://github.com/Quality-Developers-Group/Huertos.ec/blob/v1.0/docs/casos_prueba.md. Criterios actualizados V2: https://github.com/Quality-Developers-Group/Huertos.ec/blob/a67a7f0531e4e953860e9eba37d71041a9417f32/v2/docs/historias_usuario.md
+Método: Selenium: test_R001
+Issue de preparación: #54",Frontend V2 disponible; navegador sin sesión.,"Registrar entorno, commit, resultado y evidencia en una ejecución nueva. Restaurar datos si se modificaron.",,,,,,,draft,,,classic,"1. ""Abrir la página de inicio""
+2. ""Revisar el botón de acceso y el campo de contraseña""
+","1. ""Se muestran usuario y contraseña etiquetados""
+2. ""El botón está habilitado y la contraseña oculta""
+","1. """"
+2. """"
+",,,1,,Regresión V1 sobre V2,,,
