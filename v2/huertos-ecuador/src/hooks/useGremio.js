@@ -9,7 +9,7 @@ function leerGuardado(clave) {
 function adaptarMiembro(u) {
   return {
     ...u,
-    nivel: u.rolGremio === 'Líder de Gremio' ? 'Fundador' : (u.nivelGremio ?? u.rolGremio ?? 'Miembro'),
+    rol: u.rolGremio === 'Líder de Gremio' ? 'Fundador' : (u.rolGremio ?? u.nivelGremio ?? 'Miembro'),
     enLinea: u.enLinea === true,
     puntos: Number(u.puntos ?? 0),
   }
