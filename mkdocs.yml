@@ -47,6 +47,8 @@ markdown_extensions:
 nav:
   - Inicio: index.md
   - Historias de Usuario: historias_usuario.md
+  - Datos MSP (Plantas y Saberes): datos_msp_plantas.md
+  - Matriz de Calidad ISO: matriz_calidad_iso.md
   - Arquitectura y Diseño: arquitectura.md
   - Herramientas y Tecnologías: herramientas_tecnologias.md
   - Casos de Prueba con Resultados: casos_prueba.md
