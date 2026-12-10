@@ -1,6 +1,8 @@
 // M1-10 (#53): migraciones 009-012 sobre un PostgreSQL aislado (el mismo servicio del CI).
-// Se omite sin CHECKLIST_TEST_DATABASE_URL. Todo ocurre en una transacción revertida.
-import { test } from 'node:test'
+// Se omite sin CHECKLIST_TEST_DATABASE_URL. Usa una base temporal propia: otras pruebas
+// confirman un esquema huertos en gr2_checklist_test mientras corren en paralelo.
+// Cada prueba ocurre en una transacción revertida y la base se elimina al terminar.
+import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import pg from 'pg'
@@ -44,18 +46,45 @@ const FICHA = `INSERT INTO revision_huerto(id_huerto,revisado_por,fecha_visita,i
 const EVIDENCIA = `INSERT INTO evidencia_huerto(id_huerto,subida_por,ruta_archivo,tipo_mime,tamano_bytes,
   estado,revisada_por,revisada_en,comentario_revision) VALUES (42,$1,$2,$3,$4,$5,$6,$7,$8)`
 
-async function connect() {
+const database = `gr2_msp_test_${process.pid}`
+let isolatedUrl
+
+async function admin(sql) {
+  const db = new pg.Client({ connectionString: url })
+  await db.connect()
+  try { await db.query(sql) } finally { await db.end() }
+}
+
+before(async () => {
+  if (!url) return
   const target = new URL(url)
   assert.ok(['localhost', '127.0.0.1'].includes(target.hostname))
   assert.equal(target.pathname, '/gr2_checklist_test')
-  const db = new pg.Client({ connectionString: url })
+  await admin(`DROP DATABASE IF EXISTS ${database} WITH (FORCE)`)
+  await admin(`CREATE DATABASE ${database}`)
+  target.pathname = `/${database}`
+  isolatedUrl = target.href
+})
+
+after(async () => {
+  if (url) await admin(`DROP DATABASE IF EXISTS ${database} WITH (FORCE)`)
+})
+
+async function connect() {
+  const db = new pg.Client({ connectionString: isolatedUrl })
   await db.connect()
-  await db.query('BEGIN')
-  await db.query(BASE)
-  for (const file of files) {
-    await db.query(await readFile(new URL(`../database/migrations/${file}`, import.meta.url), 'utf8'))
+  try {
+    await db.query('BEGIN')
+    await db.query(BASE)
+    for (const file of files) {
+      await db.query(await readFile(new URL(`../database/migrations/${file}`, import.meta.url), 'utf8'))
+    }
+    return db
+  } catch (error) {
+    // Sin esto la conexión queda abierta y el proceso de pruebas no termina.
+    await db.end().catch(() => {})
+    throw error
   }
-  return db
 }
 
 // Cada intento fallido se aísla en un savepoint para no abortar la transacción de la prueba.
@@ -78,7 +107,7 @@ test('MSP 009-012: se reaplican sin cambios y todas las tablas nuevas tienen RLS
       WHERE relnamespace='huertos'::regnamespace AND relname = ANY($1) ORDER BY relname`, [tables])
     assert.deepEqual(rows.map((r) => r.relname), [...tables].sort())
     assert.ok(rows.every((r) => r.relrowsecurity), 'RLS activo en todas las tablas nuevas')
-  } finally { await db.query('ROLLBACK'); await db.end() }
+  } finally { await db.query('ROLLBACK').catch(() => {}); await db.end() }
 })
 
 test('MSP 009: una cuenta es jugador o Ministerio, nunca ambas, con nombre único entre perfiles', { skip: !url }, async () => {
@@ -97,7 +126,7 @@ test('MSP 009: una cuenta es jugador o Ministerio, nunca ambas, con nombre únic
     await db.query(`UPDATE usuario_general SET puntos=puntos+10, last_seen=now() WHERE id_usuario=1`)
     await db.query(`INSERT INTO usuario_general(id_usuario,nombre_usuario) VALUES (3,'beto')`)
     assert.equal((await db.query('SELECT puntos FROM usuario_general WHERE id_usuario=1')).rows[0].puntos, 10)
-  } finally { await db.query('ROLLBACK'); await db.end() }
+  } finally { await db.query('ROLLBACK').catch(() => {}); await db.end() }
 })
 
 test('MSP 010: la ficha valida datos y catálogos; la auditoría es de solo inserción', { skip: !url }, async () => {
@@ -121,7 +150,7 @@ test('MSP 010: la ficha valida datos y catálogos; la auditoría es de solo inse
     await rejects(db, `INSERT INTO auditoria_ministerio(id_usuario,accion) VALUES (2,'Accion Libre')`, [], '23514')
     await rejects(db, `INSERT INTO auditoria_ministerio(id_usuario,accion) VALUES (1,'consultar')`, [], '23503')
     assert.equal((await db.query('SELECT count(*)::int AS n FROM auditoria_ministerio')).rows[0].n, 1)
-  } finally { await db.query('ROLLBACK'); await db.end() }
+  } finally { await db.query('ROLLBACK').catch(() => {}); await db.end() }
 })
 
 test('MSP 011: evidencias con archivo seguro y revisión coherente del Ministerio', { skip: !url }, async () => {
@@ -143,7 +172,7 @@ test('MSP 011: evidencias con archivo seguro y revisión coherente del Ministeri
       comentario_revision='La foto no muestra el huerto.' WHERE ruta_archivo=$1`, [ok[0]])
     const { rows } = await db.query('SELECT estado, revisada_por FROM evidencia_huerto')
     assert.deepEqual(rows, [{ estado: 'rechazada', revisada_por: '2' }])
-  } finally { await db.query('ROLLBACK'); await db.end() }
+  } finally { await db.query('ROLLBACK').catch(() => {}); await db.end() }
 })
 
 test('MSP 012: el almacén de sesiones admite el upsert y la limpieza de un store de express-session', { skip: !url }, async () => {
@@ -161,5 +190,5 @@ test('MSP 012: el almacén de sesiones admite el upsert y la limpieza de un stor
     assert.equal((await db.query('SELECT count(*)::int AS n FROM sesion_usuario')).rows[0].n, 1)
     const index = await db.query(`SELECT 1 FROM pg_indexes WHERE schemaname='huertos' AND indexname='sesion_usuario_expire'`)
     assert.equal(index.rowCount, 1)
-  } finally { await db.query('ROLLBACK'); await db.end() }
+  } finally { await db.query('ROLLBACK').catch(() => {}); await db.end() }
 })
