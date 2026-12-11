@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { mostrarRangoAltitud } from '../../data/filtrosPlantas.js'
 import styles from './ModalPlanta.module.css'
 
 import iconoSueloLocal from '../../assets/iconos/suelo.png'
@@ -78,6 +79,7 @@ function ModalPlanta({ planta, onCerrar }) {
             <header className={styles.encabezado}>
               <h2 id="modal-planta-titulo">{planta.nombre}</h2>
               <p>{planta.tipo} · {planta.region}</p>
+              <p>{mostrarRangoAltitud(planta)}</p>
             </header>
 
             <div role="tabpanel" className={styles.panel}>

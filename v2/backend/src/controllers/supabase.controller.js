@@ -2,12 +2,12 @@ import bcrypt from 'bcryptjs'
 import { randomInt } from 'node:crypto'
 import { query, transaction } from '../config/db.js'
 import { presenceConfig } from '../config/presence.js'
-import { requireUser, requireMember, cropResponse, growthDays, httpError, sendError } from '../data/postgres.js'
+import { requireUser, requireMember, cropResponse, httpError, sendError } from '../data/postgres.js'
 import { canEditGuildProfile, updateGuildProfile } from '../data/guildProfile.js'
 import { createGuildRecords } from '../data/guildCreation.js'
 import { isValidBirthDate } from '../data/registration.js'
 import { distribucionHuerto, tipoDesdeImagen } from '../data/parcelas.js'
-import { plantaDisponibleEnCatalogo } from '../data/catalogoMedicinal.js'
+import { plantaDisponibleEnCatalogo, plantResponse } from '../data/catalogoMedicinal.js'
 import { guildRankingHandler } from '../data/guildRanking.js'
 
 const handle = (operation) => async (req, res) => {
@@ -120,20 +120,6 @@ export const registro = handle(async (req, res) => {
 })
 
 const plantSQL = `SELECT p.*,t.nombre AS tipo FROM planta p JOIN tipo_planta t USING(id_tipo_planta)`
-const plantResponse = (p) => ({
-  id: Number(p.id_planta),
-  nombre: p.nombre_comun,
-  nombreCientifico: p.nombre_cientifico,
-  tipo: p.tipo,
-  region: p.region || 'Sierra',
-  ciclo: p.ciclo_cultivo,
-  diasCrecimiento: growthDays(p.ciclo_cultivo),
-  resumen: p.descripcion || p.ciclo_cultivo,
-  cuidados: p.cuidados || {},
-  imagen: p.imagen || '',
-  imagenMuerta: p.imagen_muerta || '',
-  fases: p.fases || []
-})
 export const getPlantas = handle(async (req,res) => res.json((await query(`${plantSQL} ORDER BY p.id_planta`)).rows.filter(plantaDisponibleEnCatalogo).map(plantResponse)))
 export const getPlanta = handle(async (req,res) => {
   const { rows } = await query(`${plantSQL} WHERE p.id_planta=$1`,[req.params.id])

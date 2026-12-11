@@ -1,5 +1,6 @@
 
 import Button from '../Button/Button'
+import { mostrarRangoAltitud } from '../../data/filtrosPlantas.js'
 import styles from './TarjetaPlanta.module.css'
 
 function TarjetaPlanta({
@@ -28,6 +29,7 @@ function TarjetaPlanta({
 
       <h3 className={styles.nombrePlanta}>{nombre}</h3>
       <p className={styles.tipo}>{tipo}</p>
+      <p className={styles.tipo}>{mostrarRangoAltitud(planta)}</p>
 
       {!compacta && (
         <>

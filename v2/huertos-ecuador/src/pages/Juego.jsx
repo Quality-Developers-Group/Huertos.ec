@@ -330,7 +330,7 @@ function Juego() {
         />
       )}
       {modal === 'seleccionarPlanta' && (
-        <ModalSeleccionPlanta onSeleccionar={onPlantaElegida} onCerrar={cerrarSiembra} />
+        <ModalSeleccionPlanta onSeleccionar={onPlantaElegida} onCerrar={cerrarSiembra} ubicacion={huerto.ubicacion} />
       )}
       {modal === 'cantidad' && plantaSeleccionada && (
         <ModalCantidadSiembra
