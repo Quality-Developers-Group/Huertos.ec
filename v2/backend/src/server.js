@@ -2,7 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import morgan from 'morgan'
 
-import { checkDbConnection } from './config/db.js'
+import { checkDbConnection, query } from './config/db.js'
 import { createSessionStore, sessionMiddleware } from './config/sessions.js'
 import authRoutes from './routes/auth.routes.js'
 import gremiosRoutes from './routes/gremios.routes.js'
@@ -10,6 +10,7 @@ import huertosRoutes from './routes/huertos.routes.js'
 import plantasRoutes from './routes/plantas.routes.js'
 import perfilRoutes from './routes/perfil.routes.js'
 import recordatoriosRoutes from './routes/recordatorios.routes.js'
+import { createMspRouter } from './routes/msp.routes.js'
 
 const app = express()
 const PORT = process.env.PORT || 3001
@@ -53,6 +54,7 @@ app.use('/api/huertos', huertosRoutes)
 app.use('/api/plantas', plantasRoutes)
 app.use('/api/perfil', perfilRoutes)
 app.use('/api/recordatorios', recordatoriosRoutes)
+app.use('/api/msp', createMspRouter({ db: { query } }))
 
 // Manejo de rutas inexistentes
 app.use((req, res) => {

@@ -33,6 +33,11 @@ function Login() {
         localStorage.removeItem('gremio_activo')
         localStorage.removeItem('huerto_activo_id')
 
+        if (datos.usuario?.rol === 'ministerio') {
+          setTimeout(() => navigate('/msp', { replace: true }), 600)
+          return
+        }
+
         if (!datos.usuario?.gremioId) {
           setTimeout(() => navigate('/seleccion-gremio', { replace: true }), 600)
           return

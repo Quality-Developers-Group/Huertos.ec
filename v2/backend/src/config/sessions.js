@@ -43,10 +43,11 @@ export function sessionMiddleware(store) {
   })
 }
 
-export async function startSession(req, usuarioId, source) {
+export async function startSession(req, usuarioId, source, rol = 'jugador') {
   await new Promise((resolve, reject) => req.session.regenerate((err) => err ? reject(err) : resolve()))
   req.session.usuarioId = Number(usuarioId)
   req.session.source = source
+  req.session.rol = rol
   req.session.lastSeen = new Date().toISOString()
   await new Promise((resolve, reject) => req.session.save((err) => err ? reject(err) : resolve()))
 }

@@ -6,6 +6,8 @@ export function httpError(status, message) {
 
 export function requireUser(req) {
   if (!req.session?.usuarioId || req.session.source !== 'postgres') throw httpError(401, 'Tu sesión terminó. Inicia sesión nuevamente.')
+  // HU-011: el supervisor del Ministerio solo revisa; no usa las rutas del juego.
+  if (req.session.rol === 'ministerio') throw httpError(403, 'Las cuentas del Ministerio no participan en el juego.')
   return req.session.usuarioId
 }
 

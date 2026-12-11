@@ -1,0 +1,62 @@
+/* Barra oscura para distinguir el modo supervisor del modo jugador (HU-011). */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--tinta);
+  color: var(--blanco);
+}
+.titulo { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+
+.contenido {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 24px 16px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.error { color: #a32d2d; font-weight: 700; }
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.gremio {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--borde-campo);
+  border-radius: 8px;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gremio:hover, .gremio:focus-visible { border-color: var(--hoja); }
+
+.bloque {
+  margin-top: 16px;
+  padding: 16px;
+  border: 2px solid var(--borde-campo);
+  border-radius: 8px;
+  background: var(--crema);
+}
+.bloque h2, .bloque h3 { margin-top: 0; }
+
+.tablaScroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td {
+  padding: 8px;
+  border-bottom: 1px solid var(--borde-campo);
+  text-align: left;
+  white-space: nowrap;
+}
