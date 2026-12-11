@@ -48,9 +48,13 @@ function FiltrosPlantas({ estado, tipos, autoFocus = false }) {
       {consultandoAltitud && <p className={styles.ayuda} role="status">Consultando la altitud del huerto…</p>}
       {altitudNoDisponible && <p className={styles.ayuda} role="status">No se pudo consultar la altitud. Puedes usar los otros filtros.</p>}
       {altitudHuerto != null && (
-        <p className={styles.ayuda} role="status">
-          Altitud del huerto: {altitudHuerto} m s. n. m. · <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a> y <a href="https://doi.org/10.5270/ESA-c5d3d65">Copernicus</a>
-        </p>
+        <>
+          <p className={styles.ayuda} role="status">Tu huerto está a {altitudHuerto} m s. n. m.</p>
+          <details className={styles.ayuda}>
+            <summary>Fuente de la altitud</summary>
+            <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a> y <a href="https://doi.org/10.5270/ESA-c5d3d65">Copernicus</a>
+          </details>
+        </>
       )}
     </div>
   )

@@ -39,7 +39,10 @@ export function useFiltrosPlantas(plantas, ubicacion) {
 
   function cambiar(campo, valor) {
     if (campo === 'compatibles') setElevacion(null)
-    setFiltros((actuales) => ({ ...actuales, [campo]: valor }))
+    setFiltros((actuales) => {
+      if (campo === 'compatibles' && valor) return { ...SIN_FILTROS, compatibles: true }
+      return { ...actuales, [campo]: valor }
+    })
   }
 
   function restablecer() {
