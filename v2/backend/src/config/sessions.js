@@ -1,5 +1,7 @@
 import session from 'express-session'
+import connectPgSimple from 'connect-pg-simple'
 import { randomBytes } from 'node:crypto'
+import { pool, schema } from './db.js'
 
 export const COOKIE_NAME = 'huertos.sid'
 export const cookieOptions = {
@@ -9,7 +11,19 @@ export const cookieOptions = {
   path: '/',
 }
 
-export async function createSessionStore() {
+const SESSION_TABLE = 'sesion_usuario'
+
+// Sesiones en PostgreSQL (migración 012): sobreviven reinicios y despliegues.
+// Sin la tabla, solo fuera de producción se usa memoria para no bloquear el desarrollo.
+export async function createSessionStore({ db = pool, production = process.env.NODE_ENV === 'production' } = {}) {
+  const { rows } = await db.query('SELECT to_regclass($1) IS NOT NULL AS existe', [`${schema}.${SESSION_TABLE}`])
+  if (rows[0].existe) {
+    const PgStore = connectPgSimple(session)
+    return new PgStore({ pool: db, schemaName: schema, tableName: SESSION_TABLE })
+  }
+  const aviso = `Falta la tabla ${schema}.${SESSION_TABLE}. Aplica la migración 012 con: node scripts/migrate-msp.js --apply`
+  if (production) throw new Error(aviso)
+  console.warn(`[Sesiones] ${aviso}. Mientras tanto se guardan en memoria y se pierden al reiniciar.`)
   return new session.MemoryStore()
 }
 

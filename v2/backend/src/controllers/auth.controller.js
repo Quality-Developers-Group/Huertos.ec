@@ -1,14 +1,20 @@
 import { query } from '../config/db.js'
 import bcrypt from 'bcryptjs'
+import { randomBytes } from 'node:crypto'
 import { startSession, COOKIE_NAME, cookieOptions } from '../config/sessions.js'
 import { touchSharedPresence } from '../data/sharedPresence.js'
 
-export async function login(req, res) {
+// HU-001: la misma respuesta si falla el usuario o la contraseña.
+const CREDENCIALES_INCORRECTAS = 'Usuario o contraseña incorrectos.'
+// Hash sin cuenta asociada: iguala el tiempo de respuesta cuando el usuario no existe.
+const HASH_SENUELO = bcrypt.hashSync(randomBytes(16).toString('hex'), 12)
+
+export const createLogin = ({ dbQuery = query } = {}) => async function login(req, res) {
   try {
-    const { usuario, contrasena } = req.body
+    const { usuario, contrasena } = req.body || {}
 
     if (typeof usuario !== 'string' || typeof contrasena !== 'string' || !usuario.trim() || !contrasena) {
-      return res.status(400).json({ error: 'El nombre de usuario es requerido.' })
+      return res.status(400).json({ error: 'Ingresa tu nombre de usuario y tu contraseña.' })
     }
 
     try {
@@ -19,34 +25,30 @@ export async function login(req, res) {
                COALESCE(to_jsonb(u)->>'contrasenia_hash', to_jsonb(u)->>'contraseña') AS contrasenia_hash,
                COALESCE(to_jsonb(ug)->>'nombre_usuario', to_jsonb(u)->>'nombre_usuario') AS nombre_usuario,
                COALESCE(to_jsonb(ug)->>'descripcion', to_jsonb(ug)->>'descripción') AS descripcion, ug.Puntos,
-               g.ID_gremio, g.Nombre_Gremio, mg.Rol AS Rol_En_Gremio, ug.last_seen
+               to_jsonb(ug)->>'rango' AS rango,
+               g.ID_gremio, g.Nombre_Gremio, g.Area_total, g.Puntos_Gremio, g.Latitud, g.Longitud,
+               mg.Rol AS Rol_En_Gremio, h.ID_Huerto, ug.last_seen
         FROM Usuario u
         LEFT JOIN Usuario_General ug ON u.ID_usuario = ug.ID_usuario
         LEFT JOIN Miembro_Gremio mg ON u.ID_usuario = mg.ID_usuario
         LEFT JOIN Gremio g ON mg.ID_gremio = g.ID_gremio
         LEFT JOIN Huerto h ON h.ID_gremio = g.ID_gremio
         WHERE LOWER(COALESCE(to_jsonb(ug)->>'nombre_usuario', to_jsonb(u)->>'nombre_usuario')) = LOWER($1)
-        ORDER BY g.ID_gremio
+        ORDER BY g.ID_gremio, h.ID_Huerto
         LIMIT 1
       `
-      const { rows } = await query(sql, [usuario])
+      const { rows } = await dbQuery(sql, [usuario.trim()])
       const user = rows[0]
 
-      if (!user) {
-        return res.status(401).json({ error: 'Usuario no encontrado.' })
-      }
-
       // Verificar contraseña con bcrypt
-      const valida = user.contrasenia_hash
-        ? await bcrypt.compare(contrasena, user.contrasenia_hash)
-        : false
+      const valida = await bcrypt.compare(contrasena, user?.contrasenia_hash || HASH_SENUELO)
 
-      if (!valida) {
-        return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' })
+      if (!user?.contrasenia_hash || !valida) {
+        return res.status(401).json({ error: CREDENCIALES_INCORRECTAS })
       }
 
       await startSession(req, user.id_usuario, 'postgres')
-      await touchSharedPresence(req, user.last_seen)
+      await touchSharedPresence(req, user.last_seen, dbQuery)
       // Construir objeto gremio si pertenece a uno
       const gremioIdNum = user.id_gremio ? Number(user.id_gremio) : null
       const gremioObj = gremioIdNum
@@ -59,7 +61,7 @@ export async function login(req, res) {
               lat: Number(user.latitud || -0.1807),
               lng: Number(user.longitud || -78.4678),
             },
-            direccion: `Tungurahua (Lat: ${user.latitud}, Lng: ${user.longitud})`,
+            direccion: `Lat: ${user.latitud}, Lng: ${user.longitud}`,
           }
         : null
 
@@ -71,10 +73,11 @@ export async function login(req, res) {
           nombre: `${user.nombres || ''} ${user.apellidos || ''}`.trim() || user.nombre_usuario,
           descripcion: user.descripcion,
           puntos: Number(user.puntos || 0),
-          gremioId: gremioIdNum ? Number(user.id_gremio) : null,
+          rango: user.rango || 'Novato',
+          gremioId: gremioIdNum,
           gremioNombre: user.nombre_gremio || null,
           rolGremio: user.rol_en_gremio || null,
-          huertoId: user.id_huerto ? Number(user.id_huerto) : gremioIdNum,
+          huertoId: user.id_huerto ? Number(user.id_huerto) : null,
         },
         gremio: gremioObj,
       })
@@ -87,6 +90,8 @@ export async function login(req, res) {
     return res.status(500).json({ error: 'Error interno en el servidor.' })
   }
 }
+
+export const login = createLogin()
 
 export async function logout(req, res) {
   await new Promise((resolve) => {

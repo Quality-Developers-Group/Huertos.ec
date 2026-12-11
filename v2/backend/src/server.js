@@ -15,8 +15,16 @@ const app = express()
 const PORT = process.env.PORT || 3001
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173'
 
+// Iniciar solo si la base de datos está lista: las sesiones se guardan en ella
+let sessionStore
+try {
+  await checkDbConnection()
+  sessionStore = await createSessionStore()
+} catch (error) {
+  console.error('[DB]', error.message)
+  process.exit(1)
+}
 // Mismo almacén para el middleware y para consultar la presencia
-const sessionStore = await createSessionStore()
 app.locals.sessionStore = sessionStore
 
 // En Render la app está detrás de un proxy HTTPS; sin esto no se envían cookies "secure"
@@ -62,14 +70,6 @@ app.use((err, req, res, next) => {
 process.on('unhandledRejection', (reason) => {
   console.error('[Promesa no controlada]:', reason)
 })
-
-// Iniciar el servidor solo si la base de datos está lista
-try {
-  await checkDbConnection()
-} catch (error) {
-  console.error('[DB]', error.message)
-  process.exit(1)
-}
 
 app.listen(PORT, () => {
   console.log(`====================================================`)

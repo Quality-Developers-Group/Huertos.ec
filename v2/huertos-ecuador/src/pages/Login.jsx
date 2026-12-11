@@ -30,40 +30,27 @@ function Login() {
         setMensaje(`¡Bienvenido, ${datos.usuario?.nombre || usuario}!`)
         localStorage.setItem('usuario_actual', JSON.stringify(datos.usuario))
 
-        // Si el usuario ya pertenece a un gremio en la base de datos
-        if (datos.usuario?.gremioId) {
-          if (datos.gremio) {
-            localStorage.setItem('gremio_activo', JSON.stringify(datos.gremio))
-          }
-          const huertoId = datos.usuario.huertoId || datos.usuario.gremioId
-          localStorage.setItem('huerto_activo_id', String(huertoId))
-
-          // Redirección directa al huerto / juego
-          setTimeout(() => navigate('/juego'), 600)
-        } else {
-          // Si no tiene gremio, limpiar registros antiguos y enviar a selección
-          localStorage.removeItem('gremio_activo')
-          localStorage.removeItem('huerto_activo_id')
-          localStorage.removeItem('gremio_activo')
+        localStorage.removeItem('gremio_activo')
         localStorage.removeItem('huerto_activo_id')
-        if (datos.usuario?.gremioId) {
-          const respuestaGremio = await authenticatedFetch(`/api/gremios/${datos.usuario.gremioId}`)
-          if (respuestaGremio.status === 401) {
-            setMensaje('No se pudo mantener la sesión. Inicia sesión nuevamente.')
-            return
-          }
-          const gremio = await respuestaGremio.json()
-          if (!respuestaGremio.ok || !gremio.huerto?.id) {
-            setMensaje(gremio.error || 'El gremio no tiene un huerto configurado.')
-            return
-          }
-          localStorage.setItem('gremio_activo', JSON.stringify(gremio))
-          localStorage.setItem('huerto_activo_id', String(gremio.huerto.id))
-          setTimeout(() => navigate('/juego', { replace: true }), 600)
-        } else {
+
+        if (!datos.usuario?.gremioId) {
           setTimeout(() => navigate('/seleccion-gremio', { replace: true }), 600)
+          return
         }
+        // Pide el gremio al servidor: confirma que la cookie de sesión quedó guardada
+        const respuestaGremio = await authenticatedFetch(`/api/gremios/${datos.usuario.gremioId}`)
+        if (respuestaGremio.status === 401) {
+          setMensaje('No se pudo mantener la sesión. Inicia sesión nuevamente.')
+          return
         }
+        const gremio = await respuestaGremio.json()
+        if (!respuestaGremio.ok || !gremio.huerto?.id) {
+          setMensaje(gremio.error || 'El gremio no tiene un huerto configurado.')
+          return
+        }
+        localStorage.setItem('gremio_activo', JSON.stringify(gremio))
+        localStorage.setItem('huerto_activo_id', String(gremio.huerto.id))
+        setTimeout(() => navigate('/juego', { replace: true }), 600)
       } else {
         setMensaje(datos.error || 'Credenciales incorrectas.')
       }
