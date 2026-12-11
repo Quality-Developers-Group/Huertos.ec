@@ -31,7 +31,7 @@ test('admite altitud cero y combina la compatibilidad del huerto con el filtro r
 })
 
 test('muestra el rango y mantiene un estado explícito cuando faltan datos', () => {
-  assert.equal(mostrarRangoAltitud(plantas[0]), '1000–3100 m s. n. m.')
+  assert.equal(mostrarRangoAltitud(plantas[0]), '1000–3100 m\u00a0s.\u00a0n.\u00a0m.')
   assert.equal(mostrarRangoAltitud(plantas[4]), 'Altitud sin registrar')
   assert.deepEqual(filtrarPlantas([{ altitudMinima: 3000, altitudMaxima: 1000 }], { piso: '1000-2200' }), [])
 })

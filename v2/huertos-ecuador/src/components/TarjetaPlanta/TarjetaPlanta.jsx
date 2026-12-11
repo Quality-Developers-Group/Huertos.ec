@@ -29,7 +29,7 @@ function TarjetaPlanta({
 
       <h3 className={styles.nombrePlanta}>{nombre}</h3>
       <p className={styles.tipo}>{tipo}</p>
-      <p className={styles.tipo}>{mostrarRangoAltitud(planta)}</p>
+      <p className={styles.altitud}>{mostrarRangoAltitud(planta)}</p>
 
       {!compacta && (
         <>

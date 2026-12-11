@@ -23,7 +23,7 @@ function tieneRango({ altitudMinima, altitudMaxima }) {
 
 export function mostrarRangoAltitud(planta) {
   if (!tieneRango(planta)) return 'Altitud sin registrar'
-  return `${planta.altitudMinima}–${planta.altitudMaxima} m s. n. m.`
+  return `${planta.altitudMinima}–${planta.altitudMaxima} m\u00a0s.\u00a0n.\u00a0m.`
 }
 
 export function filtrarPlantas(plantas, { busqueda = '', tipo = '', region = '', piso = '', altitudHuerto = null }) {
