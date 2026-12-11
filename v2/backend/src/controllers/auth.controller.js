@@ -27,13 +27,15 @@ export const createLogin = ({ dbQuery = query } = {}) => async function login(re
                COALESCE(to_jsonb(ug)->>'descripcion', to_jsonb(ug)->>'descripción') AS descripcion, ug.Puntos,
                to_jsonb(ug)->>'rango' AS rango,
                g.ID_gremio, g.Nombre_Gremio, g.Area_total, g.Puntos_Gremio, g.Latitud, g.Longitud,
-               mg.Rol AS Rol_En_Gremio, h.ID_Huerto, ug.last_seen
+               mg.Rol AS Rol_En_Gremio, h.ID_Huerto, ug.last_seen,
+               um.nombre_usuario AS usuario_msp, um.cargo AS cargo_msp
         FROM Usuario u
         LEFT JOIN Usuario_General ug ON u.ID_usuario = ug.ID_usuario
+        LEFT JOIN usuario_ministerio um ON um.id_usuario = u.ID_usuario AND um.activo
         LEFT JOIN Miembro_Gremio mg ON u.ID_usuario = mg.ID_usuario
         LEFT JOIN Gremio g ON mg.ID_gremio = g.ID_gremio
         LEFT JOIN Huerto h ON h.ID_gremio = g.ID_gremio
-        WHERE LOWER(COALESCE(to_jsonb(ug)->>'nombre_usuario', to_jsonb(u)->>'nombre_usuario')) = LOWER($1)
+        WHERE LOWER(COALESCE(um.nombre_usuario, to_jsonb(ug)->>'nombre_usuario', to_jsonb(u)->>'nombre_usuario')) = LOWER($1)
         ORDER BY g.ID_gremio, h.ID_Huerto
         LIMIT 1
       `
@@ -45,6 +47,22 @@ export const createLogin = ({ dbQuery = query } = {}) => async function login(re
 
       if (!user?.contrasenia_hash || !valida) {
         return res.status(401).json({ error: CREDENCIALES_INCORRECTAS })
+      }
+
+      // HU-011: el supervisor no es jugador; no tiene gremio, puntos ni presencia.
+      if (user.usuario_msp) {
+        await startSession(req, user.id_usuario, 'postgres', 'ministerio')
+        return res.json({
+          mensaje: 'Inicio de sesión exitoso',
+          usuario: {
+            id: Number(user.id_usuario),
+            usuario: user.usuario_msp,
+            nombre: `${user.nombres || ''} ${user.apellidos || ''}`.trim() || user.usuario_msp,
+            rol: 'ministerio',
+            cargo: user.cargo_msp || null,
+          },
+          gremio: null,
+        })
       }
 
       await startSession(req, user.id_usuario, 'postgres')
@@ -70,6 +88,7 @@ export const createLogin = ({ dbQuery = query } = {}) => async function login(re
         usuario: {
           id: Number(user.id_usuario),
           usuario: user.nombre_usuario,
+          rol: 'jugador',
           nombre: `${user.nombres || ''} ${user.apellidos || ''}`.trim() || user.nombre_usuario,
           descripcion: user.descripcion,
           puntos: Number(user.puntos || 0),
