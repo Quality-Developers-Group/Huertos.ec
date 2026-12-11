@@ -153,6 +153,8 @@ Todos los cambios de código de esta iteración se realizan en `v2/backend/` o `
 - Una botella admite una planta; en el resto de tipos la cantidad depende del área de la parcela.
 - Las plantas avanzan de fase según los días de `ciclo_cultivo`. En el terreno llegan hasta la fase 4; la fase 5 aparece en la animación de cosecha. Solo se puede cosechar en la fase 4.
 
+La altitud del terreno usada por «Compatibles con mi huerto» procede del [modelo de elevación Copernicus DEM GLO-90](https://doi.org/10.5270/ESA-c5d3d65), consultado mediante la [API de elevación de Open-Meteo](https://open-meteo.com/en/docs/elevation-api).
+
 ### Actividades, puntos y ranking
 
 El checklist (`/api/recordatorios/huerto/:huertoId/...`) genera las tareas de cada cultivo (siembra, riego, abono, señalética, cosecha, secado y rituales) según la fecha local del huerto, la fase lunar y el clima de Open-Meteo. Al completar una tarea se otorgan puntos mediante triggers de la base y se actualiza el ranking de gremios.
