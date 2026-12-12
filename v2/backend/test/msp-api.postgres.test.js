@@ -147,8 +147,8 @@ test('PostgreSQL HU-011 y HU-019: el MSP consulta, los miembros registran sabere
 
     const ruta = '/api/recordatorios/huerto/42/saberes'
     const rutaMsp = '/api/msp/gremios/10/saberes'
-    const marcar = (cumplido, cookie = player.cookie, codigo = 'prep_luna_oscura') =>
-      fetch(`${base}${ruta}/${codigo}`, {
+    const marcar = (cumplido, cookie = player.cookie, codigo = 'prep_luna_oscura', rutaDestino = ruta) =>
+      fetch(`${base}${rutaDestino}/${codigo}`, {
         method: 'PUT',
         headers: { cookie, 'Content-Type': 'application/json' },
         body: JSON.stringify({ cumplido, actualizadoPor: 'usuario-falso' }),
@@ -156,6 +156,8 @@ test('PostgreSQL HU-011 y HU-019: el MSP consulta, los miembros registran sabere
     assert.equal((await pedir(ruta)).status, 401)
     assert.equal((await pedir('/api/recordatorios/huerto/55/saberes', player.cookie)).status, 403)
     assert.equal((await pedir(rutaMsp, player.cookie)).status, 403)
+    assert.equal((await marcar(true, '')).status, 401)
+    assert.equal((await marcar(true, player.cookie, 'prep_luna_oscura', '/api/recordatorios/huerto/55/saberes')).status, 403)
     assert.equal((await marcar(true, msp.cookie)).status, 403)
     assert.equal((await marcar('true')).status, 400)
     assert.equal((await marcar(true, player.cookie, 'desconocido')).status, 404)
