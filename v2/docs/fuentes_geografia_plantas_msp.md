@@ -1,6 +1,6 @@
 # Fuentes de región y altitud para las fichas del MSP
 
-Revisión del 11 de diciembre de 2026 para el issue [#52](https://github.com/Quality-Developers-Group/Huertos.ec/issues/52) y el filtro del issue [#57](https://github.com/Quality-Developers-Group/Huertos.ec/issues/57). El SQL toma los valores de [ubicaciones_msp.json](../v2/backend/database/ubicaciones_msp.json).
+Revisión del 11 de diciembre de 2026 para el issue [#52](https://github.com/Quality-Developers-Group/Huertos.ec/issues/52) y el filtro del issue [#57](https://github.com/Quality-Developers-Group/Huertos.ec/issues/57). El SQL toma los valores de [ubicaciones_msp.json](../backend/database/ubicaciones_msp.json).
 
 Para cada ficha se cruzaron trabajos de campo, estudios agronómicos, floras y etiquetas de ejemplares de Ecuador. Los registros de GBIF se indican por institución y número de ocurrencia. Cuando dos herbarios publican la misma colecta, se considera una sola observación. Se da prioridad a una localidad de campo identificable y se descartan alturas de mercados que reciben material de otras localidades. La [guía del catálogo ecuatoriano del Missouri Botanical Garden](https://www.mobot.org/MOBOT/Research/ecuador/formatsp.shtml) explica la distinción entre datos de provincia, región y elevación.
 
