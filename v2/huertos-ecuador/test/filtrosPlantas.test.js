@@ -35,3 +35,17 @@ test('muestra el rango y mantiene un estado explícito cuando faltan datos', () 
   assert.equal(mostrarRangoAltitud(plantas[4]), 'Altitud sin registrar')
   assert.deepEqual(filtrarPlantas([{ altitudMinima: 3000, altitudMaxima: 1000 }], { piso: '1000-2200' }), [])
 })
+
+test('una ficha de consulta entra por región y piso, y queda fuera de la compatibilidad del huerto', () => {
+  const ficha = {
+    nombre: 'Guayaba',
+    region: 'Costa / Sierra / Amazonía / Galápagos',
+    altitudMinima: 4,
+    altitudMaxima: 2780,
+    soloConsulta: true,
+  }
+  assert.deepEqual(filtrarPlantas([ficha], { region: 'Galápagos', piso: '0-1000' }), [ficha])
+  assert.deepEqual(filtrarPlantas([ficha], { region: 'Galápagos', piso: 'mas-3200' }), [])
+  assert.deepEqual(filtrarPlantas([ficha], { altitudHuerto: 1000 }), [])
+  assert.deepEqual(filtrarPlantas([ficha], { compatibles: true }), [])
+})

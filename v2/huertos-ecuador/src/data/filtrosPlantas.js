@@ -1,4 +1,4 @@
-export const REGIONES_ECUADOR = ['Costa', 'Sierra', 'Amazonía']
+export const REGIONES_ECUADOR = ['Costa', 'Sierra', 'Amazonía', 'Galápagos']
 
 export const PISOS_ALTITUDINALES = [
   { id: '0-1000', etiqueta: '0–1000 m', min: 0, max: 1000 },
@@ -26,11 +26,14 @@ export function mostrarRangoAltitud(planta) {
   return `${planta.altitudMinima}–${planta.altitudMaxima} m\u00a0s.\u00a0n.\u00a0m.`
 }
 
-export function filtrarPlantas(plantas, { busqueda = '', tipo = '', region = '', piso = '', altitudHuerto = null }) {
+export function filtrarPlantas(plantas, {
+  busqueda = '', tipo = '', region = '', piso = '', altitudHuerto = null, compatibles = altitudHuerto != null,
+}) {
   const termino = normalizar(busqueda)
   const intervalo = PISOS_ALTITUDINALES.find((opcion) => opcion.id === piso)
 
   return plantas.filter((planta) => {
+    if (compatibles && planta.soloConsulta) return false
     if (tipo && planta.tipo !== tipo) return false
     if (!coincideRegion(planta.region, region)) return false
     if (termino && ![planta.nombre, planta.nombreCientifico, planta.tipo, planta.region]

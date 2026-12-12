@@ -1,0 +1,17 @@
+[
+  { "nombre": "Achicoria", "cientifico": "Cichorium intybus", "region": "Sierra", "minima": 2480, "maxima": 2817 },
+  { "nombre": "Algodón", "cientifico": "Gossypium barbadense", "region": "Costa / Sierra / Amazonía / Galápagos", "minima": 0, "maxima": 2250 },
+  { "nombre": "Palo de serpiente", "cientifico": "Cespedesia spathulata", "region": "Costa / Amazonía", "minima": 60, "maxima": 2000 },
+  { "nombre": "Chirimoya", "cientifico": "Annona cherimola", "region": "Sierra", "minima": 1500, "maxima": 2600 },
+  { "nombre": "Chukri Yuyu", "cientifico": "Kalanchoe pinnata", "region": "Costa / Sierra / Amazonía / Galápagos", "minima": 0, "maxima": 3000 },
+  { "nombre": "Lumbricina", "cientifico": "Spigelia anthelmia", "region": "Costa / Amazonía", "minima": 50, "maxima": 1335 },
+  { "nombre": "Guayaba", "cientifico": "Psidium guajava", "region": "Costa / Sierra / Amazonía / Galápagos", "minima": 4, "maxima": 2780 },
+  { "nombre": "Guineo", "cientifico": "Musa x paradisiaca", "region": "Costa / Sierra / Amazonía", "minima": 5, "maxima": 2200 },
+  { "nombre": "Capulí", "cientifico": "Prunus serotina", "region": "Sierra", "minima": 1800, "maxima": 3400 },
+  { "nombre": "Limón sutil", "cientifico": "Citrus aurantifolia", "region": "Costa / Sierra / Amazonía / Galápagos", "minima": 20, "maxima": 1600 },
+  { "nombre": "Yuca", "cientifico": "Manihot esculenta", "region": "Costa / Sierra / Amazonía / Galápagos", "minima": 5, "maxima": 1620 },
+  { "nombre": "Aguacate", "cientifico": "Persea americana", "region": "Costa / Sierra / Amazonía / Galápagos", "minima": 10, "maxima": 3200 },
+  { "nombre": "Plátano", "cientifico": "Musa x paradisiaca", "region": "Costa / Sierra / Amazonía", "minima": 5, "maxima": 2200 },
+  { "nombre": "Ají", "cientifico": "Capsicum annuum", "region": "Costa / Sierra / Amazonía / Galápagos", "minima": 6, "maxima": 2650 },
+  { "nombre": "Floripondio", "cientifico": "Brugmansia arborea", "region": "Costa / Sierra / Amazonía", "minima": 600, "maxima": 3200 }
+]
