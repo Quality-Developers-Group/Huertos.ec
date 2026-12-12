@@ -1,6 +1,7 @@
 import { fasesCrecimiento } from './fases.js'
 import { growthDays } from './postgres.js'
 import { preparacionesMsp } from './preparacionesMsp.js'
+import { altitudEnMetros } from './elevacion.js'
 
 const AVISO_MSP = 'Información orientativa sobre usos tradicionales. No sustituye la valoración ni la prescripción de un profesional de la salud.'
 
@@ -27,13 +28,6 @@ function usoMedicinalResponse(planta) {
     fuente,
     aviso: texto(uso.aviso) ?? AVISO_MSP,
   }
-}
-
-function altitudEnMetros(value) {
-  const text = String(value ?? '').trim()
-  if (!/^[+-]?\d+(?:\.\d+)?$/.test(text)) return null
-  const altitude = Number(text)
-  return Number.isFinite(altitude) ? altitude : null
 }
 
 export function plantResponse(p) {

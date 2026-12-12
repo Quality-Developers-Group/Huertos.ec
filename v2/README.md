@@ -117,6 +117,12 @@ La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida
 
 La migración `007` agrega `uso_medicinal` y `catalogo_referencia` a `huertos.planta`. Desde `v2/backend`, genera la carga privada con `node scripts/generar-carga-msp.js <ruta-al-json> <ruta-al-sql>` y ejecuta el SQL completo en Supabase. El archivo generado incluye la migración y la carga en una transacción. Conserva el JSON y el SQL generado fuera del repositorio.
 
+### Altitud al sembrar (HU-018)
+
+Ejecuta [la migración 016](backend/database/migrations/20261212_016_altitud_gremio.sql) en el SQL Editor de Supabase antes de desplegar el backend. Agrega `huertos.gremio.altitud_msnm` como dato opcional y reutiliza las cotas de `huertos.planta` cargadas en el #52. Desde `v2/backend`, `node scripts/completar-altitud-gremios.js` cuenta los gremios pendientes y `node scripts/completar-altitud-gremios.js --apply` completa los que tienen coordenadas válidas.
+
+El juego muestra la cota en la información del huerto. Si el valor está fuera del rango registrado de una planta, la primera confirmación muestra las cotas y ofrece **Elegir otra planta** o **Sembrar de todas formas**. Los extremos cuentan como compatibles. Si la elevación está pendiente, la app vuelve a consultarla al abrir el huerto o al intentar sembrar. Una falla del proveedor permite continuar con la creación o la siembra. El dato procede del modelo Copernicus DEM GLO-90 a través de la API de elevación de Open-Meteo. [API de elevación](https://open-meteo.com/en/docs/elevation-api) · [Copernicus DEM](https://doi.org/10.5270/ESA-c5d3d65).
+
 La carga incorpora las ubicaciones contrastadas en el [documento de fuentes](docs/fuentes_geografia_plantas_msp.md). Completa región y altitud vacías en fichas de consulta que ya existan y conserva los datos de las plantas habilitadas para siembra.
 
 `GET /api/plantas` devuelve las plantas disponibles para sembrar. El catálogo incluye las fichas de consulta con `GET /api/plantas?incluirReferencias=true`. Las fichas de consulta aparecen también en `GET /api/plantas/:id`. Ambas rutas usan el mismo contrato para [HU-016](https://github.com/Quality-Developers-Group/Huertos.ec/issues/84) y [HU-017](https://github.com/Quality-Developers-Group/Huertos.ec/issues/85).

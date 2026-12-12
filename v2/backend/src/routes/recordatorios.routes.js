@@ -6,7 +6,7 @@ import { workflowHandler, panel, synchronize, createZone, startCycle, configureC
 
 export function createRecordatoriosRouter(db = { query }, runTransaction = transaction, environment) {
   const router = Router()
-  const workflow=(operation,read=false)=>workflowHandler(db,runTransaction,operation,{read,environment})
+  const workflow=(operation,read=false,consultarAltitud=false)=>workflowHandler(db,runTransaction,operation,{read,environment,consultarAltitud})
 
   router.get('/huerto/:huertoId', workflow(async(client,user,garden,req,env)=>(await panel(client,user,garden,env)).tareas,true))
   router.get('/huerto/:huertoId/panel', workflow((client,user,garden,req,env)=>panel(client,user,garden,env),true))
@@ -19,7 +19,7 @@ export function createRecordatoriosRouter(db = { query }, runTransaction = trans
   router.put('/huerto/:huertoId/cultivos/configuracion', workflow((client,user,garden,req)=>configureCrop(client,user,garden,req.body)))
   router.post('/huerto/:huertoId/cultivos/finalizar', workflow((client,user,garden,req,env)=>finalizeCrop(client,user,garden,req.body,env)))
   router.post('/huerto/:huertoId/programar', workflow((client,user,garden,req,env)=>schedule(client,user,garden,req.body,env)))
-  router.post('/huerto/:huertoId/siembras', workflow((client,user,garden,req,env)=>sow(client,user,garden,req.body,env)))
+  router.post('/huerto/:huertoId/siembras', workflow((client,user,garden,req,env)=>sow(client,user,garden,req.body,env), false, true))
   router.post('/huerto/:huertoId/secados', workflow((client,user,garden,req,env)=>startDrying(client,user,garden,req.body,env)))
   router.post('/huerto/:huertoId/tareas/:tareaId/completar', workflow((client,user,garden,req,env)=>finish(client,user,garden,req.params.tareaId,req.body,env)))
   router.post('/huerto/:huertoId/riegos', workflow((client,user,garden,req,env)=>recordWatering(client,user,garden,req.body,env)))

@@ -56,6 +56,7 @@ function Juego() {
   const [cultivoParaCosecha,setCultivoParaCosecha]=useState(null)
   const cursorHerramienta=useRef(null)
   const [plantaSeleccionada, setPlantaSeleccionada] = useState(null)
+  const [advertenciaAltitud, setAdvertenciaAltitud] = useState(null)
   const [cultivoInfo, setCultivoInfo] = useState(null) // cultivo cuya información se muestra
   const [cosechaAnimada,setCosechaAnimada] = useState(null)
   const [riegoAnimado,setRiegoAnimado] = useState(null)
@@ -82,7 +83,7 @@ function Juego() {
     return () => window.removeEventListener('keydown', cancelar)
   }, [herramientaActiva, cultivoParaCosecha, modal, cultivoInfo])
 
-  async function ejecutar(operation) {
+  async function ejecutar(operation, manejarError) {
     if(enCurso.current) return
     enCurso.current=true
     setLoadingAccion(true)
@@ -104,17 +105,20 @@ function Juego() {
       }
       recargar()
       return result
-    } catch(error) { setErrorAccion(error.message); return null }
+    } catch(error) {
+      if (!manejarError?.(error)) setErrorAccion(error.message)
+      return null
+    }
     finally {enCurso.current=false;setLoadingAccion(false)}
   }
-  async function conClave(tipo,datos,operation) {
+  async function conClave(tipo,datos,operation,manejarError) {
     const identidad=JSON.stringify([huerto?.id,tipo,datos])
     if(!solicitudes.current.has(identidad)) solicitudes.current.set(identidad,crypto.randomUUID())
     return ejecutar(async()=>{
       const result=await operation({...datos,claveSolicitud:solicitudes.current.get(identidad)})
       solicitudes.current.delete(identidad)
       return result
-    })
+    }, manejarError)
   }
 
   function seleccionar(boton) {
@@ -150,6 +154,8 @@ function Juego() {
   }
 
   function onPlantaElegida(planta) {
+    setAdvertenciaAltitud(null)
+    setErrorAccion('')
     setPlantaSeleccionada(planta)
     setModal('cantidad')
   }
@@ -158,6 +164,14 @@ function Juego() {
     setModal(null)
     setParcelaElegida(null)
     setPlantaSeleccionada(null)
+    setAdvertenciaAltitud(null)
+  }
+
+  function elegirOtraPlanta() {
+    setAdvertenciaAltitud(null)
+    setErrorAccion('')
+    setPlantaSeleccionada(null)
+    setModal('seleccionarPlanta')
   }
 
   async function confirmarSiembra(cantidadPedida,cuidados) {
@@ -165,7 +179,12 @@ function Juego() {
     if(!section?.cicloId) {setErrorAccion('Carga las actividades y prepara esta sección antes de sembrar.');return}
     const max=capacidadParcela(areaParcela(parcelaElegida),distribucion.maxPlantas,plantaSeleccionada)
     const cantidad=Math.min(Math.max(1,Math.trunc(Number(cantidadPedida))||1),max)
-    const result=await conClave('siembra',{cicloId:section.cicloId,plantaId:String(plantaSeleccionada.id),cantidad,...cuidados},b=>checklist.sembrar(b))
+    const result=await conClave('siembra',{cicloId:section.cicloId,plantaId:String(plantaSeleccionada.id),cantidad,...cuidados},
+      b=>checklist.sembrar(b), error => {
+        if (!error.advertenciaAltitud) return false
+        setAdvertenciaAltitud(error.advertenciaAltitud)
+        return true
+      })
     if(result) cerrarSiembra()
   }
 
@@ -257,6 +276,9 @@ function Juego() {
 
       {/* Clima y fase lunar */}
       <div className={styles.estados}>
+        {Number.isFinite(huerto.altitudMsnm) && <span className={styles.altitudHuerto}>
+          Altitud del huerto {huerto.altitudMsnm.toLocaleString('es-EC')} m s. n. m.
+        </span>}
         <IconoEstado
           id="clima"
           src={iconoHuerto('clima', clima.clave)}
@@ -330,7 +352,7 @@ function Juego() {
         />
       )}
       {modal === 'seleccionarPlanta' && (
-        <ModalSeleccionPlanta onSeleccionar={onPlantaElegida} onCerrar={cerrarSiembra} ubicacion={huerto.ubicacion} />
+        <ModalSeleccionPlanta onSeleccionar={onPlantaElegida} onCerrar={cerrarSiembra} ubicacion={huerto.ubicacion} altitudMsnm={huerto.altitudMsnm} />
       )}
       {modal === 'cantidad' && plantaSeleccionada && (
         <ModalCantidadSiembra
@@ -341,6 +363,8 @@ function Juego() {
           m2={areaParcela(parcelaElegida)}
           enviando={loadingAccion}
           error={errorAccion}
+          advertenciaAltitud={advertenciaAltitud}
+          onElegirOtraPlanta={elegirOtraPlanta}
           onConfirmar={confirmarSiembra}
           onCerrar={cerrarSiembra}
         />

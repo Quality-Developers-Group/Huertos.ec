@@ -3,12 +3,13 @@ import { filtrarPlantas } from '../data/filtrosPlantas.js'
 
 const SIN_FILTROS = { busqueda: '', tipo: '', region: '', piso: '', compatibles: false }
 
-export function useFiltrosPlantas(plantas, ubicacion) {
+export function useFiltrosPlantas(plantas, ubicacion, altitudRegistrada) {
   const [filtros, setFiltros] = useState(SIN_FILTROS)
   const [elevacion, setElevacion] = useState(null)
   const { lat, lng } = ubicacion ?? {}
-  const tieneUbicacion = Number.isFinite(lat) && Math.abs(lat) <= 90 && Number.isFinite(lng) && Math.abs(lng) <= 180
-  const consultarAltitud = filtros.compatibles && tieneUbicacion
+  const tieneAltitud = Number.isFinite(altitudRegistrada)
+  const tieneUbicacion = tieneAltitud || (Number.isFinite(lat) && Math.abs(lat) <= 90 && Number.isFinite(lng) && Math.abs(lng) <= 180)
+  const consultarAltitud = filtros.compatibles && tieneUbicacion && !tieneAltitud
 
   useEffect(() => {
     if (!consultarAltitud) return
@@ -34,7 +35,7 @@ export function useFiltrosPlantas(plantas, ubicacion) {
   }, [lat, lng, consultarAltitud])
 
   const resultado = consultarAltitud && elevacion?.lat === lat && elevacion?.lng === lng ? elevacion : null
-  const altitudHuerto = resultado?.metros ?? null
+  const altitudHuerto = filtros.compatibles && tieneAltitud ? altitudRegistrada : resultado?.metros ?? null
   const visibles = useMemo(() => filtrarPlantas(plantas, { ...filtros, altitudHuerto }), [plantas, filtros, altitudHuerto])
 
   function cambiar(campo, valor) {

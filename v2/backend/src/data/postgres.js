@@ -53,5 +53,8 @@ export function cropResponse(row) {
 
 export function sendError(res, error) {
   console.error('[PostgreSQL]', error.code || error.status || error.stack || 'ERROR')
-  return res.status(error.status || 503).json({ error: error.status ? error.message : 'No se pudo guardar o consultar la base de datos.' })
+  return res.status(error.status || 503).json({
+    error: error.status ? error.message : 'No se pudo guardar o consultar la base de datos.',
+    ...(error.advertenciaAltitud && { advertenciaAltitud: error.advertenciaAltitud }),
+  })
 }

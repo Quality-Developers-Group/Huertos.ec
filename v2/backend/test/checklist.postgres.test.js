@@ -470,7 +470,8 @@ test('HTTP: zona → maleza → preparación → siembra → señalética/abono 
       INSERT INTO usuario_general(id_usuario) VALUES(5),(6),(7),(8);
       INSERT INTO huerto VALUES(42,10),(43,11);
       INSERT INTO miembro_gremio VALUES(5,10),(6,10),(7,11),(8,10);
-      INSERT INTO planta(id_planta,nombre_comun,ciclo_cultivo) VALUES(9,'Especie de prueba','2 días'),(10,'Sin plazo','Perenne');`)
+      INSERT INTO planta(id_planta,nombre_comun,ciclo_cultivo) VALUES(9,'Especie de prueba','2 días'),(10,'Sin plazo','Perenne');
+      ALTER TABLE planta ADD COLUMN altitud_minima numeric, ADD COLUMN altitud_maxima numeric;`)
     await db.query('UPDATE planta SET fases=$1 WHERE id_planta=9',[JSON.stringify(
       Array.from({length:5},(_,i)=>({fase:i+1,imagen:`/plantas/Menta/menta${i+1}.png`}))
     )])
@@ -515,9 +516,16 @@ test('HTTP: zona → maleza → preparación → siembra → señalética/abono 
     assert.equal((await call('/siembras',sowBody)).status,409)
     clock(phaseDate(1,new Date(+preparedDate+16*86400000)))
     assert.equal((await call('/siembras',{...sowBody,confirmaciones:{}})).status,400)
-    const planted=await call('/siembras',sowBody);assert.equal(planted.status,200,JSON.stringify(planted.data))
+    await db.query('UPDATE planta SET altitud_minima=0,altitud_maxima=1400 WHERE id_planta=9')
+    env.altitudMsnm=2850
+    const warning=await call('/siembras',sowBody)
+    assert.equal(warning.status,409)
+    assert.deepEqual(warning.data.advertenciaAltitud,{huerto:2850,minima:0,maxima:1400})
+    assert.equal((await db.query('SELECT count(*)::int AS total FROM huerto_planta')).rows[0].total,0)
+    const confirmado={...sowBody,confirmaciones:{...sowBody.confirmaciones,altitud:warning.data.advertenciaAltitud}}
+    const planted=await call('/siembras',confirmado);assert.equal(planted.status,200,JSON.stringify(planted.data))
     assert.equal(planted.data.comprobante.recompensas[0].puntos,30)
-    assert.deepEqual((await call('/siembras',sowBody)).data,planted.data)
+    assert.deepEqual((await call('/siembras',confirmado)).data,planted.data)
     const cropId=planted.data.cultivo.id,separator=cropId.indexOf(':')
     const crop={plantaId:cropId.slice(0,separator),fechaSiembra:cropId.slice(separator+1)}
     const sign=await getTask('senaletica');assert.equal((await done(sign.id,{},'6')).status,200)
