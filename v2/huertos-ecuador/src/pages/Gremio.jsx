@@ -209,24 +209,24 @@ function Gremio() {
                       <table className={styles.tabla}>
                         <thead>
                           <tr>
+                            <th scope="col">Ranking</th>
+                            <th scope="col">Jugador</th>
                             <th scope="col">Rol</th>
                             <th scope="col">Rango</th>
-                            <th scope="col">Ranking</th>
-                            <th scope="col">En línea</th>
-                            <th scope="col">Jugador</th>
+                            <th scope="col">En Línea</th>
                           </tr>
                         </thead>
                         <tbody>
                           {ranking.map((m, i) => (
                             <tr key={m.id}>
+                              <td>{i + 1}</td>
+                              <td>{m.nombre}</td>
                               <td>{m.rol}</td>
                               <td>{m.rango ?? '—'}</td>
-                              <td>{i + 1}</td>
                               <td>
                                 <span className={`${styles.punto} ${m.enLinea ? styles.conectado : ''}`} aria-hidden="true" />
                                 {m.enLinea ? 'en línea' : 'desconectado'}
                               </td>
-                              <td>{m.nombre}</td>
                             </tr>
                           ))}
                         </tbody>
