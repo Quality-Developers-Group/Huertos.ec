@@ -7,7 +7,7 @@ import { canEditGuildProfile, updateGuildProfile } from '../data/guildProfile.js
 import { createGuildRecords } from '../data/guildCreation.js'
 import { isValidBirthDate } from '../data/registration.js'
 import { distribucionHuerto, tipoDesdeImagen } from '../data/parcelas.js'
-import { plantaDisponibleEnCatalogo, plantResponse } from '../data/catalogoMedicinal.js'
+import { plantaVisibleEnCatalogo, plantResponse } from '../data/catalogoMedicinal.js'
 import { guildRankingHandler } from '../data/guildRanking.js'
 
 const handle = (operation) => async (req, res) => {
@@ -120,10 +120,14 @@ export const registro = handle(async (req, res) => {
 })
 
 const plantSQL = `SELECT p.*,t.nombre AS tipo FROM planta p JOIN tipo_planta t USING(id_tipo_planta)`
-export const getPlantas = handle(async (req,res) => res.json((await query(`${plantSQL} ORDER BY p.id_planta`)).rows.filter(plantaDisponibleEnCatalogo).map(plantResponse)))
+export const getPlantas = handle(async (req,res) => {
+  const incluirReferencias = req.query.incluirReferencias === 'true'
+  const { rows } = await query(`${plantSQL} ORDER BY p.id_planta`)
+  res.json(rows.filter(planta => plantaVisibleEnCatalogo(planta, incluirReferencias)).map(plantResponse))
+})
 export const getPlanta = handle(async (req,res) => {
   const { rows } = await query(`${plantSQL} WHERE p.id_planta=$1`,[req.params.id])
-  if (!plantaDisponibleEnCatalogo(rows[0])) throw httpError(404,'Planta no disponible en el catálogo medicinal.')
+  if (!plantaVisibleEnCatalogo(rows[0], true)) throw httpError(404,'Planta no disponible en el catálogo medicinal.')
   res.json(plantResponse(rows[0]))
 })
 

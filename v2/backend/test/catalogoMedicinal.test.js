@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { plantaDisponibleEnCatalogo, plantResponse } from '../src/data/catalogoMedicinal.js'
+import { plantaDisponibleEnCatalogo, plantaVisibleEnCatalogo, plantResponse } from '../src/data/catalogoMedicinal.js'
 
 const planta={catalogo_activo:true,fases:Array.from({length:5},(_,i)=>({fase:i+1,imagen:`/plantas/Menta/menta${i+1}.png`}))}
 
@@ -20,4 +20,25 @@ test('catálogo medicinal exige imágenes de las cinco fases y permite conservar
     planta.fases.map(f=>({...f,fase:1})),planta.fases.map(f=>({...f,muerta:true}))]) {
     assert.equal(plantaDisponibleEnCatalogo({...planta,fases}),false)
   }
+})
+
+test('la ficha de consulta requiere inclusión explícita y conserva los datos de cultivo desconocidos', () => {
+  const ficha = {
+    catalogo_activo: false,
+    catalogo_referencia: true,
+    ciclo_cultivo: null,
+    uso_medicinal: { usos: ['dato de prueba'], preparacion: 'campo interno' },
+  }
+  assert.equal(plantaDisponibleEnCatalogo(ficha), false)
+  assert.equal(plantaVisibleEnCatalogo(ficha, false), false)
+  assert.equal(plantaVisibleEnCatalogo(ficha, true), true)
+  assert.equal(plantaVisibleEnCatalogo({ ...ficha, catalogo_referencia: false }, true), false)
+  const respuesta = plantResponse(ficha)
+  assert.equal(respuesta.soloConsulta, true)
+  assert.equal(respuesta.region, null)
+  assert.equal(respuesta.altitudMinima, null)
+  assert.equal(respuesta.altitudMaxima, null)
+  assert.equal(respuesta.diasCrecimiento, null)
+  assert.deepEqual(respuesta.usoMedicinal.usos, ['dato de prueba'])
+  assert.equal(respuesta.usoMedicinal.preparacion, undefined)
 })

@@ -115,7 +115,9 @@ Se ejecutan desde `backend`. Los scripts con `--apply` trabajan en una transacci
 
 La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida: no volver a ejecutarla allí. En la base compartida ya están aplicadas de la 001 a la 006.
 
-La migración `007` agrega `uso_medicinal` a `huertos.planta`. La carga del JSON curado del MSP se hace por separado. `GET /api/plantas` y `GET /api/plantas/:id` devuelven `usoMedicinal`, `altitudMinima` y `altitudMaxima`. Las altitudes se expresan como números en metros sobre el nivel del mar. Los datos faltantes se devuelven como `null`.
+La migración `007` agrega `uso_medicinal` y `catalogo_referencia` a `huertos.planta`. Desde `v2/backend`, genera la carga privada con `node scripts/generar-carga-msp.js <ruta-al-json> <ruta-al-sql>` y ejecuta el SQL completo en Supabase. El archivo generado incluye la migración y la carga en una transacción. Conserva el JSON y el SQL generado fuera del repositorio.
+
+`GET /api/plantas` devuelve las plantas disponibles para sembrar. El catálogo agrega las fichas de consulta con `GET /api/plantas?incluirReferencias=true`. Las fichas de consulta aparecen también en `GET /api/plantas/:id`. La respuesta incluye `usoMedicinal`, `altitudMinima` y `altitudMaxima`. Las altitudes se expresan en metros sobre el nivel del mar y se devuelven como `null` cuando faltan.
 
 Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. La migración calcula el rango de los jugadores existentes a partir de sus puntos y lo mantiene actualizado con cada recompensa. El rol de cada miembro sigue determinando sus permisos en el gremio.
 
