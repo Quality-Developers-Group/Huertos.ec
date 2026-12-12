@@ -54,7 +54,7 @@ Los 40 Issues tienen responsable y milestone; sus cuerpos identifican dependenci
 - Emilio: publicar las HU/HUC y enlazar los Issues de construcción y QA; no rehacer historias ya preparadas.
 - Óscar: revisar diariamente estados y bloqueos. El [Project general de la organización](https://github.com/orgs/Quality-Developers-Group/projects/1) contiene las 60 tarjetas y está vinculado al repositorio. Es público para consulta; los compañeros conservan edición y los propietarios tienen administración. Las vistas y los campos se copiaron del tablero personal, conservado como respaldo.
 - Mateo: conectar SonarCloud y validar el CI del PR #43.
-- Equipo y QA: revisar la corrección de ESLint #42 incluida en el PR #43 y verificar invitación, ingreso al gremio y clima. El análisis local ya termina sin errores ni advertencias; falta la validación funcional de estos flujos.
+- Equipo y QA: revisar la [evidencia funcional del #42](#verificacion-funcional-del-42) y enlazarla en Qase antes del cierre.
 - Jorge: preparar Qase y validar los entregables de M1.
 - Equipo: revisar y aprobar el PR #43 cuando todos los controles pasen.
 
@@ -63,6 +63,16 @@ No se declara que el kickoff del 7 ocurrió ni se cierran tareas sin evidencia. 
 ## Corrección de ESLint del 8 de diciembre
 
 Se corrigió la carga asíncrona del código de invitación, se documentaron los dos casos de recuperación de datos locales al unirse, se eliminó una redirección duplicada al juego y se completaron las dependencias del clima. El análisis local termina con cero errores y cero advertencias; las cuatro pruebas existentes del frontend pasan y la compilación finaliza correctamente. Se conserva la advertencia de tamaño del bundle. No se desactivaron reglas de ESLint. QA debe comprobar también los flujos interactivos antes de cerrar #42.
+
+## Verificación funcional del #42
+
+El 11 de diciembre de 2026 se retomó en V2 la corrección de ESLint integrada en el [PR #43](https://github.com/Quality-Developers-Group/Huertos.ec/pull/43). `pnpm lint --max-warnings 0` terminó con cero errores y cero advertencias. Las cuatro pruebas del frontend pasaron y la compilación conservó la advertencia de tamaño del paquete.
+
+Se probó el frontend compilado en Firefox con respuestas de prueba para las API y una cámara sintética.
+
+- Invitación. La interfaz mostró un error del servidor, reintentó y presentó el código de seis dígitos y su QR. Se comprobó la copia del código y el cierre con Escape.
+- Ingreso. El formulario rechazó un código inválido y aceptó el correcto. El lector escaneó el QR generado por la interfaz. En ambos casos se abrió el juego y se guardó el identificador del huerto devuelto por la API.
+- Clima. Se verificó que un miembro existente pasa de selección de gremio al juego y ve el pronóstico. Con latitud 0, el juego quedaba cargando sin pedir el pronóstico. Tras corregir la condición de coordenadas, se comprobó la consulta tanto con latitud −0,22 como con latitud 0.
 
 ## Organización de versiones
 
