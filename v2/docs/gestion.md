@@ -32,7 +32,7 @@ Los cuatro hitos tienen las fechas del plan actualizado. Se añadieron las etiqu
 | [#36 Gestión y flujo de revisión](https://github.com/Quality-Developers-Group/Huertos.ec/issues/36) | Óscar |
 | [#37 ISO, HU/HUC y datos MSP](https://github.com/Quality-Developers-Group/Huertos.ec/issues/37) | Emilio |
 | [#38 Diseño, arquitectura y MER](https://github.com/Quality-Developers-Group/Huertos.ec/issues/38) | Karen |
-| [#39 Preparación del Track A](https://github.com/Quality-Developers-Group/Huertos.ec/issues/39) | Velky |
+| [#39 Preparación del Track A](https://github.com/Quality-Developers-Group/Huertos.ec/issues/39) · [Alcance y dependencias](seguimiento-diciembre.md#alcance-y-dependencias-del-track-a) | Velky |
 | [#40 CI y preparación del Track B](https://github.com/Quality-Developers-Group/Huertos.ec/issues/40) | Mateo |
 | [#41 Plan de pruebas V2](https://github.com/Quality-Developers-Group/Huertos.ec/issues/41) | Jorge |
 | [#42 Defectos de ESLint de la línea base](https://github.com/Quality-Developers-Group/Huertos.ec/issues/42) | Velky |

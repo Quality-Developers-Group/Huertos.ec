@@ -49,6 +49,28 @@ Los 40 Issues tienen responsable y milestone; sus cuerpos identifican dependenci
 | M4-06 | [#82](https://github.com/Quality-Developers-Group/Huertos.ec/issues/82) |
 | M4-07 | [#83](https://github.com/Quality-Developers-Group/Huertos.ec/issues/83) |
 
+## Alcance y dependencias del Track A
+
+El [issue #39](https://github.com/Quality-Developers-Group/Huertos.ec/issues/39) documenta la preparación del Track A en M1. Velky Jibaja ejecuta las actividades en los issues de cada hito. La tabla registra la evidencia visible en GitHub al 12 de diciembre de 2026.
+
+| Hito e issue | Entregable del Track A | Dependencia del plan | Situación al corte |
+| --- | --- | --- | --- |
+| M1-09 [#52](https://github.com/Quality-Developers-Group/Huertos.ec/issues/52) | Migración 007 y contrato de usos medicinales y altitudes para [HU-016](https://github.com/Quality-Developers-Group/Huertos.ec/issues/84) y [HU-017](https://github.com/Quality-Developers-Group/Huertos.ec/issues/85). El contrato también lo usa HU-018. | M1-06 [#49](https://github.com/Quality-Developers-Group/Huertos.ec/issues/49). | [PR #109](https://github.com/Quality-Developers-Group/Huertos.ec/pull/109) abierto, con [CI aprobado](https://github.com/Quality-Developers-Group/Huertos.ec/actions/runs/48978480373) y verificación en Supabase. Pendiente de revisión e integración. |
+| M2-01 [#56](https://github.com/Quality-Developers-Group/Huertos.ec/issues/56) | Pestaña de [uso medicinal](https://github.com/Quality-Developers-Group/Huertos.ec/issues/84), contraindicaciones y aviso médico. | M1-06 [#49](https://github.com/Quality-Developers-Group/Huertos.ec/issues/49), M1-07 [#50](https://github.com/Quality-Developers-Group/Huertos.ec/issues/50) y M1-09 [#52](https://github.com/Quality-Developers-Group/Huertos.ec/issues/52). | Issue abierto. Confirmar los wireframes y el contrato de la API. |
+| M2-02 [#57](https://github.com/Quality-Developers-Group/Huertos.ec/issues/57) | [Filtros de región y altitud](https://github.com/Quality-Developers-Group/Huertos.ec/issues/85) en catálogo y selector de siembra. | M1-09 [#52](https://github.com/Quality-Developers-Group/Huertos.ec/issues/52). | Issue cerrado y [PR #108](https://github.com/Quality-Developers-Group/Huertos.ec/pull/108) integrado. Las fichas de consulta se verificaron en la rama del #52. |
+| M2-03 [#58](https://github.com/Quality-Developers-Group/Huertos.ec/issues/58) | [Registrar altitud del huerto y advertir antes de sembrar](https://github.com/Quality-Developers-Group/Huertos.ec/issues/86). | M1-09 [#52](https://github.com/Quality-Developers-Group/Huertos.ec/issues/52). | Issue abierto. Tomar del contrato de plantas los límites del rango para la confirmación. |
+| M2-04 [#59](https://github.com/Quality-Developers-Group/Huertos.ec/issues/59) | [Ascenso automático de rango](https://github.com/Quality-Developers-Group/Huertos.ec/issues/88) al alcanzar los umbrales de puntos. | Sin dependencia de otra actividad. | [PR #100](https://github.com/Quality-Developers-Group/Huertos.ec/pull/100) integrado. El issue se reabrió. Revisar el motivo y la evidencia antes de cerrarlo. |
+| M2-05 [#60](https://github.com/Quality-Developers-Group/Huertos.ec/issues/60) | [Checklist de saberes ancestrales](https://github.com/Quality-Developers-Group/Huertos.ec/issues/87) y registro del cumplimiento en el huerto. | M1-06 [#49](https://github.com/Quality-Developers-Group/Huertos.ec/issues/49) y M1-07 [#50](https://github.com/Quality-Developers-Group/Huertos.ec/issues/50). | Issue abierto. Confirmar el diseño y usar el catálogo ancestral entregado por el analista. |
+| M2-06 [#61](https://github.com/Quality-Developers-Group/Huertos.ec/issues/61) | Corregir el nombre de `ModalCantidadSiembra` y ocultar Foro en V2. | Sin dependencia de otra actividad. | Issue cerrado y [PR #99](https://github.com/Quality-Developers-Group/Huertos.ec/pull/99) integrado. |
+| M3-01 [#70](https://github.com/Quality-Developers-Group/Huertos.ec/issues/70) | Refactor del frontend, corrección de ESLint y hallazgos de SonarCloud. | M2. | Issue abierto. El [PR #110](https://github.com/Quality-Developers-Group/Huertos.ec/pull/110) aporta evidencia de ESLint para el [#42](https://github.com/Quality-Developers-Group/Huertos.ec/issues/42). El refactor y la revisión de SonarCloud se registran en #70. |
+| M4-04 [#80](https://github.com/Quality-Developers-Group/Huertos.ec/issues/80) | README de instalación, migraciones y despliegue. | M3. | Issue abierto. Cotejar las instrucciones con la versión que entregue M3. |
+
+Para M2, el contrato del #52 habilita la ficha del #56 y la advertencia del #58. Validar el diseño del #50 también habilita el checklist del #60, que se alimenta del #49. El plan limita el trabajo en progreso a dos actividades por persona.
+
+Los [casos de preparación del #54](qa54/catalogo.md) vinculan HU-016 a HU-019 y HU-007 con QA-V201 a QA-V205. Jorge registra la versión probada y el resultado en Qase. Para cerrar el #39, el equipo revisa el alcance, las dependencias y los enlaces a QA. La validación de cada funcionalidad queda en su issue.
+
+El Foro con IA queda en V3. La decisión sobre [HU-014 y HU-015](https://github.com/Quality-Developers-Group/Huertos.ec/issues/91) se registra en [#69](https://github.com/Quality-Developers-Group/Huertos.ec/issues/69), con el punto de control del 10 de diciembre a las 18:00 de Ecuador.
+
 ## Pendientes para arrancar
 
 - Emilio: publicar las HU/HUC y enlazar los Issues de construcción y QA; no rehacer historias ya preparadas.
