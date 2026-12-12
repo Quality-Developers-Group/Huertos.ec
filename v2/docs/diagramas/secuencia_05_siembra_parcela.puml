@@ -1,0 +1,63 @@
+﻿@startuml secuencia_05_siembra_parcela
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-005 — Siembra por Parcelas y Verificación de Altitud (HU-018)
+
+actor "Jugador" as U
+participant "React SPA\n(Juego.jsx)" as FE
+participant "Express API\n(/api/huertos)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+U -> FE : Selecciona parcela libre
+FE -> BE : GET /api/huertos/:id
+BE -> DB : SELECT zonas_huerto + huerto (altitud_msnm)
+DB --> BE : grilla de parcelas y altitud del huerto
+BE --> FE : estado de parcelas + altitud_msnm
+FE --> U : Muestra grilla del huerto
+
+U -> FE : Elige planta para sembrar
+FE -> BE : GET /api/plantas/:id
+BE -> DB : SELECT planta (altitud_min, altitud_max)
+DB --> BE : rango altitudinal de la planta
+
+alt Planta incompatible con altitud del huerto (HU-018)
+  BE --> FE : 200 OK + advertencia_altitud=true
+  FE --> U : Muestra advertencia no bloqueante:\n"Esta planta no es compatible con tu altitud.\nElegir otra planta | Sembrar de todas formas"
+  U -> FE : Confirma "Sembrar de todas formas"
+else Planta compatible
+  BE --> FE : 200 OK + advertencia_altitud=false
+end
+
+FE -> BE : POST /api/huertos/:id/sembrar\n{id_planta, id_zona, clave_solicitud}
+BE -> DB : BEGIN TRANSACTION\nINSERT huerto_planta + tareas_huerto (siembra)\nINSERT participantes_tarea (puntos=30)
+DB --> BE : siembra registrada
+BE -> DB : UPDATE usuario_general SET puntos+=30\nUPDATE gremio SET puntos_gremio+=30
+DB --> BE : puntos acreditados
+BE -> DB : COMMIT
+DB --> BE : OK
+
+BE --> FE : 201 Created\n{puntos_ganados: 30, nuevo_rango}
+FE --> U : Muestra planta en parcela\ny puntos acreditados
+
+@enduml
+

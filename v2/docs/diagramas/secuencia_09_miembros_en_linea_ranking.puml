@@ -1,0 +1,57 @@
+﻿@startuml secuencia_09_miembros_en_linea_ranking
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-009 — Ver Miembros en Línea y Ranking de Gremios
+
+actor "Jugador" as U
+participant "React SPA\n(Gremio.jsx)" as FE
+participant "Express API\n(/api/gremios, /api/auth/presence)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+== Presencia en línea ==
+FE -> BE : POST /api/auth/presence [periódico]
+BE -> DB : UPDATE usuario_general SET last_seen=now()\nWHERE id_usuario=?
+DB --> BE : OK
+note right of FE
+  El hook usePresence llama cada
+  N segundos mientras la SPA está activa
+end note
+
+== Ver miembros del gremio ==
+U -> FE : Abre panel del gremio (tab Miembros)
+FE -> BE : GET /api/gremios/:id
+BE -> DB : SELECT miembro_gremio JOIN usuario_general\n(id_usuario, nombre_usuario, puntos, rango,\nlast_seen, rol)
+DB --> BE : lista de integrantes con last_seen
+BE --> FE : 200 OK {miembros: [{nombre, rango, puntos, en_linea, rol}]}
+FE --> U : Muestra integrantes con\nindicador de estado (en línea / desconectado)
+
+== Consultar ranking de gremios ==
+U -> FE : Abre tab Ranking
+FE -> BE : GET /api/gremios
+BE -> DB : SELECT gremio\nORDER BY puntos_gremio DESC
+DB --> BE : lista de gremios con puntos
+BE --> FE : 200 OK [{id, nombre, puntos_gremio,\nlat, lon, ...}]
+FE --> U : Muestra ranking nacional de gremios\ncon ubicación en mapa
+
+@enduml
+

@@ -1,0 +1,54 @@
+﻿@startuml secuencia_04_catalogo_plantas
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-004 — Consulta y Filtrado del Catálogo de Plantas (HU-016 / HU-017)
+
+actor "Jugador" as U
+participant "React SPA\n(Catalogo.jsx)" as FE
+participant "Express API\n(/api/plantas)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+U -> FE : Navega a /catalogo
+FE -> BE : GET /api/plantas\n?catalogo_activo=true
+BE -> DB : SELECT planta WHERE catalogo_activo=true\nORDER BY nombre_comun
+DB --> BE : lista de plantas con\naltitud_min/max, region, uso_medicinal
+BE --> FE : 200 OK [{id, nombre, altitud_min, altitud_max,\nregion, uso_medicinal, ...}]
+FE --> U : Muestra tarjetas del catálogo
+
+opt Filtrar por región / altitud (HU-017)
+  U -> FE : Selecciona región (Costa/Sierra/Amazonia)\ny/o piso altitudinal
+  FE -> FE : Aplica filtro en cliente\n(≤300 ms)
+  FE --> U : Actualiza tarjetas filtradas
+end
+
+opt Ver detalle de planta (HU-016)
+  U -> FE : Clic en tarjeta de planta
+  FE -> BE : GET /api/plantas/:id
+  BE -> DB : SELECT planta WHERE id_planta = ?
+  DB --> BE : detalle completo incluyendo\nuso_medicinal (jsonb)
+  BE --> FE : 200 OK {nombre, ciclo, altitudes,\npreparacion, contraindicaciones, aviso_medico}
+  FE --> U : Abre ModalPlanta con pestaña\n"Uso Medicinal" y aviso MSP
+end
+
+@enduml
+

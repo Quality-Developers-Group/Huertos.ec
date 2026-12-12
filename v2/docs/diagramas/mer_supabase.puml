@@ -1,0 +1,250 @@
+﻿@startuml mer_supabase
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  HeaderBackgroundColor #E2E8F0
+}
+skinparam arrow {
+  Color #334155
+  FontColor #0F172A
+  FontSize 10
+  Thickness 1.2
+}
+skinparam nodesep 30
+skinparam ranksep 30
+skinparam linetype polyline
+
+title MER Completo — Esquema huertos (Supabase V2)
+
+hide methods
+hide circle
+
+package "Identidad y Sesiones" {
+  entity "usuario" as usuario {
+    id_usuario PK
+    --
+    nombre_usuario
+    contrasena_hash
+    created_at
+  }
+  entity "usuario_general" as jugador {
+    id_usuario PK/FK
+    --
+    nombre_usuario
+    puntos
+    rango (generado)
+    last_seen
+  }
+  entity "usuario_ministerio" as msp {
+    id_usuario PK/FK
+    --
+    nombre_usuario
+    cargo
+    activo
+  }
+  entity "sesion_usuario" as sesion {
+    sid PK
+    --
+    sess
+    expire
+  }
+}
+
+package "Comunidad y Ubicación" {
+  entity "gremio" as gremio {
+    id_gremio PK
+    --
+    nombre_gremio
+    codigo_invitacion
+    puntos_gremio
+    descripcion
+    anuncios
+  }
+  entity "miembro_gremio" as miembro {
+    id_gremio PK/FK
+    id_usuario PK/FK
+    --
+    rol
+    registrado_en
+  }
+  entity "huerto" as huerto {
+    id_huerto PK
+    --
+    id_gremio FK
+    ubicacion
+    latitud / longitud
+    area_total
+    altitud_msnm
+  }
+  entity "provincia" as provincia {
+    id_provincia PK
+    --
+    nombre
+    region
+  }
+}
+
+package "Catálogo de Plantas" {
+  entity "planta" as planta {
+    id_planta PK
+    --
+    nombre_comun
+    nombre_cientifico
+    id_tipo_planta FK
+    ciclo_cultivo
+    altitud_minima / maxima
+    uso_medicinal
+    catalogo_activo
+  }
+  entity "tipo_planta" as tipo_planta {
+    id_tipo_planta PK
+    --
+    nombre
+  }
+}
+
+package "Cultivos, Zonas y Tareas" {
+  entity "zonas_huerto" as zona {
+    id_zona PK
+    --
+    id_huerto FK
+    nombre
+    zona_mapa / parcela_mapa
+  }
+  entity "ciclos_zona" as ciclo {
+    id_ciclo PK
+    --
+    id_zona FK
+    id_huerto FK
+    created_at
+  }
+  entity "huerto_planta" as cultivo {
+    id_huerto PK/FK
+    id_planta PK/FK
+    fecha_siembra PK
+    --
+    id_ciclo FK
+    parte_cosecha
+    finalizado_en
+  }
+  entity "actividades" as actividad {
+    codigo PK
+    --
+    nombre
+    puntos
+  }
+  entity "tareas_huerto" as tarea {
+    id_tarea PK
+    --
+    id_huerto FK
+    id_zona FK
+    id_ciclo FK
+    codigo_actividad FK
+    id_planta FK
+    modalidad
+    programada_para
+    completada_en
+    completada_por FK
+  }
+  entity "participantes_tarea" as participante {
+    id_tarea PK/FK
+    id_usuario PK/FK
+    --
+    puntos_otorgados
+    registrado_en
+  }
+  entity "solicitudes_checklist" as solicitud {
+    id_usuario PK/FK
+    clave_solicitud PK
+    --
+    id_huerto FK
+    accion
+    contenido
+    resultado
+  }
+}
+
+package "Supervisión MSP y Trazabilidad" {
+  entity "revision_huerto" as revision {
+    id_revision PK
+    --
+    id_huerto FK
+    revisado_por FK
+    fecha_visita
+    area_m2
+    id_suelo/riego/abono FK
+    observaciones
+  }
+  entity "auditoria_ministerio" as auditoria {
+    id_auditoria PK
+    --
+    id_usuario FK
+    accion
+    id_gremio
+    id_huerto
+    detalle
+    registrado_en
+  }
+  entity "evidencia_huerto" as evidencia {
+    id_evidencia PK
+    --
+    id_huerto FK
+    subida_por FK
+    id_tarea FK
+    ruta_archivo
+    tipo_mime
+    estado
+    revisada_por FK
+    comentario_revision
+  }
+}
+
+' Identidad
+usuario ||--o| jugador
+usuario ||--o| msp
+
+' Comunidad
+jugador }|--o{ miembro
+gremio }|--o{ miembro
+gremio ||--|| huerto
+huerto }|--|| provincia
+
+' Catálogo
+planta }|--|| tipo_planta
+
+' Cultivos
+huerto ||--|{ zona
+zona ||--o{ ciclo
+huerto ||--o{ cultivo
+planta ||--o{ cultivo
+ciclo ||--o{ cultivo
+
+' Tareas
+huerto ||--o{ tarea
+zona ||--o{ tarea
+ciclo ||--o{ tarea
+actividad ||--o{ tarea
+tarea }o--o{ participante
+jugador }o--o{ participante
+jugador ||--o{ solicitud
+huerto ||--o{ solicitud
+
+' MSP
+huerto ||--o{ revision
+msp ||--o{ revision
+msp ||--o{ auditoria
+huerto ||--o{ evidencia
+jugador ||--o{ evidencia
+msp ||--o{ evidencia
+
+@enduml
+
