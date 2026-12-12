@@ -98,7 +98,7 @@ Vite redirige `/api/*` al backend, así que en desarrollo no hay problemas de CO
 | `backend/database/01_esquema.sql` | Modelo completo de referencia. Contiene `DROP`: **no ejecutarlo en la base compartida**. |
 | `backend/database/02_datos_iniciales.sql` | Datos de catálogo iniciales |
 | `backend/database/03_plantas_ecuador.sql` | Plantas andinas con sus seis fases e imágenes |
-| `backend/database/migrations/*.sql` | Migraciones del checklist, en orden numérico |
+| `backend/database/migrations/*.sql` | Migraciones del checklist y del catálogo, en orden numérico |
 
 ### Migraciones
 
@@ -114,6 +114,15 @@ Se ejecutan desde `backend`. Los scripts con `--apply` trabajan en una transacci
 | `node scripts/migrate-medicinal-catalog.js [--apply]` | Migración 006: catálogo medicinal |
 
 La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida: no volver a ejecutarla allí. En la base compartida ya están aplicadas de la 001 a la 006.
+
+La migración `007` agrega `uso_medicinal` y `catalogo_referencia` a `huertos.planta`. Desde `v2/backend`, genera la carga privada con `node scripts/generar-carga-msp.js <ruta-al-json> <ruta-al-sql>` y ejecuta el SQL completo en Supabase. El archivo generado incluye la migración y la carga en una transacción. Conserva el JSON y el SQL generado fuera del repositorio.
+
+La carga incorpora las ubicaciones contrastadas en el [documento de fuentes](docs/fuentes_geografia_plantas_msp.md). Completa región y altitud vacías en fichas de consulta que ya existan y conserva los datos de las plantas habilitadas para siembra.
+
+`GET /api/plantas` devuelve las plantas disponibles para sembrar. El catálogo incluye las fichas de consulta con `GET /api/plantas?incluirReferencias=true`. Las fichas de consulta aparecen también en `GET /api/plantas/:id`. Ambas rutas usan el mismo contrato para [HU-016](https://github.com/Quality-Developers-Group/Huertos.ec/issues/84) y [HU-017](https://github.com/Quality-Developers-Group/Huertos.ec/issues/85).
+
+- `usoMedicinal` contiene `usos`, `indicaciones`, `partesUsadas`, `formasPreparacion`, `contraindicaciones`, `cualidadAndina`, `fuente` y `aviso`. Los campos de lista sin datos respaldados devuelven `[]`. Una planta sin fuente medicinal devuelve `usoMedicinal: null`. La proyección pública usa categorías de preparación y conserva el texto de la receta y su dosificación en la carga privada.
+- `altitudMinima` y `altitudMaxima` son números en metros sobre el nivel del mar. Un valor desconocido se devuelve como `null`.
 
 Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. La migración calcula el rango de los jugadores existentes a partir de sus puntos y lo mantiene actualizado con cada recompensa. El rol de cada miembro sigue determinando sus permisos en el gremio.
 
@@ -152,6 +161,8 @@ Todos los cambios de código de esta iteración se realizan en `v2/backend/` o `
 - El área total del gremio se reparte en parcelas. Cuando hay más parcelas de las que caben en un fondo, se habilitan zonas adicionales. Ejemplo con surcos (100 m² por parcela, 6 por fondo): 100 m² habilitan 1 parcela; 800 m² habilitan la zona 1 completa y 2 parcelas en la zona 2.
 - Una botella admite una planta; en el resto de tipos la cantidad depende del área de la parcela.
 - Las plantas avanzan de fase según los días de `ciclo_cultivo`. En el terreno llegan hasta la fase 4; la fase 5 aparece en la animación de cosecha. Solo se puede cosechar en la fase 4.
+
+La altitud del terreno usada por «Compatibles con mi huerto» procede del [modelo de elevación Copernicus DEM GLO-90](https://doi.org/10.5270/ESA-c5d3d65), consultado mediante la [API de elevación de Open-Meteo](https://open-meteo.com/en/docs/elevation-api).
 
 ### Actividades, puntos y ranking
 

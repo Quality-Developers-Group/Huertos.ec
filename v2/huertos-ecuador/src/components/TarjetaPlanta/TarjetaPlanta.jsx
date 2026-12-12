@@ -1,5 +1,6 @@
 
 import Button from '../Button/Button'
+import { mostrarRangoAltitud } from '../../data/filtrosPlantas.js'
 import styles from './TarjetaPlanta.module.css'
 
 function TarjetaPlanta({
@@ -8,7 +9,7 @@ function TarjetaPlanta({
   onVerFicha,
   onSeleccionar
 }) {
-  const { nombre, tipo, region, resumen, imagen } = planta
+  const { nombre, tipo, region, resumen, imagen, soloConsulta } = planta
 
   const compacta = variante === 'compacta'
 
@@ -22,20 +23,21 @@ function TarjetaPlanta({
         </div>
 
         {!compacta && (
-          <span className={styles.region}>{region}</span>
+          <span className={styles.region}>{region ?? 'Región sin registrar'}</span>
         )}
       </div>
 
       <h3 className={styles.nombrePlanta}>{nombre}</h3>
       <p className={styles.tipo}>{tipo}</p>
+      <p className={styles.altitud}>{mostrarRangoAltitud(planta)}</p>
 
       {!compacta && (
         <>
           <div className={styles.cuidados}>
             <p className={styles.desc}>
-              <strong className={styles.strong}>
+              {soloConsulta ? <strong className={styles.strong}>Solo consulta</strong> : <><strong className={styles.strong}>
                 Cuidados:
-              </strong> {resumen}
+              </strong> {resumen}</>}
             </p>
           </div>
 
