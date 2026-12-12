@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="520" fill="#f4efe6"/>
+  <rect x="20" y="16" width="920" height="48" rx="8" fill="#1e3a5f" stroke="#0f243d" stroke-width="2"/>
+  <text x="36" y="38" fill="#ffffff" font-size="14" font-weight="bold">Panel de Supervision MSP (Solo lectura) — HU-011 / HU-012</text>
+  <text x="36" y="54" fill="#cfe0f5" font-size="11">Acceso exclusivo usuario_ministerio | Botones de juego ocultos | Auditoria inmutable</text>
+  <rect x="815" y="26" width="110" height="28" rx="6" fill="#f7eedc" stroke="#9c6b3f" stroke-width="1.5"/>
+  <text x="870" y="44" text-anchor="middle" fill="#2b2118" font-size="11" font-weight="bold">Cerrar sesion</text>
+
+  <rect x="20" y="78" width="445" height="220" rx="8" fill="#fffdf8" stroke="#cbb99e" stroke-width="2"/>
+  <text x="36" y="102" fill="#2b2118" font-size="13" font-weight="bold">1. Gremio seleccionado (Solo lectura)</text>
+  <rect x="36" y="114" width="413" height="28" rx="5" fill="#ffffff" stroke="#9c6b3f"/>
+  <text x="46" y="132" fill="#2b2118" font-size="11">Gremio Pillaro Saludable (Tungurahua · 2820 m s. n. m.) [v]</text>
+  <rect x="36" y="152" width="413" height="82" rx="4" fill="#f7eedc" stroke="#cbb99e"/>
+  <text x="46" y="170" fill="#2b2118" font-size="11" font-weight="bold">Miembro                Rango       Puntos</text>
+  <line x1="36" y1="178" x2="449" y2="178" stroke="#cbb99e"/>
+  <text x="46" y="196" fill="#2b2118" font-size="11">Ana Quispe (Fundadora)  Maestro     290 pts</text>
+  <text x="46" y="216" fill="#2b2118" font-size="11">Luis Mora (Oficial)     Oficial     155 pts</text>
+  <text x="36" y="254" fill="#2b2118" font-size="11">Cultivos activos: Manzanilla, Toronjil | Saberes ancestrales: 80% (8/10)</text>
+  <text x="36" y="276" fill="#6b5c4d" font-size="10">Bloqueado para jugadores: HTTP 401/403 en /api/msp/*</text>
+
+  <rect x="485" y="78" width="455" height="220" rx="8" fill="#fffdf8" stroke="#cbb99e" stroke-width="2"/>
+  <text x="501" y="102" fill="#2b2118" font-size="13" font-weight="bold">2. Ficha Fisica Verificada (Visita Presencial — HU-012)</text>
+  <rect x="501" y="114" width="200" height="26" rx="4" fill="#ffffff" stroke="#cbb99e"/>
+  <text x="509" y="131" fill="#2b2118" font-size="11">Fecha visita: 2026-12-12</text>
+  <rect x="715" y="114" width="209" height="26" rx="4" fill="#ffffff" stroke="#cbb99e"/>
+  <text x="723" y="131" fill="#2b2118" font-size="11">Area real (m2): 120.50</text>
+  <rect x="501" y="148" width="200" height="26" rx="4" fill="#ffffff" stroke="#cbb99e"/>
+  <text x="509" y="165" fill="#2b2118" font-size="11">Diseno: Camellones [v]</text>
+  <rect x="715" y="148" width="209" height="26" rx="4" fill="#ffffff" stroke="#cbb99e"/>
+  <text x="723" y="165" fill="#2b2118" font-size="11">Cerca: Cerca viva [v]</text>
+  <rect x="501" y="182" width="423" height="26" rx="4" fill="#ffffff" stroke="#cbb99e"/>
+  <text x="509" y="199" fill="#2b2118" font-size="11">Suelo: Gredoso  |  Riego: Surcos  |  Abono: Humus organico</text>
+  <rect x="501" y="216" width="423" height="32" rx="4" fill="#ffffff" stroke="#cbb99e"/>
+  <text x="509" y="236" fill="#6b5c4d" font-size="11">Obs: Senaletica bilingue instalada; drenaje verificado.</text>
+  <rect x="501" y="256" width="175" height="28" rx="6" fill="#2f6f44" stroke="#1f4d2e"/>
+  <text x="588" y="274" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Guardar ficha verificada</text>
+  <text x="690" y="274" fill="#6b5c4d" font-size="10">Registra auditoria_ministerio</text>
+
+  <rect x="20" y="312" width="920" height="190" rx="8" fill="#fffdf8" stroke="#d99b26" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="36" y="336" fill="#7c4d00" font-size="13" font-weight="bold">3. Bandeja de Evidencias Fotograficas — HU-014 / HU-015 (Alcance condicional #69)</text>
+  <rect x="36" y="350" width="430" height="136" rx="6" fill="#faf6ef" stroke="#cbb99e"/>
+  <text x="50" y="370" fill="#2b2118" font-size="12" font-weight="bold">Jugador (PanelActividades): Subir respaldo</text>
+  <text x="50" y="390" fill="#2b2118" font-size="11">Archivo: JPG / PNG / WEBP (max. 5 MB) + Vista previa</text>
+  <rect x="50" y="402" width="398" height="24" rx="4" fill="#e4f2e8" stroke="#2f6f44"/>
+  <text x="60" y="418" fill="#166534" font-size="11">Estado: Pendiente de revision / Rechazada (motivo visible)</text>
+  <rect x="50" y="438" width="180" height="28" rx="6" fill="#2f6f44"/>
+  <text x="140" y="456" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Enviar evidencia</text>
+
+  <rect x="486" y="350" width="438" height="136" rx="6" fill="#faf6ef" stroke="#cbb99e"/>
+  <text x="500" y="370" fill="#2b2118" font-size="12" font-weight="bold">Supervisor MSP: Revision con loading="lazy"</text>
+  <text x="500" y="390" fill="#2b2118" font-size="11">[Miniatura] Gremio La Floresta · Senaletica</text>
+  <rect x="500" y="402" width="410" height="24" rx="4" fill="#ffffff" stroke="#cbb99e"/>
+  <text x="510" y="418" fill="#6b5c4d" font-size="11">Motivo obligatorio si rechaza (HTTP 409 si ya fue aprobada)</text>
+  <rect x="500" y="438" width="130" height="28" rx="6" fill="#2f6f44"/>
+  <text x="565" y="456" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Aprobar (+pts)</text>
+  <rect x="642" y="438" width="120" height="28" rx="6" fill="#b91c1c"/>
+  <text x="702" y="456" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Rechazar</text>
+</svg>
