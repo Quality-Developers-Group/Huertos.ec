@@ -89,11 +89,13 @@ export const unirse = handle(async (req, res) => {
     const added = await db.query(`INSERT INTO miembro_gremio(id_usuario,id_gremio,rol) VALUES($1,$2,'Aprendiz')
       ON CONFLICT(id_usuario,id_gremio) DO NOTHING RETURNING id_usuario`, [userId, id])
     if (added.rows.length) await db.query('UPDATE invitacion_gremio SET usos=usos+1 WHERE codigo=$1', [codigo])
-    const guild = await db.query(`SELECT ${guildFields} FROM gremio g WHERE id_gremio=$1`, [id])
+    const guild = await db.query(`SELECT ${guildFields}, m.rol AS "rolGremio"
+      FROM gremio g JOIN miembro_gremio m USING(id_gremio)
+      WHERE g.id_gremio=$1 AND m.id_usuario=$2`, [id, userId])
     const garden = await db.query('SELECT id_huerto AS id FROM huerto WHERE id_gremio=$1 ORDER BY id_huerto LIMIT 1', [id])
     return { ...guildResponse(guild.rows[0]), codigo, huerto: garden.rows[0] || null }
   })
-  res.json({ mensaje: 'Ingreso al gremio confirmado.', gremio: result })
+  res.json({ mensaje: 'Ingreso al gremio confirmado.', usuarioId: userId, gremio: result })
 })
 
 export const crearGremio = handle(async (req, res) => {

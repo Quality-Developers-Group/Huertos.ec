@@ -19,14 +19,14 @@ export async function login(req, res) {
                COALESCE(to_jsonb(u)->>'contrasenia_hash', to_jsonb(u)->>'contraseña') AS contrasenia_hash,
                COALESCE(to_jsonb(ug)->>'nombre_usuario', to_jsonb(u)->>'nombre_usuario') AS nombre_usuario,
                COALESCE(to_jsonb(ug)->>'descripcion', to_jsonb(ug)->>'descripción') AS descripcion, ug.Puntos,
-               g.ID_gremio, g.Nombre_Gremio, mg.Rol AS Rol_En_Gremio, ug.last_seen
+               g.ID_gremio, g.Nombre_Gremio, mg.Rol AS Rol_En_Gremio, ug.last_seen, h.id_huerto
         FROM Usuario u
         LEFT JOIN Usuario_General ug ON u.ID_usuario = ug.ID_usuario
         LEFT JOIN Miembro_Gremio mg ON u.ID_usuario = mg.ID_usuario
         LEFT JOIN Gremio g ON mg.ID_gremio = g.ID_gremio
         LEFT JOIN Huerto h ON h.ID_gremio = g.ID_gremio
         WHERE LOWER(COALESCE(to_jsonb(ug)->>'nombre_usuario', to_jsonb(u)->>'nombre_usuario')) = LOWER($1)
-        ORDER BY g.ID_gremio
+        ORDER BY g.ID_gremio, h.id_huerto
         LIMIT 1
       `
       const { rows } = await query(sql, [usuario])
@@ -74,7 +74,7 @@ export async function login(req, res) {
           gremioId: gremioIdNum ? Number(user.id_gremio) : null,
           gremioNombre: user.nombre_gremio || null,
           rolGremio: user.rol_en_gremio || null,
-          huertoId: user.id_huerto ? Number(user.id_huerto) : gremioIdNum,
+          huertoId: user.id_huerto ? Number(user.id_huerto) : null,
         },
         gremio: gremioObj,
       })
