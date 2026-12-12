@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { query, transaction } from '../config/db.js'
 import { enrollTask, taskMutationHandler } from '../data/taskParticipation.js'
 import { recordWatering } from '../data/watering.js'
+import { saberesHandler } from '../data/saberesAncestrales.js'
 import { workflowHandler, panel, synchronize, createZone, startCycle, configureCrop, finalizeCrop, schedule, sow, finish, startDrying } from '../data/checklistWorkflow.js'
 
 export function createRecordatoriosRouter(db = { query }, runTransaction = transaction, environment) {
@@ -10,6 +11,8 @@ export function createRecordatoriosRouter(db = { query }, runTransaction = trans
 
   router.get('/huerto/:huertoId', workflow(async(client,user,garden,req,env)=>(await panel(client,user,garden,env)).tareas,true))
   router.get('/huerto/:huertoId/panel', workflow((client,user,garden,req,env)=>panel(client,user,garden,env),true))
+  router.get('/huerto/:huertoId/saberes', saberesHandler(db, runTransaction))
+  router.put('/huerto/:huertoId/saberes/:codigo', saberesHandler(db, runTransaction, true))
   router.post('/huerto/:huertoId/sincronizar', workflow(async(client,user,garden,req,env)=>{
     await synchronize(client,user,garden,env)
     return panel(client,user,garden,env)

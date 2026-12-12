@@ -357,7 +357,7 @@ function Juego() {
           onCerrar={() => setCultivoInfo(null)}
         />
       )}
-      {modal === 'recordatorios' && <PanelActividades checklist={checklist} ejecutar={ejecutar} conClave={conClave}
+      {modal === 'recordatorios' && <PanelActividades checklist={checklist} huertoId={huerto.id} ejecutar={ejecutar} conClave={conClave}
         vistaInicial={vistaPanel} onRegar={()=>{setModal(null);setHerramientaActiva('riego')}}
         onCosechar={t=>{const section=checklist.panel?.zonas?.find(s=>s.id===t.zona?.id);if(section?.zona)setZona(section.zona);setModal(null);setHerramientaActiva('cosecha')}}
         cultivosVista={huerto.cultivos}
