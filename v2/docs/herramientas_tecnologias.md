@@ -1,7 +1,7 @@
 # Listado de Herramientas y Tecnologías de Desarrollo
 
 **Estudiantes:** Aguirre Mateo, Camino Emilio, Jibaja Velky, Mosquera Karen, Oviedo Jorge, Tamayo Oscar<br>
-**Fecha:** 2-10-2026
+**Actualización V2:** 12-12-2026
 
 A continuación se describen las herramientas, lenguajes y tecnologías utilizadas durante el desarrollo del proyecto **Huertos.ec** y el motivo por el cual se empleó cada una.
 
@@ -70,9 +70,9 @@ Herramientas utilizadas para generar y publicar la documentación del proyecto:
 
 **Equipo QualityDevelopersGroup.** La gestión de V2 utiliza Issues para requisitos y defectos, Milestones para los cuatro hitos y Pull Requests para la revisión por pares. GitHub Projects organiza el trabajo en cinco estados. La configuración y su evidencia se registran en el plan de gestión V2.
 
-El workflow `ci.yml` propuesto para V2 comprueba las pruebas del backend y del frontend, ESLint, la compilación del frontend y la documentación MkDocs. El backend se prueba con un PostgreSQL temporal de GitHub Actions. Su incorporación y validación se trazan mediante un PR.
+El workflow `ci.yml` integrado en main comprueba la conservación de V1, las pruebas del backend y del frontend V2, ESLint, la compilación del frontend y MkDocs. El backend se prueba con PostgreSQL 16 temporal en GitHub Actions. CI utiliza Node.js 24 y pnpm 10. El check obligatorio de protección de main es `Quality gate`; SonarCloud es una integración distinta y sigue pendiente en #46.
 
-El Foro con Asistente IA queda en Backlog V3 según el plan actualizado. En V2 se prevé ocultar el botón Foro; el cambio de interfaz corresponde al Track A.
+El Foro con Asistente IA queda en Backlog V3 según el plan actualizado. El botón Foro ya se ocultó en V2 mediante el PR #99, que cerró #61.
 
 ChatGPT y Codex se usaron como apoyo para preparar la configuración de gestión, las plantillas de Issue y PR, el borrador de CI y la documentación de arranque. El equipo debe revisar los cambios y comprobar sus resultados antes de aprobarlos.
 
@@ -80,12 +80,12 @@ ChatGPT y Codex se usaron como apoyo para preparar la configuración de gestión
 
 | Herramienta | Uso y responsable | Estado |
 |---|---|---|
-| Qase.io | Jorge: suites por HU, ejecuciones y evidencias | Preparación asignada en M1-11; validar el límite del plan gratuito |
+| Qase.io | Jorge: suites por HU, ejecuciones y evidencias | Proyecto HEC con 28 casos importados en cuatro suites; preparación #54 integrada en PR #106. Ejecución de aceptación en #68 y #74 |
 | SonarCloud | Mateo: análisis estático y Quality Gate | Conexión pendiente en M1-03; repositorio público verificado el 8 de diciembre |
-| Postman | Jorge: contratos de API y respuestas 401/403 | Colección por preparar y exportar al repositorio |
-| Selenium IDE | Jorge: flujos de interfaz y regresión | Flujos por preparar |
-| Apache JMeter | Jorge: latencia p95 bajo carga ligera | Plan y resultados por registrar |
-| PageSpeed Insights | Jorge: rendimiento y accesibilidad móvil/escritorio | Medición pendiente sobre el despliegue V2 |
-| SortSite | Jorge: compatibilidad, estándares y enlaces | Validar disponibilidad de la prueba y registrar informe |
+| Postman | Jorge: contratos de API y respuestas 401/403 | Colección de 16 solicitudes versionada en `qa54/postman/`; comprobación Health documentada. No equivale a ejecutar toda la colección |
+| Selenium WebDriver y Python | Jorge: flujos de interfaz y regresión | Script `qa54/selenium/test_smoke.py`; cuatro comprobaciones en Chrome documentadas. La implementación utiliza WebDriver, no una grabación de Selenium IDE |
+| Apache JMeter | Jorge: latencia p95 bajo carga ligera | JMX versionado y comprobación inicial de dos muestras documentada. Medición p95 bajo carga pendiente en #74 |
+| PageSpeed Insights | Jorge: medir; Karen: corregir hallazgos (#73) | Medición pendiente sobre el despliegue V2 (#72) |
+| SortSite | Jorge: medir; Karen: corregir hallazgos (#73) | Informe pendiente sobre el despliegue V2 |
 
-Esta lista identifica el uso previsto; no acredita instalaciones, cuentas o resultados que todavía no existen.
+La evidencia de preparación está en [QA #54](qa54/validacion_preparacion.md). Sus resultados corresponden a la versión identificada allí; no acreditan la regresión completa del main actual. Las versiones de las bibliotecas se consultan en los manifiestos y lockfiles de `v2/backend/` y `v2/huertos-ecuador/`.
