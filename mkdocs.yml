@@ -6,7 +6,6 @@ site_dir: site
 exclude_docs: |
   *.docx
   *.puml
-  diseno.md
   LISTADO_HERRAMIENTAS_TECNOLOGIAS.md
 
 theme:
@@ -50,6 +49,7 @@ nav:
   - Datos MSP (Plantas y Saberes): datos_msp_plantas.md
   - Matriz de Calidad ISO: matriz_calidad_iso.md
   - Arquitectura y Diseño: arquitectura.md
+  - Diseño Físico y Secuencias: diseno.md
   - Herramientas y Tecnologías: herramientas_tecnologias.md
   - Casos de Prueba con Resultados: casos_prueba.md
   - Preparación QA:

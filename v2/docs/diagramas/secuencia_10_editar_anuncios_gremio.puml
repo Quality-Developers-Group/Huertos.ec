@@ -1,0 +1,57 @@
+﻿@startuml secuencia_10_editar_anuncios_gremio
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-010 — Edición de Descripción y Anuncios por Oficiales y Maestros
+
+actor "Oficial / Maestro" as U
+participant "React SPA\n(Gremio.jsx)" as FE
+participant "Express API\n(/api/gremios/:id/perfil)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+U -> FE : Abre panel del gremio
+FE -> BE : GET /api/gremios/:id
+BE -> DB : SELECT gremio + miembro_gremio (rol)
+DB --> BE : datos del gremio + rol del usuario
+BE --> FE : 200 OK {descripcion, anuncios, rol_usuario}
+
+alt rol es Oficial o Maestro
+  FE --> U : Muestra botón "Editar descripción / anuncios"
+  U -> FE : Modifica descripción o anuncios y guarda
+  FE -> BE : PATCH /api/gremios/:id/perfil\n{descripcion?, anuncios?}
+  BE -> DB : Verificar sesión y rol\n(rol IN ('Oficial','Maestro') para ese gremio)
+  alt rol insuficiente (Miembro / Aprendiz)
+    DB --> BE : rol no autorizado
+    BE --> FE : 403 Forbidden\n"Solo Oficiales y Maestros pueden editar"
+    FE --> U : Mensaje de error
+  else rol autorizado
+    BE -> DB : UPDATE gremio SET descripcion=?, anuncios=?\nWHERE id_gremio=?
+    DB --> BE : fila actualizada
+    BE --> FE : 200 OK {descripcion, anuncios}
+    FE --> U : Muestra contenido actualizado del gremio
+  end
+else rol es Miembro / Novato
+  FE --> U : Muestra descripción y anuncios\nen modo solo lectura (sin botón Editar)
+end
+
+@enduml
+

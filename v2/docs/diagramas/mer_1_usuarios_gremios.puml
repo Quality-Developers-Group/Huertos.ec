@@ -1,0 +1,98 @@
+﻿@startuml mer_1_usuarios_gremios
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  HeaderBackgroundColor #E2E8F0
+}
+skinparam arrow {
+  Color #334155
+  FontColor #0F172A
+  FontSize 10
+  Thickness 1.2
+}
+skinparam nodesep 40
+skinparam ranksep 40
+
+title Dominio 1 — Identidad, Sesiones y Comunidad
+
+hide methods
+hide circle
+
+entity "usuario" as usuario {
+  id_usuario PK
+  --
+  nombre_usuario
+  contrasena_hash
+  created_at
+}
+
+entity "usuario_general\n(Jugador)" as jugador {
+  id_usuario PK/FK
+  --
+  nombre_usuario
+  puntos
+  rango (generado)
+  last_seen
+}
+
+entity "usuario_ministerio\n(Supervisor MSP)" as msp {
+  id_usuario PK/FK
+  --
+  nombre_usuario
+  cargo
+  activo
+}
+
+entity "sesion_usuario" as sesion {
+  sid PK
+  --
+  sess
+  expire
+}
+
+entity "gremio" as gremio {
+  id_gremio PK
+  --
+  nombre_gremio
+  codigo_invitacion (6 dig.)
+  puntos_gremio
+  descripcion
+  anuncios
+}
+
+entity "miembro_gremio" as miembro {
+  id_gremio PK/FK
+  id_usuario PK/FK
+  --
+  rol
+  registrado_en
+}
+
+note bottom of jugador
+  rango es columna GENERATED ALWAYS:
+  Novato (0-50), Aprendiz (51-120),
+  Oficial (121-250), Maestro (>250)
+end note
+
+note right of msp
+  Trigger validar_perfil_exclusivo:
+  un usuario no puede ser jugador
+  y supervisor al mismo tiempo
+end note
+
+usuario ||--o| jugador : "1 → 0..1"
+usuario ||--o| msp     : "1 → 0..1"
+jugador }o--o{ miembro : "pertenece"
+gremio  }o--o{ miembro : "tiene"
+
+@enduml
+
