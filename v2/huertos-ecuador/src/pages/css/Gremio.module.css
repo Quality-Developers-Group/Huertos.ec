@@ -320,8 +320,6 @@
 
 .tabla td.vacio { margin: 0; padding: 24px; }
 
-.nivel { text-align: left; }
-
 .punto {
   display: inline-block;
   width: 10px;

@@ -2,6 +2,7 @@ import { query } from '../config/db.js'
 import bcrypt from 'bcryptjs'
 import { startSession, COOKIE_NAME, cookieOptions } from '../config/sessions.js'
 import { touchSharedPresence } from '../data/sharedPresence.js'
+import { guildRole } from '../data/guildMembership.js'
 
 export async function login(req, res) {
   try {
@@ -73,7 +74,7 @@ export async function login(req, res) {
           puntos: Number(user.puntos || 0),
           gremioId: gremioIdNum ? Number(user.id_gremio) : null,
           gremioNombre: user.nombre_gremio || null,
-          rolGremio: user.rol_en_gremio || null,
+          rolGremio: gremioIdNum ? guildRole(user.rol_en_gremio) : null,
           huertoId: user.id_huerto ? Number(user.id_huerto) : null,
         },
         gremio: gremioObj,

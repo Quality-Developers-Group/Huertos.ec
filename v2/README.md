@@ -115,6 +115,9 @@ Se ejecutan desde `backend`. Los scripts con `--apply` trabajan en una transacci
 
 La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida: no volver a ejecutarla allí. En la base compartida ya están aplicadas de la 001 a la 006.
 
+Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. El rango del jugador se calcula en PostgreSQL a partir de sus puntos y se actualiza con cada recompensa.
+
+La migración `backend/database/migrations/20261212_013_roles_gremio.sql` separa la membresía del rango. El creador es **Fundador** y quienes ingresan por invitación son **Miembro**. Los miembros con rango **Oficial** o **Maestro** pueden editar la descripción y los anuncios de su gremio. Despliega el backend que guarda **Miembro** al unirse antes de aplicar la restricción SQL. Si la migración indica que un gremio tiene un fundador ambiguo o ausente, confirma el creador y corrige el registro de membresía antes de repetirla.
 La migración `007` agrega `uso_medicinal` y `catalogo_referencia` a `huertos.planta`. Desde `v2/backend`, genera la carga privada con `node scripts/generar-carga-msp.js <ruta-al-json> <ruta-al-sql>` y ejecuta el SQL completo en Supabase. El archivo generado incluye la migración y la carga en una transacción. Conserva el JSON y el SQL generado fuera del repositorio.
 
 La carga incorpora las ubicaciones contrastadas en el [documento de fuentes](docs/fuentes_geografia_plantas_msp.md). Completa región y altitud vacías en fichas de consulta que ya existan y conserva los datos de las plantas habilitadas para siembra.
