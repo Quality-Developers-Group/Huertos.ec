@@ -9,7 +9,7 @@ function TarjetaPlanta({
   onVerFicha,
   onSeleccionar
 }) {
-  const { nombre, tipo, region, resumen, imagen } = planta
+  const { nombre, tipo, region, resumen, imagen, soloConsulta } = planta
 
   const compacta = variante === 'compacta'
 
@@ -23,7 +23,7 @@ function TarjetaPlanta({
         </div>
 
         {!compacta && (
-          <span className={styles.region}>{region}</span>
+          <span className={styles.region}>{region ?? 'Región sin registrar'}</span>
         )}
       </div>
 
@@ -35,9 +35,9 @@ function TarjetaPlanta({
         <>
           <div className={styles.cuidados}>
             <p className={styles.desc}>
-              <strong className={styles.strong}>
+              {soloConsulta ? <strong className={styles.strong}>Solo consulta</strong> : <><strong className={styles.strong}>
                 Cuidados:
-              </strong> {resumen}
+              </strong> {resumen}</>}
             </p>
           </div>
 
