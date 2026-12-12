@@ -51,7 +51,7 @@ export function useClima(ubicacion) {
   })
 
   useEffect(() => {
-    if (!lat || !lng) return
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return
     const controlador = new AbortController()
 
     async function cargar() {
