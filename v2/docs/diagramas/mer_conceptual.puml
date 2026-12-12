@@ -82,6 +82,14 @@ package "Comunidad, Huerto y Cultivos" {
     estado
   }
 
+  class "**CICLOS_ZONA**" as ciclo {
+    id_ciclo
+    id_zona
+    id_huerto
+    fecha_inicio
+    fase_lunar
+  }
+
   class "**PLANTA**" as planta {
     id_planta
     nombre_comun
@@ -131,7 +139,8 @@ usuario ||--o| msp : "es supervisor MSP"
 jugador }o--o{ gremio : "miembro_gremio (rol)"
 gremio ||--|| huerto : "administra"
 huerto ||--|{ parcela : "se divide en"
-parcela ||--o{ tarea : "registra"
+parcela ||--o{ ciclo : "programa"
+ciclo ||--o{ tarea : "registra"
 planta ||--o{ tarea : "cultivos / ciclos"
 jugador }o--o{ tarea : "participantes_tarea"
 
