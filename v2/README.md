@@ -119,7 +119,10 @@ La migración `007` agrega `uso_medicinal` y `catalogo_referencia` a `huertos.pl
 
 La carga incorpora las ubicaciones contrastadas en el [documento de fuentes](docs/fuentes_geografia_plantas_msp.md). Completa región y altitud vacías en fichas de consulta que ya existan y conserva los datos de las plantas habilitadas para siembra.
 
-`GET /api/plantas` devuelve las plantas disponibles para sembrar. El catálogo agrega las fichas de consulta con `GET /api/plantas?incluirReferencias=true`. Las fichas de consulta aparecen también en `GET /api/plantas/:id`. La respuesta incluye `usoMedicinal`, `altitudMinima` y `altitudMaxima`. Las altitudes se expresan en metros sobre el nivel del mar y se devuelven como `null` cuando faltan.
+`GET /api/plantas` devuelve las plantas disponibles para sembrar. El catálogo incluye las fichas de consulta con `GET /api/plantas?incluirReferencias=true`. Las fichas de consulta aparecen también en `GET /api/plantas/:id`. Ambas rutas usan el mismo contrato para [HU-016](https://github.com/Quality-Developers-Group/Huertos.ec/issues/84) y [HU-017](https://github.com/Quality-Developers-Group/Huertos.ec/issues/85).
+
+- `usoMedicinal` contiene `usos`, `indicaciones`, `partesUsadas`, `formasPreparacion`, `contraindicaciones`, `cualidadAndina`, `fuente` y `aviso`. Los campos de lista sin datos respaldados devuelven `[]`. Una planta sin fuente medicinal devuelve `usoMedicinal: null`. La proyección pública usa categorías de preparación y conserva el texto de la receta y su dosificación en la carga privada.
+- `altitudMinima` y `altitudMaxima` son números en metros sobre el nivel del mar. Un valor desconocido se devuelve como `null`.
 
 Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. La migración calcula el rango de los jugadores existentes a partir de sus puntos y lo mantiene actualizado con cada recompensa. El rol de cada miembro sigue determinando sus permisos en el gremio.
 

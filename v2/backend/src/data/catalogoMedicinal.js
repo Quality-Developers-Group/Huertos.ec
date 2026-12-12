@@ -1,5 +1,33 @@
 import { fasesCrecimiento } from './fases.js'
 import { growthDays } from './postgres.js'
+import { preparacionesMsp } from './preparacionesMsp.js'
+
+const AVISO_MSP = 'Información orientativa sobre usos tradicionales. No sustituye la valoración ni la prescripción de un profesional de la salud.'
+
+const texto = (valor) => typeof valor === 'string' && valor.trim() ? valor.trim() : null
+const lista = (valor) => Array.isArray(valor) ? valor.map(texto).filter(Boolean) : []
+
+function usoMedicinalResponse(planta) {
+  const uso = planta.uso_medicinal
+  const fuente = texto(uso?.fuente)
+  if (!fuente) return null
+
+  const clave = [planta.nombre_comun, planta.nombre_cientifico]
+    .map(valor => texto(valor)?.toLowerCase())
+    .join('|')
+  const preparacion = preparacionesMsp[clave]
+
+  return {
+    usos: lista(uso.usos),
+    indicaciones: preparacion?.indicaciones ?? [],
+    partesUsadas: preparacion?.partes ?? [],
+    formasPreparacion: preparacion?.formas ?? [],
+    contraindicaciones: lista(uso.contraindicaciones),
+    cualidadAndina: texto(uso.cualidadAndina),
+    fuente,
+    aviso: texto(uso.aviso) ?? AVISO_MSP,
+  }
+}
 
 function altitudEnMetros(value) {
   const text = String(value ?? '').trim()
@@ -10,7 +38,6 @@ function altitudEnMetros(value) {
 
 export function plantResponse(p) {
   const soloConsulta = p.catalogo_referencia === true
-  const uso = p.uso_medicinal
   return {
     id: Number(p.id_planta),
     nombre: p.nombre_comun,
@@ -27,12 +54,7 @@ export function plantResponse(p) {
     altitudMinima: altitudEnMetros(p.altitud_minima),
     altitudMaxima: altitudEnMetros(p.altitud_maxima),
     soloConsulta,
-    usoMedicinal: uso ? {
-      usos: uso.usos,
-      contraindicaciones: uso.contraindicaciones,
-      fuente: uso.fuente,
-      aviso: uso.aviso,
-    } : null,
+    usoMedicinal: usoMedicinalResponse(p),
   }
 }
 

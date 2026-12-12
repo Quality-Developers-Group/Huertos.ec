@@ -27,7 +27,7 @@ test('la ficha de consulta requiere inclusión explícita y conserva los datos d
     catalogo_activo: false,
     catalogo_referencia: true,
     ciclo_cultivo: null,
-    uso_medicinal: { usos: ['dato de prueba'], preparacion: 'campo interno' },
+    uso_medicinal: { fuente: 'MSP (2017)', usos: ['dato de prueba'], preparacion: 'campo interno' },
   }
   assert.equal(plantaDisponibleEnCatalogo(ficha), false)
   assert.equal(plantaVisibleEnCatalogo(ficha, false), false)
@@ -41,4 +41,47 @@ test('la ficha de consulta requiere inclusión explícita y conserva los datos d
   assert.equal(respuesta.diasCrecimiento, null)
   assert.deepEqual(respuesta.usoMedicinal.usos, ['dato de prueba'])
   assert.equal(respuesta.usoMedicinal.preparacion, undefined)
+})
+
+test('publica la ficha medicinal estructurada con su advertencia y fuente', () => {
+  const { usoMedicinal } = plantResponse({
+    ...planta,
+    nombre_comun: ' Albahaca ',
+    nombre_cientifico: 'Ocimum basilicum',
+    uso_medicinal: {
+      usos: ['Uso tradicional', null, ''],
+      indicaciones: ['Texto narrativo importado'],
+      contraindicaciones: ['Precaución documentada'],
+      cualidadAndina: 'Caliente',
+      fuente: 'MSP (2017), anexo 2.1',
+      aviso: 'Información orientativa.',
+      preparacion: 'Texto interno de la preparación.',
+    },
+  })
+  assert.deepEqual(usoMedicinal, {
+    usos: ['Uso tradicional'],
+    indicaciones: ['Gases estomacales', 'Menstruación irregular y sangrado abundante'],
+    partesUsadas: ['Hojas', 'Tallos'],
+    formasPreparacion: ['Infusión', 'Zumo'],
+    contraindicaciones: ['Precaución documentada'],
+    cualidadAndina: 'Caliente',
+    fuente: 'MSP (2017), anexo 2.1',
+    aviso: 'Información orientativa.',
+  })
+})
+
+test('distingue una ficha de clasificación de una planta sin fuente medicinal', () => {
+  const { usoMedicinal } = plantResponse({
+    ...planta,
+    nombre_comun: 'Anís',
+    nombre_cientifico: 'Pimpinella anisum',
+    uso_medicinal: { usos: ['Clasificación andina'], cualidadAndina: 'Caliente', fuente: 'MSP (2017), anexo 5' },
+  })
+  assert.deepEqual(usoMedicinal.formasPreparacion, [])
+  assert.deepEqual(usoMedicinal.partesUsadas, [])
+  assert.deepEqual(usoMedicinal.indicaciones, [])
+  assert.equal(usoMedicinal.cualidadAndina, 'Caliente')
+  assert.match(usoMedicinal.aviso, /no sustituye/i)
+  assert.equal(plantResponse(planta).usoMedicinal, null)
+  assert.equal(plantResponse({ ...planta, uso_medicinal: { usos: ['Sin fuente'] } }).usoMedicinal, null)
 })
