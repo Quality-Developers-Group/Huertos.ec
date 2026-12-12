@@ -6,8 +6,8 @@ skinparam shadowing false
 skinparam roundCorner 8
 skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
 skinparam defaultFontSize 12
-skinparam nodesep 50
-skinparam ranksep 40
+skinparam nodesep 35
+skinparam ranksep 35
 
 skinparam class {
   BackgroundColor #F8FAFC
@@ -15,7 +15,7 @@ skinparam class {
   BorderThickness 1.5
   HeaderBackgroundColor #E2E8F0
   FontColor #0F172A
-  FontSize 13
+  FontSize 12
   FontStyle bold
   AttributeFontColor #334155
   AttributeFontSize 11
@@ -24,57 +24,125 @@ skinparam class {
 skinparam arrow {
   Color #334155
   FontColor #0F172A
-  FontSize 11
+  FontSize 10
   Thickness 1.2
 }
 
 hide methods
 hide circle
 
-class "**JUGADOR**" as jugador {
-  nombre_usuario
-  rango
-  puntos
+package "Identidad, Sesiones y Perfiles (Migraciones 008, 009, 012)" {
+  class "**USUARIO**" as usuario {
+    id_usuario
+    nombre_usuario
+    contraseña (bcrypt)
+  }
+
+  class "**USUARIO_GENERAL**" as jugador {
+    id_usuario (PK/FK)
+    puntos
+    rango (generado)
+    last_seen
+  }
+
+  class "**USUARIO_MINISTERIO**" as msp {
+    id_usuario (PK/FK)
+    nombre_usuario
+    cargo
+    activo
+  }
+
+  class "**SESION_USUARIO**" as sesion {
+    sid (PK)
+    sess (json)
+    expire
+  }
 }
 
-class "**TAREA**" as tarea {
-  tipo_actividad
-  estado
-  puntos_recompensa
+package "Comunidad, Huerto y Cultivos" {
+  class "**GREMIO**" as gremio {
+    id_gremio
+    nombre_gremio
+    codigo_invitacion
+    puntos_gremio
+    descripcion / anuncios
+  }
+
+  class "**HUERTO**" as huerto {
+    id_huerto
+    ubicacion / lat / lon
+    area_total
+    altitud_msnm (V2)
+  }
+
+  class "**ZONAS_HUERTO (PARCELA)**" as parcela {
+    id_zona
+    numero_seccion
+    zona_mapa
+    estado
+  }
+
+  class "**PLANTA**" as planta {
+    id_planta
+    nombre_comun
+    altitud_minima / maxima
+    uso_medicinal (jsonb)
+    catalogo_activo
+  }
+
+  class "**TAREAS_HUERTO**" as tarea {
+    id_tarea
+    codigo_actividad
+    modalidad
+    programada_para
+    completada_en
+  }
 }
 
-class "**PARCELA**" as parcela {
-  numero_seccion
-  estado
+package "Supervisión MSP y Trazabilidad (Migraciones 010, 011)" {
+  class "**REVISION_HUERTO**" as revision {
+    id_revision
+    fecha_visita
+    area_m2
+    suelo / riego / abono
+    observaciones
+  }
+
+  class "**AUDITORIA_MINISTERIO**" as auditoria {
+    id_auditoria
+    accion
+    detalle (jsonb)
+    registrado_en
+  }
+
+  class "**EVIDENCIA_HUERTO**\n<<alcance condicional>>" as evidencia {
+    id_evidencia
+    ruta_archivo
+    estado
+    comentario_revision
+  }
 }
 
-class "**PLANTA**" as planta {
-  nombre_comun
-  tipo_cultivo
-  dias_cosecha
-}
+' Jerarquia excluyente de perfiles
+usuario ||--o| jugador : "es jugador"
+usuario ||--o| msp : "es supervisor MSP"
 
-class "**GREMIO**" as gremio {
-  nombre_gremio
-  codigo_invitacion
-  puntos_gremio
-}
-
-class "**HUERTO**" as huerto {
-  ubicacion
-  area_total
-}
-
-' Flujo de actividades y cultivo
-jugador ||--o{ tarea : "realiza"
-tarea }|--|| parcela : "se aplica en"
-parcela ||--o| planta : "alberga"
-
-' Flujo de comunidad y huerto
+' Comunidad y huerto
+jugador }o--o{ gremio : "miembro_gremio (rol)"
 gremio ||--|| huerto : "administra"
 huerto ||--|{ parcela : "se divide en"
+parcela ||--o{ tarea : "registra"
+planta ||--o{ tarea : "cultivos / ciclos"
+jugador }o--o{ tarea : "participantes_tarea"
 
-' Pertenencia al gremio
-jugador }o..|| gremio : "pertenece a"
+' Supervision MSP y auditoria
+msp ||--o{ revision : "verifica visita"
+huerto ||--o{ revision : "historial fisico"
+msp ||--o{ auditoria : "inserta (inmutable)"
+
+' Evidencias (condicional HU-014/015)
+huerto ||--o{ evidencia : "almacena rutas"
+jugador ||--o{ evidencia : "sube foto"
+msp ||--o{ evidencia : "aprueba / rechaza"
 
 @enduml
