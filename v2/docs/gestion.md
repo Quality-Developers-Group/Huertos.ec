@@ -6,6 +6,8 @@
 
 Este documento organiza el trabajo de V2 y las evidencias necesarias para revisarlo. El plan actualizado fija ejecución del 7 al 16 de diciembre de 2026; el 17 se reserva para verificar enlaces y entregar. La implementación de cada funcionalidad y la aprobación de sus resultados se registrarán en su Issue y PR.
 
+**Estado al 12 de diciembre:** la configuración de gestión y CI está integrada, el tablero general es público y las HU/HUC y la preparación QA ya fueron publicadas por el equipo. El [seguimiento actual](seguimiento-diciembre.md#revision-del-gestor-del-12-de-diciembre) identifica PR, dependencias de Mateo y decisiones pendientes. Las comprobaciones del arranque que aparecen abajo son históricas; no sustituyen las pruebas de la versión actual.
+
 ## Roles y responsabilidades
 
 | Integrante | Cuenta GitHub | Rol | Trabajo principal |
@@ -106,7 +108,7 @@ El 8 de diciembre se verificó que OscarTamayoL tiene administración en el repo
 
 El botón de fusión debe utilizarse después de la validación de QA. La aprobación de código y CI representan verificaciones distintas de la aceptación funcional.
 
-El equipo fusionó la preparación inicial y las correcciones de ESLint mediante el PR #43. La separación de código y documentos V2 se revisa ahora en el [PR #97](https://github.com/Quality-Developers-Group/Huertos.ec/pull/97), desde oscar/gestion-calidad-v2.
+El equipo fusionó la preparación inicial mediante el PR #43 y la separación de código y documentos V2 mediante el [PR #97](https://github.com/Quality-Developers-Group/Huertos.ec/pull/97). La revisión funcional y el ajuste posterior de clima se siguen en #42 y el PR #110.
 
 ## Verificación local del arranque
 
