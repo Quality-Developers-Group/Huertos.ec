@@ -44,7 +44,7 @@ function ModalPlanta({ planta, onCerrar }) {
       onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar() }}
     >
       <div className={styles.ventana}>
-        <div className={styles.pestanas} role="tablist" aria-label="Información de la planta">
+        {!planta.soloConsulta && <div className={styles.pestanas} role="tablist" aria-label="Información de la planta">
           <button
             type="button"
             role="tab"
@@ -63,7 +63,7 @@ function ModalPlanta({ planta, onCerrar }) {
           >
             Cuidados
           </button>
-        </div>
+        </div>}
 
         <section
           className={styles.modal}
@@ -78,11 +78,14 @@ function ModalPlanta({ planta, onCerrar }) {
           <div className={styles.contenido}>
             <header className={styles.encabezado}>
               <h2 id="modal-planta-titulo">{planta.nombre}</h2>
-              <p>{planta.tipo} · {planta.region}</p>
+              <p>{planta.tipo} · {planta.region ?? 'Región sin registrar'}</p>
               <p>{mostrarRangoAltitud(planta)}</p>
+              {planta.soloConsulta && <p>Solo consulta</p>}
             </header>
 
-            <div role="tabpanel" className={styles.panel}>
+            {planta.soloConsulta ? (
+              <p className={styles.vacio}>{planta.nombreCientifico}</p>
+            ) : <div role="tabpanel" className={styles.panel}>
               {pestana === 'fases' ? (
                 fases.length === 0 ? (
                   <p className={styles.vacio}>Esta planta aún no tiene fases registradas.</p>
@@ -128,7 +131,7 @@ function ModalPlanta({ planta, onCerrar }) {
                   ))}
                 </ul>
               )}
-            </div>
+            </div>}
           </div>
         </section>
       </div>

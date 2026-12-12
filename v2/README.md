@@ -98,7 +98,7 @@ Vite redirige `/api/*` al backend, así que en desarrollo no hay problemas de CO
 | `backend/database/01_esquema.sql` | Modelo completo de referencia. Contiene `DROP`: **no ejecutarlo en la base compartida**. |
 | `backend/database/02_datos_iniciales.sql` | Datos de catálogo iniciales |
 | `backend/database/03_plantas_ecuador.sql` | Plantas andinas con sus seis fases e imágenes |
-| `backend/database/migrations/*.sql` | Migraciones del checklist, en orden numérico |
+| `backend/database/migrations/*.sql` | Migraciones del checklist y del catálogo, en orden numérico |
 
 ### Migraciones
 
@@ -114,6 +114,18 @@ Se ejecutan desde `backend`. Los scripts con `--apply` trabajan en una transacci
 | `node scripts/migrate-medicinal-catalog.js [--apply]` | Migración 006: catálogo medicinal |
 
 La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida: no volver a ejecutarla allí. En la base compartida ya están aplicadas de la 001 a la 006.
+
+Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. El rango del jugador se calcula en PostgreSQL a partir de sus puntos y se actualiza con cada recompensa.
+
+La migración `backend/database/migrations/20261212_013_roles_gremio.sql` separa la membresía del rango. El creador es **Fundador** y quienes ingresan por invitación son **Miembro**. Los miembros con rango **Oficial** o **Maestro** pueden editar la descripción y los anuncios de su gremio. Despliega el backend que guarda **Miembro** al unirse antes de aplicar la restricción SQL. Si la migración indica que un gremio tiene un fundador ambiguo o ausente, confirma el creador y corrige el registro de membresía antes de repetirla.
+La migración `007` agrega `uso_medicinal` y `catalogo_referencia` a `huertos.planta`. Desde `v2/backend`, genera la carga privada con `node scripts/generar-carga-msp.js <ruta-al-json> <ruta-al-sql>` y ejecuta el SQL completo en Supabase. El archivo generado incluye la migración y la carga en una transacción. Conserva el JSON y el SQL generado fuera del repositorio.
+
+La carga incorpora las ubicaciones contrastadas en el [documento de fuentes](docs/fuentes_geografia_plantas_msp.md). Completa región y altitud vacías en fichas de consulta que ya existan y conserva los datos de las plantas habilitadas para siembra.
+
+`GET /api/plantas` devuelve las plantas disponibles para sembrar. El catálogo incluye las fichas de consulta con `GET /api/plantas?incluirReferencias=true`. Las fichas de consulta aparecen también en `GET /api/plantas/:id`. Ambas rutas usan el mismo contrato para [HU-016](https://github.com/Quality-Developers-Group/Huertos.ec/issues/84) y [HU-017](https://github.com/Quality-Developers-Group/Huertos.ec/issues/85).
+
+- `usoMedicinal` contiene `usos`, `indicaciones`, `partesUsadas`, `formasPreparacion`, `contraindicaciones`, `cualidadAndina`, `fuente` y `aviso`. Los campos de lista sin datos respaldados devuelven `[]`. Una planta sin fuente medicinal devuelve `usoMedicinal: null`. La proyección pública usa categorías de preparación y conserva el texto de la receta y su dosificación en la carga privada.
+- `altitudMinima` y `altitudMaxima` son números en metros sobre el nivel del mar. Un valor desconocido se devuelve como `null`.
 
 Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. La migración calcula el rango de los jugadores existentes a partir de sus puntos y lo mantiene actualizado con cada recompensa. El rol de cada miembro sigue determinando sus permisos en el gremio.
 
