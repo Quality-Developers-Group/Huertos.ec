@@ -1,0 +1,71 @@
+﻿@startuml secuencia_07_cuidado_cosecha_puntos
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-007 — Completar Recordatorios, Cosechar y Subir de Rango
+
+actor "Jugador" as U
+participant "React SPA\n(PanelActividades)" as FE
+participant "Express API\n(/api/recordatorios)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+U -> FE : Abre lista de recordatorios
+FE -> BE : GET /api/recordatorios/huerto/:id/panel
+BE -> DB : SELECT tareas_huerto WHERE completada_en IS NULL
+DB --> BE : tareas pendientes (riego, abono, cosecha...)
+BE --> FE : 200 OK {tareas: [...], clima, fase_lunar}
+FE --> U : Muestra recordatorios pendientes
+
+alt Completar tarea individual (ej. riego, siembra)
+  U -> FE : Marca tarea como completada
+  FE -> BE : POST /api/recordatorios/huerto/:id/tareas/:tareaId/completar\n{clave_solicitud}
+  BE -> DB : BEGIN TRANSACTION\nUPDATE tareas_huerto SET completada_en=now()\nINSERT participantes_tarea (puntos_otorgados=N)
+  DB -> DB : Trigger acreditar_recompensa_tarea:\nUPDATE usuario_general SET puntos+=N
+  DB -> DB : Trigger sincronizar_puntos_gremio:\nUPDATE gremio SET puntos_gremio+=N
+  DB --> BE : puntos acreditados
+  BE -> DB : COMMIT
+  BE --> FE : 200 OK {puntos_ganados, nuevo_rango}
+  FE --> U : Actualiza puntos y rango en UI
+end
+
+alt Cosechar cultivo maduro
+  U -> FE : Clic "Cosechar" en parcela lista
+  FE -> BE : POST /api/huertos/:id/cosechar\n{id_planta, fecha_siembra, clave_solicitud}
+  BE -> DB : BEGIN TRANSACTION\nUPDATE tareas_huerto (cosecha) SET completada_en=now()\nINSERT participantes_tarea (puntos=35)
+  DB -> DB : Triggers de puntos y rango
+  DB --> BE : OK
+  BE -> DB : COMMIT
+  BE --> FE : 200 OK {puntos_ganados: 35, nuevo_rango}
+  FE --> U : Parcela queda libre,\nmuestra animación de cosecha
+end
+
+alt Ascenso de rango
+  note over DB
+    rango es columna GENERATED ALWAYS:
+    se actualiza automáticamente al
+    cambiar puntos (migración 008)
+  end note
+  FE --> U : Badge de nuevo rango si cruza umbral\n(Novato→Aprendiz→Oficial→Maestro)
+end
+
+@enduml
+

@@ -1,0 +1,54 @@
+﻿@startuml secuencia_03_unirse_gremio
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-003 — Unirse a un Gremio con Código o QR
+
+actor "Jugador" as U
+participant "React SPA\n(SeleccionGremio)" as FE
+participant "Express API\n(/api/gremios/unirse)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+U -> FE : Ingresa código de 6 dígitos\no escanea QR
+FE -> BE : POST /api/gremios/unirse\n{codigo_invitacion}
+
+BE -> DB : Verificar sesión
+DB --> BE : id_usuario del jugador
+
+BE -> DB : SELECT gremio WHERE codigo_invitacion = ?
+alt código no existe
+  DB --> BE : sin resultado
+  BE --> FE : 404 Not Found\n"Código de invitación inválido"
+  FE --> U : Mensaje de error
+else jugador ya es miembro
+  DB --> BE : id_usuario ya en miembro_gremio
+  BE --> FE : 409 Conflict\n"Ya perteneces a este gremio"
+  FE --> U : Mensaje de error
+else código válido y jugador nuevo
+  BE -> DB : INSERT INTO miembro_gremio\n(rol='Miembro')
+  DB --> BE : membresía creada
+  BE --> FE : 200 OK\n{id_gremio, nombre_gremio}
+  FE --> U : Redirige a /juego\nconfirma ingreso al gremio
+end
+
+@enduml
+

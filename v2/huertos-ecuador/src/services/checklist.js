@@ -10,6 +10,10 @@ async function request(path, method = 'GET', signal, body) {
 
 const gardenPath = huertoId => `/api/recordatorios/huerto/${encodeURIComponent(huertoId)}`
 
+export function guardarSaber(huertoId, codigo, cumplido) {
+  return request(`${gardenPath(huertoId)}/saberes/${encodeURIComponent(codigo)}`, 'PUT', undefined, { cumplido })
+}
+
 export function sincronizarChecklist(huertoId, { signal } = {}) {
   return request(`${gardenPath(huertoId)}/sincronizar`, 'POST', signal)
 }
