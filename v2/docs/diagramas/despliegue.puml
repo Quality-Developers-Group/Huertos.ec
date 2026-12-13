@@ -2,38 +2,47 @@
 !include estilo_moderno.puml
 skinparam linetype polyline
 
-title Diagrama de Despliegue — Arquitectura de Huertos.ec
+title Diagrama de Despliegue — Huertos.ec V2
 
-node "Dispositivo del Jugador\n(Navegador Web)" as cliente {
-  component "Aplicación Web SPA\n(React / Vue / Vite)" as spa {
-    component "Vistas y Componentes\n(Juego, Gremio, Catálogo)" as vistas
-    component "Mapa Interactivo\n(Leaflet / OpenStreetMap)" as mapa
-    component "Hooks de Estado\n(useHuerto, useGremio, useClima)" as hooks
+node "Dispositivo del Usuario\n(PC, Tablet o Celular)" as cliente {
+  component "Aplicación Web SPA (v2/huertos-ecuador)\nReact 19 + Vite" as spa {
+    component "Vistas Jugador y MSP\n(Juego, Gremio, Catálogo, Panel MSP)" as vistas
+    component "Mapa Nacional y Ubicación\n(React-Leaflet / OpenStreetMap)" as mapa
+    component "Hooks de Estado\n(useHuerto, useGremio, useClima, useFiltrosPlantas)" as hooks
   }
 }
 
-node "Servidor de Aplicación\n(Node.js + Express)" as backend {
-  component "API REST (/api/*)" as api {
-    component "Controladores de Negocio\n(Auth, Gremios, Huertos, Plantas)" as ctrl
-    component "Gestor de Sesiones y Presencia\n(express-session)" as sess
+node "Servidor de Aplicación (v2/backend)\nNode.js 24 + Express 4" as backend {
+  component "API REST (/api/* y /api/msp/*)" as api {
+    component "Controladores y Reglas\n(Auth, Gremios, Huertos, Plantas, Recordatorios, MSP)" as ctrl
+    component "Sesiones Persistentes y Presencia\n(express-session + sesion_usuario)" as sess
+    component "Validación RBAC y Auditoría\n(auditoria_ministerio inmutable)" as rbac
   }
 }
 
 cloud "Plataforma en la Nube\n(Supabase)" as supabase {
-  database "PostgreSQL\n(Esquema: huertos)" as db
-  storage "Supabase Storage\n(Imágenes e Íconos)" as storage
+  database "PostgreSQL (Esquema: huertos)\nTablas base + Migraciones 001–012 + RLS" as db
+  storage "Supabase Storage (huertos-assets)\nPlantas, iconos y evidencias" as storage
 }
 
-cloud "Servicio Meteorológico\n(Open-Meteo API)" as openmeteo {
-  component "API de Clima Actual\n(/v1/forecast)" as clima_api
+cloud "Servicios Geoespaciales y Clima\n(Open-Meteo API)" as openmeteo {
+  component "Clima (/v1/forecast)" as clima_api
+  component "Elevación (/v1/elevation)" as elev_api
+}
+
+cloud "Cartografía\n(OpenStreetMap)" as osm {
+  component "Mosaicos de Mapa" as tiles
 }
 
 vistas --> hooks
 vistas --> mapa
-hooks --> api : "Peticiones HTTP / JSON\n(Cookies HttpOnly)"
-hooks --> clima_api : "HTTPS GET\n(Latitud y Longitud)"
-vistas --> storage : "Carga de sprites\ne íconos (HTTPS)"
-ctrl --> db : "Consultas y Transacciones SQL\n(Pool pg / SSL)"
-sess --> db : "Persistencia de sesión\n(last_seen)"
+hooks --> api : "HTTPS / JSON\n(Cookies HttpOnly, SameSite=Lax, Secure)"
+hooks --> clima_api : "HTTPS GET (Lat/Lon)"
+mapa --> tiles : "HTTPS Tiles"
+vistas --> storage : "Carga lazy de imágenes (HTTPS)"
+ctrl --> elev_api : "HTTPS GET (Altitud huerto)"
+ctrl --> db : "Transacciones SQL (Pool pg / SSL)"
+rbac --> db : "Registro solo inserción"
+sess --> db : "Persistencia de sesión (sesion_usuario)"
 
 @enduml

@@ -1,0 +1,140 @@
+﻿@startuml mer_4_cultivos_tareas
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  HeaderBackgroundColor #E2E8F0
+}
+skinparam arrow {
+  Color #334155
+  FontColor #0F172A
+  FontSize 10
+  Thickness 1.2
+}
+skinparam nodesep 32
+skinparam ranksep 32
+
+title Dominio 4 — Zonas, Cultivos, Tareas y Evidencias (HU-014, HU-015, HU-019)
+
+hide methods
+hide circle
+
+entity "huerto" as huerto {
+  id_huerto PK
+  --
+  altitud_msnm
+}
+
+entity "zonas_huerto\n(Parcela)" as zona {
+  id_zona PK
+  --
+  id_huerto FK
+  nombre
+  zona_mapa / parcela_mapa
+}
+
+entity "ciclos_zona" as ciclo {
+  id_ciclo PK
+  --
+  id_zona FK
+  id_huerto FK
+  created_at
+}
+
+entity "huerto_planta\n(cultivo)" as cultivo {
+  id_huerto PK/FK
+  id_planta PK/FK
+  fecha_siembra PK
+  --
+  id_ciclo FK
+  parte_cosecha
+  finalizado_en
+}
+
+entity "actividades" as actividad {
+  codigo PK
+  --
+  nombre
+  puntos
+}
+
+entity "tareas_huerto" as tarea {
+  id_tarea PK
+  --
+  codigo_actividad FK
+  id_huerto FK
+  id_zona FK
+  id_ciclo FK
+  id_planta / fecha_siembra FK
+  modalidad
+  programada_para
+  completada_en / completada_por FK
+  clave_generacion
+}
+
+entity "participantes_tarea" as participante {
+  id_tarea PK/FK
+  id_usuario PK/FK
+  --
+  puntos_otorgados
+  registrado_en
+}
+
+entity "usuario_general" as jugador {
+  id_usuario PK
+  --
+  puntos
+  rango
+}
+
+entity "evidencia_huerto\n(alcance cond.)" as evidencia {
+  id_evidencia PK
+  --
+  id_huerto FK
+  subida_por FK
+  id_tarea FK
+  ruta_archivo
+  tipo_mime
+  tamano_bytes
+  estado
+  revisada_por FK
+  comentario_revision
+}
+
+note right of evidencia
+  HU-014/015 (alcance condicional).
+  estado: pendiente → aprobada/rechazada.
+  Archivo en Supabase Storage bucket
+  huertos-assets (max 5 MB, jpeg/png/webp).
+end note
+
+note bottom of participante
+  Trigger acreditar_recompensa_tarea:
+  acredita puntos_otorgados atómicamente
+  al completarse la tarea.
+end note
+
+huerto    ||--|{  zona
+zona      ||--o{  ciclo
+ciclo     ||--o{  cultivo
+actividad ||--o{  tarea
+huerto    ||--o{  tarea
+zona      ||--o{  tarea
+ciclo     ||--o{  tarea
+cultivo   ||--o{  tarea
+tarea     ||--o{  participante
+jugador   ||--o{  participante
+huerto    ||--o{  evidencia
+jugador   ||--o{  evidencia
+tarea     ||--o{  evidencia
+
+@enduml
+

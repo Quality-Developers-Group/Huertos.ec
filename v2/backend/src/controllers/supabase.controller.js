@@ -2,12 +2,13 @@ import bcrypt from 'bcryptjs'
 import { randomInt } from 'node:crypto'
 import { query, transaction } from '../config/db.js'
 import { presenceConfig } from '../config/presence.js'
-import { requireUser, requireMember, cropResponse, growthDays, httpError, sendError } from '../data/postgres.js'
+import { requireUser, requireMember, cropResponse, httpError, sendError } from '../data/postgres.js'
 import { canEditGuildProfile, updateGuildProfile } from '../data/guildProfile.js'
+import { guildRole } from '../data/guildMembership.js'
 import { createGuildRecords } from '../data/guildCreation.js'
 import { isValidBirthDate } from '../data/registration.js'
 import { distribucionHuerto, tipoDesdeImagen } from '../data/parcelas.js'
-import { plantaDisponibleEnCatalogo } from '../data/catalogoMedicinal.js'
+import { plantaVisibleEnCatalogo, plantResponse } from '../data/catalogoMedicinal.js'
 import { guildRankingHandler } from '../data/guildRanking.js'
 
 const handle = (operation) => async (req, res) => {
@@ -32,7 +33,8 @@ export const getGremio = handle(async (req, res) => {
   const userId = requireUser(req)
   const id = Number(req.params.id)
   if (!Number.isSafeInteger(id) || id <= 0) throw httpError(400, 'ID de gremio inválido.')
-  const guild = await query(`SELECT ${guildFields}, g.descripcion, g.anuncios, m.rol AS "miRol" FROM gremio g JOIN miembro_gremio m USING(id_gremio)
+  const guild = await query(`SELECT ${guildFields}, g.descripcion, g.anuncios, m.rol AS "miRol", ug.rango AS "miRango"
+    FROM gremio g JOIN miembro_gremio m USING(id_gremio) JOIN usuario_general ug USING(id_usuario)
     WHERE g.id_gremio=$1 AND m.id_usuario=$2`, [id, userId])
   if (!guild.rows.length) throw httpError(403, 'No perteneces a este gremio.')
   const members = await query(`SELECT u.id_usuario AS id, concat_ws(' ',u.nombres,u.apellidos) AS nombre,
@@ -42,9 +44,11 @@ export const getGremio = handle(async (req, res) => {
     WHERE m.id_gremio=$1 ORDER BY ug.puntos DESC,u.id_usuario`, [id, presenceConfig.onlineWindowMs])
   const gardens = await query('SELECT id_huerto AS id FROM huerto WHERE id_gremio=$1 ORDER BY id_huerto LIMIT 1', [id])
   const token = await query('SELECT codigo FROM invitacion_gremio WHERE id_gremio=$1 AND expira_en>now() ORDER BY expira_en DESC LIMIT 1', [id])
+  const { miRol, miRango, ...gremio } = guild.rows[0]
   res.set('Cache-Control', 'no-store').json({
-    ...guildResponse(guild.rows[0]), puedeEditar: canEditGuildProfile(guild.rows[0].miRol), fuente: 'postgres', huerto: gardens.rows[0] || null, codigo: token.rows[0]?.codigo || null,
-    miembros: members.rows.map((u) => ({ ...u, id: Number(u.id), puntos: Number(u.puntos) })),
+    ...guildResponse(gremio), miRol: guildRole(miRol), puedeEditar: canEditGuildProfile(miRango),
+    fuente: 'postgres', huerto: gardens.rows[0] || null, codigo: token.rows[0]?.codigo || null,
+    miembros: members.rows.map((u) => ({ ...u, id: Number(u.id), puntos: Number(u.puntos), rolGremio: guildRole(u.rolGremio) })),
   })
 })
 
@@ -86,14 +90,16 @@ export const unirse = handle(async (req, res) => {
     const token = await db.query(`SELECT codigo,id_gremio FROM invitacion_gremio WHERE codigo=$1 AND expira_en>now() FOR UPDATE`, [codigo])
     if (!token.rows.length) throw httpError(404, 'Invitación no encontrada o expirada.')
     const id = token.rows[0].id_gremio
-    const added = await db.query(`INSERT INTO miembro_gremio(id_usuario,id_gremio,rol) VALUES($1,$2,'Aprendiz')
+    const added = await db.query(`INSERT INTO miembro_gremio(id_usuario,id_gremio,rol) VALUES($1,$2,'Miembro')
       ON CONFLICT(id_usuario,id_gremio) DO NOTHING RETURNING id_usuario`, [userId, id])
     if (added.rows.length) await db.query('UPDATE invitacion_gremio SET usos=usos+1 WHERE codigo=$1', [codigo])
-    const guild = await db.query(`SELECT ${guildFields} FROM gremio g WHERE id_gremio=$1`, [id])
+    const guild = await db.query(`SELECT ${guildFields}, m.rol AS "rolGremio"
+      FROM gremio g JOIN miembro_gremio m USING(id_gremio)
+      WHERE g.id_gremio=$1 AND m.id_usuario=$2`, [id, userId])
     const garden = await db.query('SELECT id_huerto AS id FROM huerto WHERE id_gremio=$1 ORDER BY id_huerto LIMIT 1', [id])
-    return { ...guildResponse(guild.rows[0]), codigo, huerto: garden.rows[0] || null }
+    return { ...guildResponse(guild.rows[0]), rolGremio: guildRole(guild.rows[0].rolGremio), codigo, huerto: garden.rows[0] || null }
   })
-  res.json({ mensaje: 'Ingreso al gremio confirmado.', gremio: result })
+  res.json({ mensaje: 'Ingreso al gremio confirmado.', usuarioId: userId, gremio: result })
 })
 
 export const crearGremio = handle(async (req, res) => {
@@ -120,24 +126,14 @@ export const registro = handle(async (req, res) => {
 })
 
 const plantSQL = `SELECT p.*,t.nombre AS tipo FROM planta p JOIN tipo_planta t USING(id_tipo_planta)`
-const plantResponse = (p) => ({
-  id: Number(p.id_planta),
-  nombre: p.nombre_comun,
-  nombreCientifico: p.nombre_cientifico,
-  tipo: p.tipo,
-  region: p.region || 'Sierra',
-  ciclo: p.ciclo_cultivo,
-  diasCrecimiento: growthDays(p.ciclo_cultivo),
-  resumen: p.descripcion || p.ciclo_cultivo,
-  cuidados: p.cuidados || {},
-  imagen: p.imagen || '',
-  imagenMuerta: p.imagen_muerta || '',
-  fases: p.fases || []
+export const getPlantas = handle(async (req,res) => {
+  const incluirReferencias = req.query.incluirReferencias === 'true'
+  const { rows } = await query(`${plantSQL} ORDER BY p.id_planta`)
+  res.json(rows.filter(planta => plantaVisibleEnCatalogo(planta, incluirReferencias)).map(plantResponse))
 })
-export const getPlantas = handle(async (req,res) => res.json((await query(`${plantSQL} ORDER BY p.id_planta`)).rows.filter(plantaDisponibleEnCatalogo).map(plantResponse)))
 export const getPlanta = handle(async (req,res) => {
   const { rows } = await query(`${plantSQL} WHERE p.id_planta=$1`,[req.params.id])
-  if (!plantaDisponibleEnCatalogo(rows[0])) throw httpError(404,'Planta no disponible en el catálogo medicinal.')
+  if (!plantaVisibleEnCatalogo(rows[0], true)) throw httpError(404,'Planta no disponible en el catálogo medicinal.')
   res.json(plantResponse(rows[0]))
 })
 

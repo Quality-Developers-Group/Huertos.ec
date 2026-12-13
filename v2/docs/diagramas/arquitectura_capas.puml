@@ -1,7 +1,7 @@
 @startuml arquitectura_capas
 !include estilo_moderno.puml
 skinparam ranksep 45
-skinparam nodesep 50
+skinparam nodesep 45
 skinparam rectangle {
   BackgroundColor #F8FAFC
   BorderColor #94A3B8
@@ -9,22 +9,24 @@ skinparam rectangle {
   FontSize 13
 }
 
-title Diagrama de Arquitectura por Capas — Huertos.ec
+title Diagrama de Arquitectura por Capas — Huertos.ec V2
 
 actor "Jugador" as jugador
+actor "Supervisor MSP\n(Solo lectura)" as msp
 
-rectangle "**1. Presentación** — React + Vite\n(huertos-ecuador: páginas, componentes, hooks)" as presentacion #DBEAFE;line:2563EB;line.bold
-rectangle "**2. API** — Node.js + Express\n(rutas /api/*, sesiones, controladores)" as api #DCFCE7;line:16A34A;line.bold
-rectangle "**3. Lógica de Negocio y Persistencia**\n(src/data: siembra, riego, cosecha,\nfases lunares, puntos · consultas SQL con pg)" as negocio #FEF3C7;line:D97706;line.bold
-database "**4. Datos** — Supabase\n(PostgreSQL esquema huertos + Storage)" as datos #EDE9FE;line:7C3AED;line.bold
+rectangle "**1. Presentación (SPA)** — React 19 + Vite\n(v2/huertos-ecuador: Huerto, Catálogo medicinal,\nMapa Ecuador /mapa, Panel MSP, Diseño responsivo)" as presentacion #DBEAFE;line:2563EB;line.bold
+rectangle "**2. API y Seguridad** — Node.js + Express 4\n(v2/backend: rutas /api/* y /api/msp/*, RBAC por rol,\nsesiones persistentes express-session, bcrypt)" as api #DCFCE7;line:16A34A;line.bold
+rectangle "**3. Lógica de Negocio y Persistencia**\n(v2/backend/src/data: siembra, compatibilidad altitudinal,\nfases lunares, saberes ancestrales, auditoría MSP · SQL pg)" as negocio #FEF3C7;line:D97706;line.bold
+database "**4. Datos y Almacenamiento** — Supabase\n(PostgreSQL esquema huertos [001–012] + Storage huertos-assets)" as datos #EDE9FE;line:7C3AED;line.bold
 
-cloud "**Servicios Externos**\nOpen-Meteo (clima)\nOpenStreetMap (mapa)" as externos #F1F5F9;line:64748B;line.dashed
+cloud "**Servicios Externos**\nOpen-Meteo (clima y elevación)\nOpenStreetMap (mapa Leaflet)" as externos #F1F5F9;line:64748B;line.dashed
 
-jugador -down-> presentacion : navegador
-presentacion -down-> api : HTTP / JSON
+jugador -down-> presentacion : PC / Tablet / Móvil
+msp -down-> presentacion : Panel MSP
+presentacion -down-> api : HTTP / JSON\n(Cookies HttpOnly)
 api -down-> negocio
-negocio -down-> datos : SQL
-presentacion .right.> externos
-negocio .right.> externos : clima
+negocio -down-> datos : SQL / SSL
+presentacion .right.> externos : mapas / clima
+negocio .right.> externos : clima / elevación
 
 @enduml

@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Scanner } from '@yudiel/react-qr-scanner'
+import { authenticatedFetch, guardarGremioActivo } from '../../authSession'
 import Button from '../Button/Button'
 import styles from './ModalUnirse.module.css'
 
@@ -11,6 +12,7 @@ function ModalUnirse({ onCerrar }) {
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
+  const solicitudActiva = useRef(false)
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -27,71 +29,52 @@ function ModalUnirse({ onCerrar }) {
   }
 
   async function unirse(valor) {
-    if (cargando) return
+    if (solicitudActiva.current) return
     const codigoLimpio = String(valor).trim()
     if (!codigoLimpio) return
 
+    solicitudActiva.current = true
     setCargando(true)
     setError('')
     setMensaje('Verificando código de gremio...')
 
     try {
-      // Obtener el ID del usuario actual de la sesión local
-      let usuarioId = null
-      try {
-        const u = localStorage.getItem('usuario_actual')
-        if (u) {
-          const parseado = JSON.parse(u)
-          usuarioId = parseado.id || parseado.id_usuario
-        }
-      } catch {
-        // Sin datos locales válidos, conservar el valor nulo para la validación del servidor.
-      }
-
-      const res = await fetch('/api/gremios/unirse', {
+      const res = await authenticatedFetch('/api/gremios/unirse', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codigo: codigoLimpio, usuarioId }),
+        body: JSON.stringify({ codigo: codigoLimpio }),
       })
-
+      if (res.status === 401) return
       const datos = await res.json()
 
-      if (res.ok) {
-        setMensaje(datos.mensaje || '¡Te has unido exitosamente al gremio!')
-
-        // Sincronizar gremio y huerto activo en localStorage
-        if (datos.gremio) {
-          localStorage.setItem('gremio_activo', JSON.stringify(datos.gremio))
-          localStorage.setItem('huerto_activo_id', String(datos.gremio.id))
-
-          try {
-            const raw = localStorage.getItem('usuario_actual')
-            if (raw) {
-              const u = JSON.parse(raw)
-              u.gremioId = datos.gremio.id
-              u.gremioNombre = datos.gremio.nombre
-              u.rolGremio = 'Miembro'
-              localStorage.setItem('usuario_actual', JSON.stringify(u))
-            }
-          } catch {
-            // La unión ya se confirmó; el gremio activo se guardó antes de actualizar esta copia local.
-          }
-        }
-
-        setTimeout(() => {
-          localStorage.setItem('gremio_activo', JSON.stringify(datos.gremio))
-        if (datos.gremio.huerto?.id) localStorage.setItem('huerto_activo_id', String(datos.gremio.huerto.id))
-        onCerrar()
-          navigate('/juego')
-        }, 1100)
-      } else {
-        setMensaje('')
-        setError(datos.error || 'Código de gremio no válido o expirado.')
+      if (!res.ok) throw new Error(datos.error || 'Código de gremio no válido o expirado.')
+      const { gremio, usuarioId } = datos
+      const huertoId = gremio?.huerto?.id
+      if (huertoId == null) {
+        throw new Error('El gremio aún no tiene un huerto configurado.')
       }
-    } catch {
+      let usuario = {}
+      try {
+        usuario = JSON.parse(localStorage.getItem('usuario_actual'))
+      } catch {
+        // La sesión del servidor identifica al jugador aunque la copia local esté dañada.
+      }
+      localStorage.setItem('usuario_actual', JSON.stringify({
+        ...usuario,
+        id: usuarioId,
+        gremioId: gremio.id,
+        gremioNombre: gremio.nombre,
+        rolGremio: gremio.rolGremio,
+        huertoId,
+      }))
+      guardarGremioActivo(gremio, huertoId)
+      onCerrar()
+      navigate('/juego', { replace: true })
+    } catch (error) {
       setMensaje('')
-      setError('No se pudo conectar con el servidor. Revisa tu conexión.')
+      setError(error instanceof TypeError ? 'No se pudo conectar con el servidor. Revisa tu conexión.' : error.message)
     } finally {
+      solicitudActiva.current = false
       setCargando(false)
     }
   }

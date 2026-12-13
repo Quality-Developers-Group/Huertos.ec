@@ -11,11 +11,12 @@ function SeleccionGremio() {
     const navigate = useNavigate()
     const [error, setError] = useState('')
     const [usuario] = useState(() => { try { return JSON.parse(localStorage.getItem('usuario_actual')) } catch { return null } })
+    const huertoActivo = localStorage.getItem('huerto_activo_id')
     useEffect(() => {
-        if (usuario?.gremioId) {
+        if (usuario?.gremioId && huertoActivo) {
             navigate('/juego', { replace: true })
         }
-    }, [usuario, navigate])
+    }, [usuario, huertoActivo, navigate])
     async function cerrarSesion() {
         try {
             const res = await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' })
@@ -47,6 +48,7 @@ function SeleccionGremio() {
             />
             <main className={styles.contenido}>
                 {error && <p role="alert">{error}</p>}
+                {usuario?.gremioId && !huertoActivo && <p role="status">Tu gremio aún no tiene un huerto configurado.</p>}
                 <Tarjeta ancho={600} aria-labelledby="Selección">
                     <h1 className={styles.titulo}>Selecciona una Opción</h1>
                     <div className={styles.botones}>
