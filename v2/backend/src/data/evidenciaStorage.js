@@ -7,10 +7,12 @@ import { httpError } from './postgres.js'
 export const BUCKET = 'huertos-assets'
 const SIGNED_SECONDS = 600
 
-function supabaseUrl(env) {
+export function supabaseUrl(env) {
   if (env.SUPABASE_URL) return env.SUPABASE_URL
-  const match = env.DATABASE_URL?.match(/postgres\.([a-zA-Z0-9_-]+):/)
-  return match ? `https://${match[1]}.supabase.co` : null
+  // Conexión por pooler (usuario postgres.<ref>) o directa (host db.<ref>.supabase.co).
+  const match = env.DATABASE_URL?.match(/postgres\.([a-zA-Z0-9_-]+):|@db\.([a-zA-Z0-9_-]+)\.supabase\.co/)
+  const ref = match?.[1] || match?.[2]
+  return ref ? `https://${ref}.supabase.co` : null
 }
 
 export function createSupabaseStorage(env = process.env) {
