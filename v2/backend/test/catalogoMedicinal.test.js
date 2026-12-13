@@ -64,10 +64,27 @@ test('publica la ficha medicinal estructurada con su advertencia y fuente', () =
     partesUsadas: ['Hojas', 'Tallos'],
     formasPreparacion: ['Infusión', 'Zumo'],
     contraindicaciones: ['Precaución documentada'],
+    precaucionesVerificadas: [],
     cualidadAndina: 'Caliente',
     fuente: 'MSP (2017), anexo 2.1',
     aviso: 'Información orientativa.',
   })
+})
+
+test('reconoce precauciones verificadas por especie sin exponer instrucciones de la importación', () => {
+  const { usoMedicinal } = plantResponse({
+    ...planta,
+    nombre_comun: 'Manzanilla',
+    nombre_cientifico: 'Matricaria chamomilla',
+    uso_medicinal: {
+      fuente: 'MSP (2017)',
+      preparacion: 'Dosis no publicable',
+      indicaciones: ['Receta interna'],
+    },
+  })
+  assert.match(usoMedicinal.precaucionesVerificadas[0].texto, /warfarina/)
+  assert.equal(usoMedicinal.precaucionesVerificadas[0].url, 'https://www.nccih.nih.gov/health/chamomile')
+  assert.doesNotMatch(JSON.stringify(usoMedicinal), /Dosis no publicable|Receta interna/)
 })
 
 test('distingue una ficha de clasificación de una planta sin fuente medicinal', () => {
