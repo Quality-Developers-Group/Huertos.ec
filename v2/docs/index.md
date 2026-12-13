@@ -23,7 +23,7 @@ Documentación del sistema web **Huertos.ec**, desarrollado para la gestión y g
 
 ## Contenido de la Documentación
 
-1. **[Historias de Usuario](historias_usuario.md):** Historias implementadas en la versión 1 (`HU-001` a `HU-010`) e historias de secciones no implementadas (`HU-011` a `HU-015`).
-2. **[Arquitectura y Diseño](arquitectura.md):** Estructura del sistema (Frontend, Backend y Supabase), diagramas de capas y despliegue, modelo conceptual de dominio (MER semántico), rangos, puntos y especificaciones técnicas.
+1. **[Historias de Usuario](historias_usuario.md):** Historias funcionales base actualizadas a V2 (`HU-001` a `HU-010`), historias nuevas de V2 (`HU-011` a `HU-019`) y Backlog V3 fuera de alcance.
+2. **[Arquitectura y Diseño](arquitectura.md):** Arquitectura V2 (Frontend React 19, Backend Node.js 24, Supabase), diagramas de capas y despliegue actualizados, MER conceptual V2 con perfiles MSP, rangos automáticos, auditoría inmutable, rangos y puntos, y especificaciones técnicas.
 3. **[Herramientas y Tecnologías](herramientas_tecnologias.md):** Listado de lenguajes, librerías y programas usados en el desarrollo.
 4. **[Casos de Prueba con Resultados](casos_prueba.md):** Casos de prueba ejecutados (`P-001` a `P-010`) con resultados obtenidos y capturas de evidencia.

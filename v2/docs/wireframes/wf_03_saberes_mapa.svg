@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="480" fill="#f4efe6"/>
+  <rect x="20" y="20" width="450" height="440" rx="8" fill="#fffdf8" stroke="#5e3c1e" stroke-width="2"/>
+  <text x="36" y="46" fill="#2b2118" font-size="14" font-weight="bold">Checklist de Saberes Ancestrales — HU-019</text>
+  <rect x="36" y="60" width="110" height="22" rx="4" fill="#eadbc3" stroke="#9c6b3f"/>
+  <text x="91" y="75" text-anchor="middle" fill="#2b2118" font-size="10">Recordatorios</text>
+  <rect x="152" y="60" width="100" height="22" rx="4" fill="#eadbc3" stroke="#9c6b3f"/>
+  <text x="202" y="75" text-anchor="middle" fill="#2b2118" font-size="10">Actividades</text>
+  <rect x="258" y="60" width="160" height="22" rx="4" fill="#ffffff" stroke="#5e3c1e" stroke-width="2"/>
+  <text x="338" y="75" text-anchor="middle" fill="#2b2118" font-size="10" font-weight="bold">Saberes ancestrales</text>
+
+  <text x="36" y="108" fill="#2b2118" font-size="12" font-weight="bold">Cumplimiento intercultural MSP: 7 / 10 (70 %)</text>
+  <rect x="36" y="118" width="418" height="14" rx="7" fill="#e5ded2" stroke="#cbb99e"/>
+  <rect x="36" y="118" width="292" height="14" rx="7" fill="#2f6f44"/>
+
+  <text x="36" y="156" fill="#2b2118" font-size="11">[x] 1. Preparacion en luna oscura y reposo 15 dias (Ana Q.)</text>
+  <text x="36" y="182" fill="#2b2118" font-size="11">[x] 2. Siembra en cuarto creciente/llena desde 08:00</text>
+  <text x="36" y="208" fill="#2b2118" font-size="11">[x] 3. Ritual ancestral de pago a la tierra</text>
+  <text x="36" y="234" fill="#2b2118" font-size="11">[x] 4. Asociacion de cultivos y cero fumigacion quimica</text>
+  <text x="36" y="260" fill="#2b2118" font-size="11">[x] 5. Senaletica kichwa + color rojo/verde-blanco</text>
+  <text x="36" y="286" fill="#6b5c4d" font-size="11">[ ] 8. Limpieza manual sin lavado post-cosecha (p. 50)</text>
+  <text x="36" y="312" fill="#6b5c4d" font-size="11">[ ] 9. Secado bajo sombra con aireacion 10-15 dias</text>
+  <text x="36" y="338" fill="#6b5c4d" font-size="11">[ ] 10. Empacado 100 g y caducidad (6 Costa / 12 Sierra)</text>
+
+  <rect x="36" y="362" width="418" height="80" rx="6" fill="#e4f2e8" stroke="#2f6f44"/>
+  <text x="50" y="384" fill="#166534" font-size="11" font-weight="bold">Fuentes oficiales visibles (MSP 2017):</text>
+  <text x="50" y="402" fill="#166534" font-size="10">Lineamientos de huertos medicinales, Fases I-IV (pp. 33-52).</text>
+  <text x="50" y="420" fill="#166534" font-size="10">Vista solo lectura disponible en Panel MSP; HTTP 401/403 a externos.</text>
+
+  <rect x="490" y="20" width="450" height="440" rx="8" fill="#fffdf8" stroke="#5e3c1e" stroke-width="2"/>
+  <text x="506" y="46" fill="#2b2118" font-size="14" font-weight="bold">Mapa Nacional del Ecuador — HU-021 (/mapa)</text>
+  <text x="506" y="66" fill="#6b5c4d" font-size="11">React-Leaflet + OpenStreetMap · Tactil en celular y raton en PC</text>
+
+  <rect x="506" y="82" width="418" height="304" rx="8" fill="#e8f3ea" stroke="#9c6b3f" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="520" y="96" width="28" height="50" rx="4" fill="#ffffff" stroke="#5e3c1e"/>
+  <text x="534" y="116" text-anchor="middle" fill="#2b2118" font-size="14" font-weight="bold">+</text>
+  <line x1="524" y1="122" x2="544" y2="122" stroke="#cbb99e"/>
+  <text x="534" y="138" text-anchor="middle" fill="#2b2118" font-size="14" font-weight="bold">-</text>
+
+  <rect x="650" y="118" width="115" height="24" rx="12" fill="#2f6f44" stroke="#ffffff" stroke-width="2"/>
+  <text x="707" y="134" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Quito Sur (2850m)</text>
+  <rect x="665" y="176" width="110" height="24" rx="12" fill="#2f6f44" stroke="#ffffff" stroke-width="2"/>
+  <text x="720" y="192" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Pillaro (2820m)</text>
+  <rect x="550" y="220" width="110" height="24" rx="12" fill="#2f6f44" stroke="#ffffff" stroke-width="2"/>
+  <text x="605" y="236" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Guayaquil (12m)</text>
+  <rect x="785" y="210" width="96" height="24" rx="12" fill="#2f6f44" stroke="#ffffff" stroke-width="2"/>
+  <text x="833" y="226" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Tena (510m)</text>
+
+  <rect x="556" y="264" width="320" height="106" rx="8" fill="#ffffff" stroke="#5e3c1e" stroke-width="2"/>
+  <text x="572" y="286" fill="#2b2118" font-size="12" font-weight="bold">Popup: Gremio Pillaro Saludable</text>
+  <text x="572" y="306" fill="#2b2118" font-size="11">Ubicacion: Tungurahua · Altitud: 2820 m s. n. m.</text>
+  <text x="572" y="324" fill="#2b2118" font-size="11">Puntos acumulados: 1 420 pts · Cultivos activos: 6</text>
+  <text x="572" y="350" fill="#6b5c4d" font-size="10">Carga API &lt;= 1.5 s | Omite gremios sin coordenadas validas</text>
+
+  <rect x="506" y="398" width="418" height="44" rx="6" fill="#fde8e8" stroke="#c53030"/>
+  <text x="520" y="424" fill="#7f1d1d" font-size="11">Respaldo si fallan mosaicos OSM: aviso claro sin bloquear la vista.</text>
+</svg>

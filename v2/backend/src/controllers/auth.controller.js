@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs'
 import { randomBytes } from 'node:crypto'
 import { startSession, COOKIE_NAME, cookieOptions } from '../config/sessions.js'
 import { touchSharedPresence } from '../data/sharedPresence.js'
+import { guildRole } from '../data/guildMembership.js'
 
 // HU-001: la misma respuesta si falla el usuario o la contraseña.
 const CREDENCIALES_INCORRECTAS = 'Usuario o contraseña incorrectos.'
@@ -76,7 +77,7 @@ export const createLogin = ({ dbQuery = query } = {}) => async function login(re
           rango: user.rango || 'Novato',
           gremioId: gremioIdNum,
           gremioNombre: user.nombre_gremio || null,
-          rolGremio: user.rol_en_gremio || null,
+          rolGremio: gremioIdNum ? guildRole(user.rol_en_gremio) : null,
           huertoId: user.id_huerto ? Number(user.id_huerto) : null,
         },
         gremio: gremioObj,
