@@ -4,7 +4,7 @@ import Header from '../components/Header/Header'
 import Button from '../components/Button/Button'
 import Tarjeta from '../components/Tarjeta/Tarjeta'
 import styles from './css/Login.module.css'
-import { authenticatedFetch } from '../authSession'
+import { guardarGremioActivo } from '../authSession'
 
 function Login() {
   const navigate = useNavigate()
@@ -30,32 +30,15 @@ function Login() {
         setMensaje(`¡Bienvenido, ${datos.usuario?.nombre || usuario}!`)
         localStorage.setItem('usuario_actual', JSON.stringify(datos.usuario))
 
-        localStorage.removeItem('gremio_activo')
-        localStorage.removeItem('huerto_activo_id')
-
         if (datos.usuario?.rol === 'ministerio') {
           setTimeout(() => navigate('/msp', { replace: true }), 600)
           return
         }
 
-        if (!datos.usuario?.gremioId) {
-          setTimeout(() => navigate('/seleccion-gremio', { replace: true }), 600)
-          return
-        }
-        // Pide el gremio al servidor: confirma que la cookie de sesión quedó guardada
-        const respuestaGremio = await authenticatedFetch(`/api/gremios/${datos.usuario.gremioId}`)
-        if (respuestaGremio.status === 401) {
-          setMensaje('No se pudo mantener la sesión. Inicia sesión nuevamente.')
-          return
-        }
-        const gremio = await respuestaGremio.json()
-        if (!respuestaGremio.ok || !gremio.huerto?.id) {
-          setMensaje(gremio.error || 'El gremio no tiene un huerto configurado.')
-          return
-        }
-        localStorage.setItem('gremio_activo', JSON.stringify(gremio))
-        localStorage.setItem('huerto_activo_id', String(gremio.huerto.id))
-        setTimeout(() => navigate('/juego', { replace: true }), 600)
+        const huertoId = datos.usuario?.huertoId
+        guardarGremioActivo(datos.gremio, huertoId)
+        const destino = huertoId != null ? '/juego' : '/seleccion-gremio'
+        setTimeout(() => navigate(destino, { replace: true }), 600)
       } else {
         setMensaje(datos.error || 'Credenciales incorrectas.')
       }

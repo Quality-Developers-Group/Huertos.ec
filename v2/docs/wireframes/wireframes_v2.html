@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframes V2 — Huertos.ec (Issue #50 / M1-07)</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --surface: #fffdf8;
+      --cream: #f7eedc;
+      --wood: #9c6b3f;
+      --wood-dark: #5e3c1e;
+      --green: #2f6f44;
+      --green-soft: #e4f2e8;
+      --ink: #2b2118;
+      --muted: #6b5c4d;
+      --border: #cbb99e;
+      --warn-bg: #fff3cd;
+      --warn-bd: #d99b26;
+      --err-bg: #fde8e8;
+      --err-bd: #c53030;
+      --hot-bg: #fee2e2;
+      --hot-tx: #991b1b;
+      --cool-bg: #dcfce7;
+      --cool-tx: #166534;
+      --msp-bg: #1e3a5f;
+      --msp-soft: #e8f0fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #243b2c;
+      color: #fff;
+      padding: 12px 20px;
+      border-bottom: 3px solid var(--wood);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar h1 { margin: 0; font-size: 16px; }
+    .topbar small { color: #cfe3d5; display: block; font-size: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 2px solid #9ec4aa;
+      background: transparent;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn.active { background: #488b5f; border-color: #fff; }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--surface);
+      border-right: 2px solid var(--border);
+      padding: 16px;
+    }
+    .sidebar h2 { font-size: 13px; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; letter-spacing: .04em; }
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .nav-item.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      box-shadow: 0 2px 0 var(--green);
+    }
+    .nav-item strong { display: block; font-size: 13px; }
+    .nav-item span { font-size: 11px; color: var(--muted); }
+    .canvas-wrap {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .meta-bar {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--surface);
+      border: 2px dashed var(--wood);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--wood);
+      color: var(--wood-dark);
+    }
+    .badge.cond { background: var(--warn-bg); border-color: var(--warn-bd); color: #7c4d00; }
+    .frame {
+      background: #fff;
+      border: 3px solid var(--wood-dark);
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.08);
+      overflow: hidden;
+      transition: width .2s ease;
+    }
+    .frame.desktop { width: min(100%, 1120px); }
+    .frame.mobile { width: 375px; max-width: 100%; border-width: 6px; border-radius: 24px; }
+    .browser-bar {
+      background: #ede4d4;
+      padding: 8px 12px;
+      border-bottom: 2px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .screen { padding: 16px; background: var(--bg); min-height: 460px; }
+    .wf-header {
+      background: var(--cream);
+      border: 2px solid var(--wood);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .wf-header.msp { background: var(--msp-bg); color: #fff; border-color: #0f243d; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .frame.mobile .grid-2,
+    .frame.mobile .grid-3 { grid-template-columns: 1fr; }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .card h3, .card h4 { margin: 0 0 8px; font-size: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: -2px; padding-left: 8px; }
+    .tab {
+      padding: 6px 12px;
+      border: 2px solid var(--wood);
+      border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+      background: #eadbc3;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tab.active { background: var(--surface); padding-bottom: 8px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .wf-btn {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 2px solid var(--wood-dark);
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .wf-btn.sec { background: var(--cream); color: var(--ink); }
+    .wf-btn.danger { background: #b91c1c; border-color: #7f1d1d; }
+    .alert {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      border: 2px solid;
+    }
+    .alert.warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+    .alert.err { background: var(--err-bg); border-color: var(--err-bd); color: #7f1d1d; }
+    .alert.ok { background: var(--green-soft); border-color: var(--green); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill.hot { background: var(--hot-bg); color: var(--hot-tx); }
+    .pill.cool { background: var(--cool-bg); color: var(--cool-tx); }
+    .progress-bar {
+      height: 12px;
+      background: #e5ded2;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 6px 0 10px;
+    }
+    .progress-fill { height: 100%; background: var(--green); }
+    .map-box {
+      position: relative;
+      height: 290px;
+      border: 2px dashed var(--wood);
+      border-radius: 8px;
+      background: repeating-linear-gradient(45deg, #eef6ee, #eef6ee 14px, #e3f0e5 14px, #e3f0e5 28px);
+      padding: 12px;
+    }
+    .pin {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 4px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+    .popup {
+      background: #fff;
+      border: 2px solid var(--wood-dark);
+      border-radius: 8px;
+      padding: 10px;
+      max-width: 260px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .notes {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px;
+    }
+    .notes ul { margin: 6px 0 0; padding-left: 18px; }
+    .hidden { display: none; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { background: var(--cream); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Huertos.ec V2 — Wireframes de Pantallas (Issue #50 · M1-07)</h1>
+      <small>Diseñadora: Karen Mosquera (2005Kamt) · Alcance alineado a v2/docs/historias_usuario.md (HU-013 y HU-020 fuera de V2)</small>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn active" id="btn-desktop" onclick="setViewport('desktop')">PC (1280px)</button>
+      <button type="button" class="btn" id="btn-mobile" onclick="setViewport('mobile')">Celular (375px)</button>
+      <button type="button" class="btn active" id="btn-normal" onclick="setMode('normal')">Estado ideal</button>
+      <button type="button" class="btn" id="btn-error" onclick="setMode('error')">Estado error / excepción</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Vistas V2 (7 flujos)</h2>
+      <button type="button" class="nav-item active" onclick="selectView(0, this)">
+        <strong>1. Panel Supervisión MSP y Ficha Física</strong>
+        <span>HU-011 · HU-012 · Solo lectura + Auditoría</span>
+      </button>
+      <button type="button" class="nav-item" onclick="selectView(1, this)">
+        <strong>2. Evidencias Fotográficas (Condicional)</strong>
+        <span>HU-014 (Jugador) · HU-015 (Revisión MSP)</span>
+      </button>
+      <button type="button" class="nav-item" onclick="selectView(2, this)">
+        <strong>3. Catálogo, Filtros Altitud y Uso Medicinal</strong>
+        <span>HU-016 · HU-017 · Aviso médico y contraindicaciones</span>
+      </button>
+      <button type="button" class="nav-item" onclick="selectView(3, this)">
+        <strong>4. Alerta de Altitud al Sembrar</strong>
+        <span>HU-018 · ModalCantidadSiembra.jsx</span>
+      </button>
+      <button type="button" class="nav-item" onclick="selectView(4, this)">
+        <strong>5. Checklist de Saberes Ancestrales</strong>
+        <span>HU-019 · PanelActividades + Vista MSP</span>
+      </button>
+      <button type="button" class="nav-item" onclick="selectView(5, this)">
+        <strong>6. Mapa Nacional del Ecuador</strong>
+        <span>HU-021 · React-Leaflet + Popup gremio</span>
+      </button>
+      <button type="button" class="nav-item" onclick="selectView(6, this)">
+        <strong>7. Navegación V2 y Errores Responsivos</strong>
+        <span>HU-001/003/008/010 · HUC-003 · Sin Foro V3</span>
+      </button>
+    </aside>
+
+    <main class="canvas-wrap">
+      <div class="meta-bar">
+        <div>
+          <strong id="meta-title">1. Panel de Supervisión MSP y Ficha Física Real</strong>
+          <div id="meta-sub" style="font-size:12px;color:var(--muted)">Ruta propuesta: /msp · Acceso restringido a usuario_ministerio</div>
+        </div>
+        <div class="badges" id="meta-badges"></div>
+      </div>
+
+      <div class="frame desktop" id="device-frame">
+        <div class="browser-bar">
+          <span id="url-bar">https://huertos.ec/msp</span>
+          <span id="vp-label">Desktop · 1280px</span>
+        </div>
+        <div class="screen" id="screen-content"></div>
+      </div>
+
+      <section class="notes">
+        <strong>Criterios de diseño y aceptación verificados en este wireframe:</strong>
+        <ul id="notes-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let currentView = 0;
+    let currentViewport = 'desktop';
+    let currentMode = 'normal';
+
+    const VIEWS = [
+      {
+        title: '1. Panel de Supervisión MSP y Ficha Física Real',
+        sub: 'Ruta: /msp · Exclusivo usuario_ministerio (seed administrativo)',
+        url: 'https://huertos.ec/msp',
+        badges: ['HU-011', 'HU-012', 'HUC-002', 'HUC-003'],
+        notes: [
+          'Encabezado fijo inequívoco: "Panel de Supervisión MSP (Solo lectura)" diferenciándolo del modo jugador.',
+          'Prohibido mostrar botones de sembrar, regar, cosechar o editar perfil de gremio como jugador.',
+          'Ficha física (HU-012): diseño, cerca, área (m² > 0), suelo, riego, abono, provincia/parroquia, fecha de visita y observaciones.',
+          'Cada consulta o guardado registra trazabilidad inmutable en auditoria_ministerio (usuario, rol, fecha UTC).',
+          'En excepción: jugador o sesión anónima recibe HTTP 401/403 y redirección; errores de ficha conservan datos ingresados.'
+        ],
+        render: (mode) => `
+          <div class="wf-header msp">
+            <div>
+              <strong>🏥 Panel de Supervisión MSP (Solo lectura)</strong>
+              <div style="font-size:11px;opacity:.85">Supervisor: Dra. M. Torres · Ministerio de Salud Pública</div>
+            </div>
+            <span class="wf-btn sec">Cerrar sesión</span>
+          </div>
+          ${mode === 'error' ? `
+            <div class="alert err" role="alert">
+              <strong>Validación / Control de acceso:</strong> Si un jugador intenta acceder a /api/msp/* recibe HTTP 403 y es redirigido a /juego. En formulario: "El área en m² debe ser mayor a 0 y debes seleccionar tipo de suelo." (Los demás campos escritos se conservan).
+            </div>
+          ` : ''}
+          <div class="grid-2">
+            <div class="card">
+              <h3>Gremios comunitarios registrados</h3>
+              <div class="field">
+                <label>Seleccionar gremio a supervisar</label>
+                <div class="select">Gremio Pillaro Saludable (Tungurahua · 2820 m s. n. m.) ▼</div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Miembro</th><th>Rango</th><th>Pts</th></tr></thead>
+                  <tbody>
+                    <tr><td>Ana Quispe (Fundadora)</td><td>Maestro</td><td>290</td></tr>
+                    <tr><td>Luis Mora (Oficial)</td><td>Oficial</td><td>155</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:12px;margin:8px 0 0"><strong>Cultivos activos:</strong> Manzanilla, Toronjil · <strong>Saberes ancestrales:</strong> 80 % (8/10)</p>
+              <p style="font-size:11px;color:var(--muted);margin:4px 0 0">🔒 Modo solo lectura: sin acciones de juego.</p>
+            </div>
+            <div class="card">
+              <h3>Ficha Física Verificada (Visita Presencial — HU-012)</h3>
+              <div class="grid-2">
+                <div class="field"><label>Fecha de visita *</label><div class="input">2026-12-12</div></div>
+                <div class="field"><label>Área real (m²) *</label><div class="input" style="${mode==='error'?'border-color:#c53030;background:#fff5f5':''}">${mode==='error'?'0':'120.50'}</div></div>
+                <div class="field"><label>Diseño de huerto *</label><div class="select">Camellones (4 secciones) ▼</div></div>
+                <div class="field"><label>Cerca de seguridad *</label><div class="select">Cerca viva (Chilca) ▼</div></div>
+                <div class="field"><label>Tipo de suelo *</label><div class="select" style="${mode==='error'?'border-color:#c53030':''}">${mode==='error'?'-- Selecciona --':'Gredoso / Orgánico ▼'}</div></div>
+                <div class="field"><label>Riego y abono *</label><div class="select">Surcos · Humus orgánico ▼</div></div>
+              </div>
+              <div class="field"><label>Observaciones técnicas</label><div class="textarea">Señalética bilingüe instalada; drenaje adecuado.</div></div>
+              <span class="wf-btn">Guardar ficha verificada</span>
+              <p style="font-size:11px;color:var(--muted);margin:8px 0 0">Última revisión registrada en auditoria_ministerio (no editable).</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '2. Bandeja de Evidencias Fotográficas (Alcance Condicional)',
+        sub: 'HU-014 (Jugador en PanelActividades) · HU-015 (Revisión en Panel MSP)',
+        url: 'https://huertos.ec/juego#evidencias',
+        badges: ['HU-014', 'HU-015', 'Alcance condicional (#69)'],
+        notes: [
+          'Jugador (HU-014): admite solo image/jpeg, image/png, image/webp hasta 5 MB, con vista previa e indicador de carga.',
+          'Estado visible para el gremio: Pendiente de revisión, Aprobada o Rechazada (mostrando el motivo para reenviar).',
+          'Supervisor MSP (HU-015): miniaturas con loading="lazy", botones Aprobar y Rechazar (exige comentario obligatorio al rechazar).',
+          'Integridad: impide doble aprobación (HTTP 409) y registra cada decisión en auditoria_ministerio.'
+        ],
+        render: (mode) => `
+          <div class="alert warn"><strong>Alcance condicional (Control #69):</strong> Diseño preparado para mantener consistencia visual si HU-014/015 permanecen en V2.</div>
+          ${mode === 'error' ? `
+            <div class="alert err" role="alert">
+              <strong>Errores validados:</strong><br/>
+              • Jugador: "Archivo no válido. Solo se permiten imágenes JPG, PNG o WEBP de máximo 5 MB."<br/>
+              • MSP: "Debes escribir el motivo del rechazo antes de devolver la evidencia." (HTTP 409 si ya fue aprobada).
+            </div>
+          ` : ''}
+          <div class="grid-2">
+            <div class="card">
+              <h3>Jugador: Subir foto de respaldo (HU-014)</h3>
+              <p style="font-size:12px">Actividad: <strong>Preparación de tierra</strong> · +30 puntos tras aprobación MSP</p>
+              <div class="field">
+                <label>Adjuntar fotografía (JPG, PNG o WEBP · Máx. 5 MB)</label>
+                <div class="input">${mode==='error'?'documento_pesado.pdf (7.2 MB) ❌':'[📷 Seleccionar foto] preparacion_parcela1.webp (1.4 MB)'}</div>
+              </div>
+              <div style="border:2px dashed var(--border);border-radius:6px;padding:16px;text-align:center;background:#faf6ef;margin-bottom:8px;font-size:12px">
+                [ Vista previa de la fotografía seleccionada ]
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${mode==='error'?'0%':'100%'}"></div></div>
+              <span class="wf-btn">Enviar evidencia a revisión</span>
+              <p style="font-size:11px;margin:8px 0 0">Estado actual: <strong>${mode==='error'?'Rechazada — "La foto está borrosa, enfoca las camas de cultivo."':'Pendiente de revisión por MSP'}</strong></p>
+            </div>
+            <div class="card">
+              <h3>MSP: Bandeja de Revisión (HU-015)</h3>
+              <div style="border:1px solid var(--border);border-radius:6px;padding:8px;margin-bottom:8px;background:#faf6ef">
+                <div style="font-size:12px"><strong>Gremio La Floresta</strong> · Colocación de señalética</div>
+                <div style="font-size:11px;color:var(--muted)">Subida por: Carlos V. · loading="lazy"</div>
+                <div style="height:64px;border:1px dashed var(--wood);display:grid;place-items:center;margin:6px 0;font-size:11px">[ Miniatura evidencia.webp ]</div>
+                <div class="field"><label>Motivo (obligatorio si rechaza)</label><div class="input" style="${mode==='error'?'border-color:#c53030':''}">${mode==='error'?'(Vacío — bloquea rechazo)':'Señalética legible con color rojo/verde.'}</div></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <span class="wf-btn">Aprobar (+pts)</span>
+                  <span class="wf-btn danger">Rechazar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '3. Catálogo: Filtros de Altitud y Pestaña "Uso medicinal"',
+        sub: 'Catalogo.jsx + ModalPlanta.jsx (3 pestañas: Fases | Cuidados | Uso medicinal)',
+        url: 'https://huertos.ec/catalogo-plantas',
+        badges: ['HU-004', 'HU-016', 'HU-017', 'Safety'],
+        notes: [
+          'Filtros combinados: texto, tipo, región (Costa/Sierra/Amazonía), piso altitudinal y checkbox "Compatibles con mi huerto".',
+          'ModalPlanta.jsx añade la 3.ª pestaña "Uso medicinal" manteniendo Fases y Cuidados.',
+          'Obligatorio por Safety (ISO 25010): insignia Caliente/Fresca, contraindicaciones destacadas y aviso médico permanente.',
+          'Si la planta no tiene receta detallada en Anexo 2.1 MSP (ej. Borraja), muestra clasificación del Anexo 5/3 sin inventar dosis.'
+        ],
+        render: (mode) => `
+          <div class="card" style="margin-bottom:12px">
+            <h4>Filtros de Catálogo (HU-017)</h4>
+            <div class="grid-3">
+              <div class="field"><label>Buscar planta</label><div class="input">${mode==='error'?'PlantaInexistente':'Albahaca'}</div></div>
+              <div class="field"><label>Región</label><div class="select">Sierra / Costa ▼</div></div>
+              <div class="field"><label>Piso altitudinal</label><div class="select">1000 – 2200 m s. n. m. ▼</div></div>
+            </div>
+            <label style="font-size:12px;font-weight:600">☑ Compatibles con mi huerto (Tu huerto está a 2820 m s. n. m.)</label>
+          </div>
+          ${mode === 'error' ? `
+            <div class="alert warn" role="status">
+              No se encontraron plantas con esos filtros. <span class="wf-btn sec" style="margin-left:8px">Restablecer filtros</span>
+            </div>
+          ` : `
+            <div class="tabs">
+              <div class="tab">Fases</div>
+              <div class="tab">Cuidados</div>
+              <div class="tab active">Uso medicinal (V2)</div>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+                <div>
+                  <h3 style="margin:0">Albahaca (Ocimum basilicum · Chakra Kiwa)</h3>
+                  <span style="font-size:11px;color:var(--muted)">Sierra · Costa · 0 – 2600 m s. n. m.</span>
+                </div>
+                <span class="pill hot">🔥 Cualidad andina: Caliente</span>
+              </div>
+              <hr style="border:0;border-top:1px solid var(--border);margin:10px 0"/>
+              <div class="grid-2">
+                <div>
+                  <p style="font-size:12px;margin:0 0 6px"><strong>Partes usadas:</strong> Hojas y tallos tiernos.</p>
+                  <p style="font-size:12px;margin:0 0 6px"><strong>Preparación (MSP):</strong> Infusión de un manojo en agua caliente 5–10 min.</p>
+                  <p style="font-size:12px;margin:0"><strong>Indicaciones:</strong> Gases estomacales, menstruación irregular; planta protectora contra mosca blanca.</p>
+                </div>
+                <div>
+                  <div class="alert err" style="margin-bottom:8px">
+                    <strong>⚠ Contraindicaciones / Precauciones:</strong> En uso para menstruación irregular: evitar ají, sal y carne de chancho.
+                  </div>
+                  <div class="alert warn" style="margin-bottom:0">
+                    <strong>🩺 Aviso médico:</strong> Información orientativa basada en Lineamientos MSP (2017, pp. 20, 24; Anexos 2.1, 3, 5). No sustituye valoración médica profesional.
+                  </div>
+                </div>
+              </div>
+            </div>
+          `}
+        `
+      },
+      {
+        title: '4. Verificación y Alerta de Altitud al Sembrar',
+        sub: 'ModalCantidadSiembra.jsx · Comparación altitud_msnm vs [altitudMinima, altitudMaxima]',
+        url: 'https://huertos.ec/juego#siembra',
+        badges: ['HU-005', 'HU-018', 'Safety'],
+        notes: [
+          'Alerta NO bloqueante: informa numéricamente la altitud del huerto vs rango óptimo de la planta.',
+          'Ofrece dos botones explícitos: "Elegir otra planta" y "Sembrar de todas formas".',
+          'Si Open-Meteo Elevation no está disponible o el huerto no tiene altitud, permite sembrar sin error roto.'
+        ],
+        render: (mode) => `
+          <div style="max-width:520px;margin:0 auto" class="card">
+            <h3>Sembrar Achiote (Bixa orellana)</h3>
+            <p style="font-size:12px;color:var(--muted)">Zona 1 · Parcela 2 (25 m²) · Máximo 12 plantas</p>
+            ${mode === 'error' ? `
+              <div class="alert ok">
+                ℹ Servicio de elevación temporalmente no disponible. Puedes continuar con la siembra normalmente (tolerancia a fallos HU-018).
+              </div>
+            ` : `
+              <div class="alert warn" role="alert">
+                <strong>⚠ Advertencia de altitud (HU-018):</strong><br/>
+                Tu huerto está a <strong>2850 m s. n. m.</strong>, pero el rango recomendado para <strong>Achiote</strong> es <strong>0 – 1400 m s. n. m.</strong><br/>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                  <span class="wf-btn sec">Elegir otra planta</span>
+                  <span class="wf-btn">Sembrar de todas formas</span>
+                </div>
+              </div>
+            `}
+            <div class="field"><label>¿Cuántas plantas sembraste?</label><div class="input">4</div></div>
+            <div class="field"><label>Parte que cosecharás</label><div class="select">hojas ▼</div></div>
+            <label style="font-size:12px;display:block;margin-bottom:10px">☑ Confirmo que realicé el ritual al amanecer</label>
+            <span class="wf-btn">Confirmar siembra</span>
+          </div>
+        `
+      },
+      {
+        title: '5. Checklist de Saberes Ancestrales del Huerto',
+        sub: 'PanelActividades.jsx (pestaña "Saberes ancestrales") + Solo lectura en Panel MSP',
+        url: 'https://huertos.ec/juego#saberes',
+        badges: ['HU-019', 'Adecuación funcional', 'Usabilidad'],
+        notes: [
+          'Cubre los 10 ítems oficiales de Fases I–IV (MSP 2017): luna oscura, cuarto creciente/llena, rituales, cero químicos, señalética caliente/frío, secado a la sombra y caducidad 6/12 meses.',
+          'Muestra barra y porcentaje de cumplimiento claro en < 30 s tanto en PC como en celular.',
+          'Registra trazabilidad (quién confirmó y cuándo) y bloquea edición a no miembros (HTTP 401/403).'
+        ],
+        render: (mode) => `
+          <div class="card">
+            <div class="tabs">
+              <div class="tab">Recordatorios</div>
+              <div class="tab">Actividades</div>
+              <div class="tab active">Saberes ancestrales (V2)</div>
+            </div>
+            <div style="border-top:2px solid var(--wood);padding-top:12px">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                <strong>Cumplimiento intercultural MSP (2017)</strong>
+                <strong>7 / 10 ítems (70 %)</strong>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+              ${mode === 'error' ? `
+                <div class="alert err" role="alert">HTTP 403: Solo los miembros activos del gremio pueden marcar ítems del checklist. (El supervisor MSP lo ve en modo solo lectura).</div>
+              ` : ''}
+              <div class="field">
+                <label>☑ 1. Preparación en luna oscura (Yana Killa) y reposo de 15 días — <small>Confirmado por Ana Q. · 10/12/2026</small></label>
+                <label>☑ 5. Señalética bilingüe español/kichwa y color rojo (caliente) / verde-blanco (fresco) — <small>Confirmado por Luis M.</small></label>
+                <label>☐ 8. Limpieza manual sin lavado post-cosecha para secado (MSP p. 50)</label>
+                <label>☐ 9. Secado bajo sombra con aireación por 10 a 15 días (MSP pp. 50–51)</label>
+              </div>
+              <div class="alert ok" style="margin:0">
+                <strong>Fuente oficial:</strong> MSP del Ecuador (2017), <em>Implementación de huertos medicinales en los establecimientos de salud del primer nivel de atención</em>, pp. 33–52 y Anexos 3–4.
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '6. Mapa Interactivo Nacional del Ecuador',
+        sub: 'Ruta nueva: /mapa · React-Leaflet + OpenStreetMap · Jugador y MSP',
+        url: 'https://huertos.ec/mapa',
+        badges: ['HU-021', 'Portabilidad', 'Eficiencia'],
+        notes: [
+          'Mapa interactivo del Ecuador operable con ratón (PC) y gestos táctiles (celular/tablet).',
+          'Cada marcador abre tarjeta resumen: nombre del gremio, ubicación, altitud (m s. n. m.), puntos acumulados y cultivos activos.',
+          'Tolerancia a fallos: omite gremios antiguos sin coordenadas válidas y avisa si fallan mosaicos OSM.'
+        ],
+        render: (mode) => `
+          <div class="wf-header">
+            <strong>🗺 Mapa Nacional de Huertos Comunitarios — Ecuador</strong>
+            <span class="wf-btn sec">Regresar</span>
+          </div>
+          ${mode === 'error' ? `
+            <div class="alert err" role="alert">
+              ⚠ No se pudieron cargar las capas de OpenStreetMap por conexión lenta. Se muestran los gremios disponibles sin bloquear la página. <span class="wf-btn sec">Reintentar mapa</span>
+            </div>
+          ` : ''}
+          <div class="map-box">
+            <div style="font-size:11px;color:var(--muted)">[+] [-] Zoom · Centrado en Ecuador (-1.83, -78.18)</div>
+            <div style="margin-top:10px">
+              <span class="pin">📍 Quito Sur (2850 m)</span>
+              <span class="pin">📍 Píllaro (2820 m)</span>
+              <span class="pin">📍 Tena (510 m)</span>
+              <span class="pin">📍 Guayaquil (12 m)</span>
+            </div>
+            <div class="popup">
+              <strong>Gremio Píllaro Saludable</strong><br/>
+              Ubicación: Tungurahua · Altitud: <strong>2820 m s. n. m.</strong><br/>
+              Puntos acumulados: <strong>1 420 pts</strong> · Cultivos activos: <strong>6</strong>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '7. Navegación V2 y Errores Responsivos (HUC-003)',
+        sub: 'Juego.jsx sin botón Foro (Backlog V3) · Formularios con conservación de borrador',
+        url: 'https://huertos.ec/gremio',
+        badges: ['HU-001/003/008/010', 'HUC-003', 'M2-11'],
+        notes: [
+          'En Juego.jsx se oculta "Foro" (reservado para V3) y se incorpora acceso al Mapa Nacional (HU-021).',
+          'En móvil (375px): columnas apiladas, tablas con scroll horizontal controlado y botones táctiles ≥ 40px.',
+          'Todos los formularios muestran error en español con role="alert", contadores visibles (120 / 160 caracteres) y conservan datos escritos ante error.'
+        ],
+        render: (mode) => `
+          <div class="grid-2">
+            <div class="card">
+              <h3>Menú lateral Juego.jsx en V2</h3>
+              <ul style="font-size:12px;padding-left:18px;margin:0">
+                <li>⚙ Ajustes (panel cuenta/sesión)</li>
+                <li>👥 Gremio (/gremio)</li>
+                <li>🌿 Catálogo (/catalogo-plantas)</li>
+                <li>🗺 Mapa Nacional (/mapa — HU-021)</li>
+                <li>📋 Actividades y Saberes (PanelActividades)</li>
+                <li style="color:var(--muted);text-decoration:line-through">💬 Foro IA (movido a V3)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Edición segura (ej. Gremio / Perfil)</h3>
+              ${mode === 'error' ? `
+                <div class="alert err" role="alert">La descripción no puede superar 120 caracteres. Tus cambios siguen en el cuadro para que los ajustes sin perder texto.</div>
+              ` : ''}
+              <div class="field">
+                <label>Descripción del gremio (118 / 120 caracteres)</label>
+                <div class="textarea">Huerto medicinal comunitario enfocado en plantas cálidas y frescas según lineamientos MSP.</div>
+              </div>
+              <div class="field">
+                <label>Anuncio comunitario (42 / 160 caracteres)</label>
+                <div class="input">Minga de abono orgánico sábado 08:00.</div>
+              </div>
+              <span class="wf-btn">Guardar cambios</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function renderScreen() {
+      const v = VIEWS[currentView];
+      document.getElementById('meta-title').textContent = v.title;
+      document.getElementById('meta-sub').textContent = v.sub;
+      document.getElementById('url-bar').textContent = v.url;
+      document.getElementById('meta-badges').innerHTML = v.badges
+        .map(b => `<span class="badge ${b.includes('condicional') ? 'cond' : ''}">${b}</span>`)
+        .join('');
+      document.getElementById('notes-list').innerHTML = v.notes
+        .map(n => `<li>${n}</li>`)
+        .join('');
+      document.getElementById('screen-content').innerHTML = v.render(currentMode);
+    }
+
+    function selectView(idx, btn) {
+      currentView = idx;
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderScreen();
+    }
+
+    function setViewport(vp) {
+      currentViewport = vp;
+      const frame = document.getElementById('device-frame');
+      frame.className = `frame ${vp}`;
+      document.getElementById('btn-desktop').classList.toggle('active', vp === 'desktop');
+      document.getElementById('btn-mobile').classList.toggle('active', vp === 'mobile');
+      document.getElementById('vp-label').textContent = vp === 'desktop' ? 'Desktop · 1280px' : 'Móvil · 375px';
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btn-normal').classList.toggle('active', mode === 'normal');
+      document.getElementById('btn-error').classList.toggle('active', mode === 'error');
+      renderScreen();
+    }
+
+    renderScreen();
+  </script>
+</body>
+</html>

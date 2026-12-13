@@ -1,22 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect } from 'react'
 import { usePlantas } from '../../hooks/usePlantas'
+import { useFiltrosPlantas } from '../../hooks/useFiltrosPlantas'
+import FiltrosPlantas from '../FiltrosPlantas/FiltrosPlantas'
+import Button from '../Button/Button'
 import styles from './ModalSeleccionPlanta.module.css'
 import TarjetaPlanta from '../TarjetaPlanta/TarjetaPlanta'
 
-// Minúsculas y sin tildes: "Maíz" se encuentra escribiendo "maiz".
-const normalizar = (texto) => String(texto ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
-
-function ModalSeleccionPlanta({ onSeleccionar, onCerrar }) {
+function ModalSeleccionPlanta({ onSeleccionar, onCerrar, ubicacion }) {
   const { plantas, cargando, error } = usePlantas()
-  const [busqueda, setBusqueda] = useState('')
-
-  const filtradas = useMemo(() => {
-    const termino = normalizar(busqueda)
-    if (!termino) return plantas
-    return plantas.filter((p) =>
-      [p.nombre, p.nombreCientifico, p.tipo, p.region].some((campo) => normalizar(campo).includes(termino)),
-    )
-  }, [plantas, busqueda])
+  const estadoFiltros = useFiltrosPlantas(plantas, ubicacion)
+  const { visibles, restablecer } = estadoFiltros
 
   useEffect(() => {
     const handler = (e) => {
@@ -26,9 +19,6 @@ function ModalSeleccionPlanta({ onSeleccionar, onCerrar }) {
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
   }, [onCerrar])
-
-  if (cargando) return <p className={styles.estado} role="status">Cargando plantas...</p>
-  if (error) return <p className={styles.estado} role="alert">⚠ {error}</p>
 
   return (
     <div
@@ -57,21 +47,19 @@ function ModalSeleccionPlanta({ onSeleccionar, onCerrar }) {
           Selecciona una Planta
         </h2>
 
-        <input
-          className={styles.buscador}
-          type="search"
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-          placeholder="Buscar por nombre, nombre científico o tipo…"
-          aria-label="Buscar planta"
-          autoFocus
-        />
+        <FiltrosPlantas estado={estadoFiltros} autoFocus />
 
-        {filtradas.length === 0 ? (
-          <p className={styles.estado}>No hay plantas que coincidan con “{busqueda}”.</p>
-        ) : (
+        {cargando && <p className={styles.estado} role="status">Cargando plantas…</p>}
+        {error && <p className={styles.estado} role="alert">{error}</p>}
+        {!cargando && !error && visibles.length === 0 && (
+          <div className={styles.estado}>
+            <p role="status">No se encontraron plantas con esos filtros.</p>
+            <Button onClick={restablecer}>Restablecer filtros</Button>
+          </div>
+        )}
+        {!cargando && !error && visibles.length > 0 && (
           <div className={styles.grid}>
-            {filtradas.map((planta) => (
+            {visibles.map((planta) => (
               <TarjetaPlanta
                 key={planta.id}
                 planta={planta}

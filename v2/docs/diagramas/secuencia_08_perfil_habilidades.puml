@@ -1,0 +1,50 @@
+﻿@startuml secuencia_08_perfil_habilidades
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-008 — Ver Perfil del Jugador y Editar Habilidades
+
+actor "Jugador" as U
+participant "React SPA\n(Gremio.jsx / Perfil)" as FE
+participant "Express API\n(/api/perfil)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+== Consultar perfil ==
+U -> FE : Accede a su perfil
+FE -> BE : GET /api/perfil/:id
+BE -> DB : SELECT usuario_general (puntos, rango, last_seen, descripcion)\nSELECT miembro_gremio (rol)
+DB --> BE : datos del jugador
+BE --> FE : 200 OK {nombre_usuario, puntos,\nrango, rol_gremio, descripcion}
+FE --> U : Muestra tarjeta de perfil con\npuntos, rango y descripción de habilidades
+
+== Editar descripción de habilidades ==
+U -> FE : Clic "Editar descripción"
+FE --> U : Muestra campo de texto editable
+U -> FE : Escribe nueva descripción y guarda
+FE -> BE : PUT /api/perfil/:id/descripcion\n{descripcion: "texto nuevo"}
+BE -> DB : UPDATE usuario_general SET descripcion=?\nWHERE id_usuario=? (verifica sesión)
+DB --> BE : fila actualizada
+BE --> FE : 200 OK
+FE --> U : Muestra descripción actualizada
+
+@enduml
+

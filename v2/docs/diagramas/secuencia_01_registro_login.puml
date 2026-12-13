@@ -1,0 +1,66 @@
+﻿@startuml secuencia_01_registro_login
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-001 — Registro e Inicio de Sesión del Jugador
+
+actor "Jugador" as U
+participant "React SPA\n(Login / Registro)" as FE
+participant "Express API\n(/api/auth)" as BE
+database "PostgreSQL\n(huertos)" as DB
+
+== Registro ==
+U -> FE : Llena formulario\n(nombre_usuario, contraseña ≥8 chars)
+FE -> BE : POST /api/auth/registro\n{nombre_usuario, contrasena}
+BE -> DB : SELECT nombre_usuario → verificar unicidad
+alt nombre duplicado
+  DB --> BE : fila existente
+  BE --> FE : 409 Conflict\n"El nombre de usuario ya está en uso"
+  FE --> U : Mensaje de error sin borrar formulario
+else nombre disponible
+  BE -> DB : INSERT INTO usuario + usuario_general\n(puntos=0, rango=Novato)
+  DB --> BE : id_usuario generado
+  BE --> FE : 201 Created
+  FE --> U : Redirige a /login
+end
+
+== Inicio de Sesión ==
+U -> FE : Ingresa nombre_usuario + contraseña
+FE -> BE : POST /api/auth/login\n{nombre_usuario, contrasena}
+BE -> DB : SELECT usuario + usuario_general/ministerio
+alt credenciales inválidas
+  DB --> BE : sin resultado / bcrypt falla
+  BE --> FE : 401 Unauthorized\n"Usuario o contraseña incorrectos."
+  FE --> U : Mensaje unificado (sin revelar si existe)
+else credenciales válidas
+  BE -> DB : INSERT INTO sesion_usuario (sid, sess, expire)
+  DB --> BE : sesión persistida
+  BE --> FE : 200 OK + Set-Cookie huertos.sid\n(HttpOnly, SameSite=Lax, Secure)
+  alt jugador sin gremio
+    FE --> U : Redirige a /seleccion-gremio
+  else jugador con gremio
+    FE --> U : Redirige a /juego
+  end
+end
+
+@enduml
+

@@ -1,0 +1,61 @@
+﻿@startuml secuencia_02_crear_gremio
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-002 — Creación y Ubicación Real del Gremio
+
+actor "Jugador" as U
+participant "React SPA\n(CrearGremio)" as FE
+participant "Express API\n(/api/gremios)" as BE
+participant "Open-Meteo API\n(/v1/elevation)" as OE
+database "PostgreSQL\n(huertos)" as DB
+
+U -> FE : Abre mapa del Ecuador,\nselecciona pin de ubicación
+FE -> FE : Captura latitud / longitud\ndel punto elegido
+
+U -> FE : Completa formulario\n(nombre, descripción, configuración física)
+FE -> BE : POST /api/gremios\n{nombre, lat, lon, config...}
+
+BE -> DB : Verificar sesión (huertos.sid)
+DB --> BE : usuario_general válido
+
+BE -> OE : GET /v1/elevation?latitude=lat&longitude=lon
+alt API de elevación disponible
+  OE --> BE : {"elevation":[altitud_m]}
+  BE -> BE : altitud_msnm = elevación
+else API no disponible
+  OE --> BE : timeout / error
+  BE -> BE : altitud_msnm = NULL (tolerante a fallos)
+end
+
+BE -> DB : BEGIN TRANSACTION\nINSERT INTO gremio + huerto (altitud_msnm)\ncodigo_invitacion = random 6 dígitos
+DB --> BE : id_gremio, id_huerto generados
+BE -> DB : INSERT INTO miembro_gremio\n(rol = 'Fundador')
+DB --> BE : membresía registrada
+BE -> DB : COMMIT
+DB --> BE : OK
+
+BE --> FE : 201 Created\n{id_gremio, codigo_invitacion}
+FE --> U : Redirige a /juego\nmuestra código de invitación
+
+@enduml
+

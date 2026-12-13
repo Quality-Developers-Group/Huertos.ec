@@ -1,0 +1,129 @@
+﻿@startuml mer_2_huerto_configuracion
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  HeaderBackgroundColor #E2E8F0
+}
+skinparam arrow {
+  Color #334155
+  FontColor #0F172A
+  FontSize 10
+  Thickness 1.2
+}
+skinparam nodesep 40
+skinparam ranksep 40
+
+title Dominio 2 — Huerto y Configuración Física (HU-012, HU-018)
+
+hide methods
+hide circle
+
+entity "gremio" as gremio {
+  id_gremio PK
+  --
+  nombre_gremio
+  puntos_gremio
+}
+
+entity "huerto" as huerto {
+  id_huerto PK
+  --
+  id_gremio FK
+  ubicacion / latitud / longitud
+  area_total
+  altitud_msnm (V2, HU-018)
+}
+
+entity "provincia" as provincia {
+  id_provincia PK
+  --
+  nombre
+  region
+}
+
+entity "tipo_diseño" as diseno {
+  id_diseño PK
+  --
+  nombre
+}
+
+entity "subdiseño_huerto" as subdiseno {
+  id_diseño PK/FK
+  id_subdiseño PK
+  --
+  nombre
+}
+
+entity "cerca_seguridad" as cerca {
+  id_cerca PK
+  --
+  nombre
+}
+
+entity "subcerca_seguridad" as subcerca {
+  id_cerca PK/FK
+  id_subcerca PK
+  --
+  nombre
+}
+
+entity "tipo_suelo" as suelo {
+  id_suelo PK
+  --
+  nombre
+}
+
+entity "tipo_riego" as riego {
+  id_riego PK
+  --
+  nombre
+}
+
+entity "tipo_abono" as abono {
+  id_abono PK
+  --
+  nombre
+}
+
+entity "revision_huerto\n(ficha MSP)" as revision {
+  id_revision PK
+  --
+  id_huerto FK
+  revisado_por FK
+  fecha_visita
+  id_provincia FK
+  area_m2 / parroquia
+  id_diseño / id_subdiseño FK
+  id_cerca / id_subcerca FK
+  id_suelo FK
+  id_riego FK
+  id_abono FK
+  observaciones
+}
+
+note bottom of huerto
+  altitud_msnm se obtiene de
+  Open-Meteo /v1/elevation al
+  crear el gremio (HU-018)
+end note
+
+gremio     ||--||  huerto     : "administra"
+huerto     }|--||  provincia  : "se ubica en"
+huerto     ||--o{  revision   : "historial de visitas"
+diseno     ||--|{  subdiseno  : "subtipo"
+cerca      ||--|{  subcerca   : "subtipo"
+revision   }|--||  suelo
+revision   }|--||  riego
+revision   }|--||  abono
+
+@enduml
+
