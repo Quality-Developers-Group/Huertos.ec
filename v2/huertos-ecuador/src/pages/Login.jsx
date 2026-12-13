@@ -30,6 +30,12 @@ function Login() {
         setMensaje(`¡Bienvenido, ${datos.usuario?.nombre || usuario}!`)
         localStorage.setItem('usuario_actual', JSON.stringify(datos.usuario))
 
+        if (datos.usuario?.rol === 'ministerio') {
+          guardarGremioActivo(null, null)
+          setTimeout(() => navigate('/msp', { replace: true }), 600)
+          return
+        }
+
         const huertoId = datos.usuario?.huertoId
         guardarGremioActivo(datos.gremio, huertoId)
         const destino = huertoId != null ? '/juego' : '/seleccion-gremio'

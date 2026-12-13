@@ -10,6 +10,7 @@ import { taskDetails, availability, assertAvailable, sowingReasons } from './che
 import { synchronizeSections, mappedSection, validatePlanting, gardenLayout } from './sections.js'
 import { areaDeParcela } from './parcelas.js'
 import { plantaDisponibleEnCatalogo } from './catalogoMedicinal.js'
+import { exigirConfirmacionAltitud } from './elevacion.js'
 
 const DAY=86400000
 const PARTS=['hojas','flores','frutos','semillas','raices']
@@ -274,6 +275,8 @@ export async function sow(db,user,garden,body,env) {
   if(!PARTS.includes(body.parteCosecha)) throw httpError(400,'Indica la parte de cosecha.')
   if(body.confirmaciones?.ritualAmanecer!==true) throw httpError(400,'Confirma que realizaste el ritual de siembra al amanecer.')
   const content={cicloId:body.cicloId,plantaId:body.plantaId,parteCosecha:body.parteCosecha,cantidad:body.cantidad,ritualAmanecer:true}
+  const confirmacion = body.confirmaciones.altitud
+  if (confirmacion) content.altitud = confirmacion
   return requestOnce(db,user,garden,body.claveSolicitud,'siembra',content,async()=>{
     const {section,cantidad}=await validatePlanting(db,garden,body.cicloId,body)
     await db.query(`SELECT z.id_zona FROM zonas_huerto z JOIN ciclos_zona c USING(id_zona)
@@ -291,6 +294,7 @@ export async function sow(db,user,garden,body,env) {
     const plant=(await db.query('SELECT * FROM planta WHERE id_planta=$1',[body.plantaId])).rows[0]
     if(!plant) throw httpError(404,'Planta no encontrada.')
     if(!plantaDisponibleEnCatalogo(plant)) throw httpError(409,'Solo puedes sembrar plantas del catálogo medicinal con imágenes de sus fases.')
+    exigirConfirmacionAltitud(env.altitudMsnm, plant, confirmacion)
     const raw=(await db.query(`INSERT INTO huerto_planta(id_huerto,id_planta,fecha_siembra,cantidad,id_estado,observaciones,zona,parcela)
       VALUES($1,$2,$3,$4,1,$5,$6,$7) RETURNING *,fecha_siembra::text AS fecha_exacta`,[garden,body.plantaId,env.ahora,cantidad,JSON.stringify({cosechado:false}),section.zona_mapa,section.parcela_mapa])).rows[0]
     const crop={plantaId:body.plantaId,fechaSiembra:raw.fecha_exacta,cicloId:body.cicloId}
@@ -382,11 +386,11 @@ export async function startDrying(db,user,garden,body,env) {
   return {id,loteId:body.loteId,modalidad:body.modalidad,secadoIniciadoEn:start}
 }
 
-export function workflowHandler(db,runTransaction,operation,{read=false,environment=loadEnvironment}={}) {
+export function workflowHandler(db,runTransaction,operation,{read=false,environment=loadEnvironment,consultarAltitud=false}={}) {
   return async(req,res)=>{
     try {
       const user=requireUser(req),garden=validId(req.params.huertoId,'huerto')
-      const env=await environment(db,user,garden)
+      const env=await environment(db,user,garden,{ consultarAltitud })
       const execute=client=>operation(client,user,garden,req,env)
       const result=read?await execute(db):await runTransaction(execute)
       res.set('Cache-Control','no-store').json(result)

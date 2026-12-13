@@ -4,11 +4,19 @@ async function request(path, method = 'GET', signal, body) {
   const response = await authenticatedFetch(path, { method, signal,
     ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
   const result = await response.json()
-  if (!response.ok) throw new Error(result.error || 'No se pudo actualizar el checklist.')
+  if (!response.ok) {
+    throw Object.assign(new Error(result.error || 'No se pudo actualizar el checklist.'), {
+      advertenciaAltitud: result.advertenciaAltitud,
+    })
+  }
   return result
 }
 
 const gardenPath = huertoId => `/api/recordatorios/huerto/${encodeURIComponent(huertoId)}`
+
+export function guardarSaber(huertoId, codigo, cumplido) {
+  return request(`${gardenPath(huertoId)}/saberes/${encodeURIComponent(codigo)}`, 'PUT', undefined, { cumplido })
+}
 
 export function sincronizarChecklist(huertoId, { signal } = {}) {
   return request(`${gardenPath(huertoId)}/sincronizar`, 'POST', signal)

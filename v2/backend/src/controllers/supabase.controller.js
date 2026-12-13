@@ -10,6 +10,7 @@ import { isValidBirthDate } from '../data/registration.js'
 import { distribucionHuerto, tipoDesdeImagen } from '../data/parcelas.js'
 import { plantaVisibleEnCatalogo, plantResponse } from '../data/catalogoMedicinal.js'
 import { guildRankingHandler } from '../data/guildRanking.js'
+import { registrarAltitudPendiente } from '../data/elevacion.js'
 
 const handle = (operation) => async (req, res) => {
   try { await operation(req, res) } catch (error) { sendError(res, error) }
@@ -141,12 +142,13 @@ export const getHuerto = handle(async (req,res) => {
   const userId=requireUser(req)
   const id=Number(req.params.id)
   await requireMember({query},userId,id)
-  const gardens=await query(`SELECT h.*,g.latitud,g.longitud,g.nombre_gremio,g.area_total,sd.imagen,sd.num_parcelas
+  const gardens=await query(`SELECT h.*,g.latitud,g.longitud,g.altitud_msnm,g.nombre_gremio,g.area_total,sd.imagen,sd.num_parcelas
     FROM huerto h JOIN gremio g USING(id_gremio)
     JOIN subdiseño_huerto sd ON sd.id_diseño=h.id_diseño AND sd.id_subdiseño=h.id_subdiseño
     WHERE h.id_huerto=$1`,[id])
   const h=gardens.rows[0]
   if (!h) throw httpError(404,'Huerto no encontrado.')
+  const altitudMsnm = await registrarAltitudPendiente({ query }, h)
   const crops=await query(`SELECT hp.*,hp.fecha_siembra::text AS fecha_exacta,p.nombre_comun,p.nombre_cientifico,p.ciclo_cultivo,p.fases,p.imagen,p.imagen_muerta
     FROM huerto_planta hp JOIN planta p USING(id_planta)
     WHERE hp.id_huerto=$1 ORDER BY hp.fecha_siembra`,[id])
@@ -154,6 +156,7 @@ export const getHuerto = handle(async (req,res) => {
   res.json({ id:Number(h.id_huerto),gremioId:Number(h.id_gremio),nombre:h.nombre_gremio,
     tipo,
     ubicacion:{lat:Number(h.latitud),lng:Number(h.longitud)},
+    altitudMsnm,
     areaTotal:Number(h.area_total),
     parcelas:distribucionHuerto(h.area_total,tipo,h.num_parcelas),
     cultivos:crops.rows.map(cropResponse) })
