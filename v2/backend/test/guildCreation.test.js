@@ -40,18 +40,30 @@ const input = {
 
 test('crea gremio, membresía Fundador, huerto e invitación para el usuario de sesión', async () => {
   const db = database()
-  const result = await createGuildRecords(db, 42, input)
+  const result = await createGuildRecords(db, 42, { ...input, altitudMsnm: 123 }, async (lat, lng) => {
+    assert.deepEqual([lat, lng], [-1.2, -78.6])
+    return 0
+  })
 
   assert.equal(result.id, 17)
   assert.equal(result.nombre, 'Huerto Nuevo')
   assert.equal(result.descripcion, 'Comunidad de prueba')
   assert.deepEqual(result.huerto, { id: 24 })
+  assert.equal(result.altitudMsnm, 0)
+  assert.equal(db.calls.find((call) => call.sql.startsWith('INSERT INTO gremio')).params[5], 0)
   assert.match(db.calls.find((call) => call.sql.startsWith('INSERT INTO miembro_gremio')).sql, /CURRENT_DATE/)
   assert.deepEqual(
     db.calls.find((call) => call.sql.startsWith('INSERT INTO miembro_gremio')).params,
     [42, 17, 'Fundador'],
   )
   assert.equal(db.calls.filter((call) => call.sql.startsWith('INSERT INTO invitacion_gremio')).length, 2)
+})
+
+test('crea el gremio con altitud pendiente cuando la consulta no obtiene datos', async () => {
+  const db = database()
+  const result = await createGuildRecords(db, 42, input, async () => null)
+  assert.equal(result.altitudMsnm, null)
+  assert.equal(db.calls.find((call) => call.sql.startsWith('INSERT INTO gremio')).params[5], null)
 })
 
 test('no permite crear otro gremio si el usuario ya tiene membresía', async () => {

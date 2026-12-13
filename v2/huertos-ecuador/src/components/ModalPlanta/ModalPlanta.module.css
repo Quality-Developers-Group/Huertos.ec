@@ -142,6 +142,43 @@
 
 .panel > * { margin-block: auto; }
 
+.medicinal {
+  width: 100%;
+  color: #451f3a;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.medicinal p { margin: 0 0 10px; }
+.medicinal h3 { margin: 0 0 6px; font-size: inherit; }
+.medicinal ul { margin: 0 0 12px; padding-left: 22px; }
+.medicinal a { color: inherit; text-decoration: underline; }
+
+.aviso, .precauciones {
+  border: 2px solid #86521f;
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: #f8e6c4;
+}
+
+.aviso { position: sticky; top: 0; }
+
+.precauciones { margin-bottom: 14px; }
+.precauciones :last-child { margin-bottom: 0; }
+
+.cualidad {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+
+.cualidad[data-cualidad="caliente"] { background: #f6d8c9; color: #852914; }
+.cualidad[data-cualidad="fría"], .cualidad[data-cualidad="fresca"] { background: #dcebe1; color: #22533d; }
+
+.fuente { padding-top: 8px; }
+
 .vacio {
   color: #451f3aaf;
   text-align: center;
@@ -266,7 +303,8 @@
 .textos li::before { content: '- '; }
 
 @media (max-width: 640px) {
-  .pestanas { padding-left: 10px; }
+  .pestanas { gap: 3px; padding-left: 4px; }
+  .pestana { min-width: 0; padding-inline: 6px; font-size: 10px; }
   .contenido { padding: 18px 16px 20px; }
   .fases { flex-wrap: wrap; row-gap: 18px; }
   .fase { flex: 0 0 40%; }

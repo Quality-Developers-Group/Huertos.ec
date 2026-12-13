@@ -31,6 +31,7 @@ function Login() {
         localStorage.setItem('usuario_actual', JSON.stringify(datos.usuario))
 
         if (datos.usuario?.rol === 'ministerio') {
+          guardarGremioActivo(null, null)
           setTimeout(() => navigate('/msp', { replace: true }), 600)
           return
         }

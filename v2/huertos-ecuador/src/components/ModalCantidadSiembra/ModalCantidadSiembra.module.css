@@ -10,3 +10,5 @@
 .modal label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
 .modal input[type=checkbox] { width: 20px; height: 20px; }
 .modal select { max-width: 100%; padding: 8px; font: inherit; }
+.advertencia { padding: 9px; border: 2px solid #9b5d21; border-radius: 4px; background: #f8e6c4; line-height: 1.5; }
+.alternativa { min-height: 42px; border: 2px solid #87613d; border-radius: 5px; background: #fff9e8; color: inherit; font: inherit; cursor: pointer; }

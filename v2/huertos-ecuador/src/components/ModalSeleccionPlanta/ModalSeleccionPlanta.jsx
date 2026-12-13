@@ -6,9 +6,9 @@ import Button from '../Button/Button'
 import styles from './ModalSeleccionPlanta.module.css'
 import TarjetaPlanta from '../TarjetaPlanta/TarjetaPlanta'
 
-function ModalSeleccionPlanta({ onSeleccionar, onCerrar, ubicacion }) {
+function ModalSeleccionPlanta({ onSeleccionar, onCerrar, ubicacion, altitudMsnm }) {
   const { plantas, cargando, error } = usePlantas()
-  const estadoFiltros = useFiltrosPlantas(plantas, ubicacion)
+  const estadoFiltros = useFiltrosPlantas(plantas, ubicacion, altitudMsnm)
   const { visibles, restablecer } = estadoFiltros
 
   useEffect(() => {

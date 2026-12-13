@@ -48,6 +48,7 @@ test('login: abre la sesión y devuelve el huerto, el rango y los datos reales d
   assert.equal(res.body.usuario.gremioId, 10)
   assert.equal(res.body.usuario.huertoId, 42, 'el huerto no es el id del gremio')
   assert.equal(res.body.usuario.rango, 'Oficial')
+  assert.equal(res.body.usuario.rolGremio, 'Miembro')
   assert.deepEqual(res.body.gremio, {
     id: 10, nombre: 'Huachi', areaTotal: 1800, puntos: 420,
     ubicacion: { lat: -1.25, lng: -78.62 }, direccion: 'Lat: -1.25, Lng: -78.62',

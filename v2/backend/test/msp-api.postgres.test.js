@@ -10,6 +10,7 @@ import pg from 'pg'
 import { createLogin } from '../src/controllers/auth.controller.js'
 import { sessionMiddleware } from '../src/config/sessions.js'
 import { createMspRouter } from '../src/routes/msp.routes.js'
+import { createRecordatoriosRouter } from '../src/routes/recordatorios.routes.js'
 import { createMinistryAccount } from '../src/data/msp.js'
 import { requireUser, sendError } from '../src/data/postgres.js'
 
@@ -45,7 +46,7 @@ const BASE = `CREATE SCHEMA huertos;
   CREATE TABLE "subdiseño_huerto"("id_diseño" bigint, "id_subdiseño" bigint, PRIMARY KEY("id_diseño","id_subdiseño"));
   CREATE TABLE subcerca_seguridad(id_cerca bigint, id_subcerca bigint, PRIMARY KEY(id_cerca,id_subcerca));`
 
-test('PostgreSQL HU-011: solo el supervisor MSP consulta gremios, sin poder jugar y quedando auditado', { skip: !url }, async () => {
+test('PostgreSQL HU-011 y HU-019: el MSP consulta, los miembros registran saberes y queda trazabilidad', { skip: !url }, async () => {
   const target = new URL(url)
   assert.ok(['localhost', '127.0.0.1'].includes(target.hostname))
   assert.equal(target.pathname, '/gr2_checklist_test')
@@ -56,6 +57,7 @@ test('PostgreSQL HU-011: solo el supervisor MSP consulta gremios, sin poder juga
   let server
   try {
     await pool.query(BASE)
+    const saberesSql = await readFile(new URL('../database/migrations/20261212_014_saberes_ancestrales.sql', import.meta.url), 'utf8')
     for (const file of ['20261209_009_perfil_ministerio.sql', '20261209_010_ficha_auditoria_ministerio.sql']) {
       await pool.query(await readFile(new URL(`../database/migrations/${file}`, import.meta.url), 'utf8'))
     }
@@ -63,7 +65,7 @@ test('PostgreSQL HU-011: solo el supervisor MSP consulta gremios, sin poder juga
       ['Ana', 'Paz', await bcrypt.hash('clave-jugador', 4)])).rows[0].id_usuario
     await pool.query(`INSERT INTO usuario_general(id_usuario,nombre_usuario,puntos,rango,last_seen) VALUES($1,'ana',60,'Aprendiz',now())`, [jugador])
     await pool.query(`INSERT INTO gremio VALUES(10,'Huachi',1800,60,-1.25,-78.62);
-      INSERT INTO huerto VALUES(42,10);
+      INSERT INTO huerto VALUES(42,10),(43,10),(55,NULL);
       INSERT INTO planta VALUES(9,'Menta');
       INSERT INTO huerto_planta VALUES(42,9,'2026-12-01T10:00Z',3);
       INSERT INTO actividades VALUES('riego','Regar');`)
@@ -78,6 +80,21 @@ test('PostgreSQL HU-011: solo el supervisor MSP consulta gremios, sin poder juga
     try { supervisor = await createMinistryAccount(client, alta) } finally { client.release() }
 
     const db = { query: (text, params) => pool.query(text, params) }
+    const runTransaction = async (operation) => {
+      const client = await pool.connect()
+      try {
+        await client.query('BEGIN')
+        const result = await operation(client)
+        await client.query('COMMIT')
+        return result
+      } catch (error) {
+        await client.query('ROLLBACK')
+        throw error
+      } finally {
+        client.release()
+      }
+    }
+    await pool.query(saberesSql)
     const app = express()
     app.use(express.json())
     app.use(sessionMiddleware(new session.MemoryStore()))
@@ -86,6 +103,7 @@ test('PostgreSQL HU-011: solo el supervisor MSP consulta gremios, sin poder juga
       try { res.json({ id: requireUser(req) }) } catch (error) { sendError(res, error) }
     })
     app.use('/api/msp', createMspRouter({ db }))
+    app.use('/api/recordatorios', createRecordatoriosRouter(db, runTransaction))
     server = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)) })
     const base = `http://127.0.0.1:${server.address().port}`
 
@@ -127,9 +145,50 @@ test('PostgreSQL HU-011: solo el supervisor MSP consulta gremios, sin poder juga
     const auditoria = (await pool.query('SELECT accion, id_gremio FROM auditoria_ministerio ORDER BY id_auditoria')).rows
     assert.deepEqual(auditoria, [{ accion: 'consultar_gremios', id_gremio: null }, { accion: 'consultar_gremio', id_gremio: '10' }])
 
+    const ruta = '/api/recordatorios/huerto/42/saberes'
+    const rutaMsp = '/api/msp/gremios/10/saberes'
+    const marcar = (cumplido, cookie = player.cookie, codigo = 'prep_luna_oscura', rutaDestino = ruta) =>
+      fetch(`${base}${rutaDestino}/${codigo}`, {
+        method: 'PUT',
+        headers: { cookie, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cumplido, actualizadoPor: 'usuario-falso' }),
+      })
+    assert.equal((await pedir(ruta)).status, 401)
+    assert.equal((await pedir('/api/recordatorios/huerto/55/saberes', player.cookie)).status, 403)
+    assert.equal((await pedir(rutaMsp, player.cookie)).status, 403)
+    assert.equal((await marcar(true, '')).status, 401)
+    assert.equal((await marcar(true, player.cookie, 'prep_luna_oscura', '/api/recordatorios/huerto/55/saberes')).status, 403)
+    assert.equal((await marcar(true, msp.cookie)).status, 403)
+    assert.equal((await marcar('true')).status, 400)
+    assert.equal((await marcar(true, player.cookie, 'desconocido')).status, 404)
+    const inicial = await (await pedir(ruta, player.cookie)).json()
+    assert.equal(inicial.total, 10)
+    assert.equal(inicial.porcentaje, 0)
+    assert.deepEqual(inicial.items.map((item) => item.codigo), [
+      'prep_luna_oscura', 'siembra_luna_horarios', 'ritual_siembra', 'asociacion_sin_fumigacion',
+      'senaletica_intercultural', 'riego_respetuoso', 'cosecha_lunar_rocio', 'limpieza_sin_lavar',
+      'secado_sombra', 'etiquetado_caducidad',
+    ])
+    const guardado = await (await marcar(true)).json()
+    assert.equal(guardado.porcentaje, 10)
+    assert.equal(guardado.items[0].actualizadoPor, 'ana')
+    assert.ok(Number.isFinite(Date.parse(guardado.items[0].actualizadoEn)))
+    await pool.query(saberesSql)
+    assert.deepEqual(await (await marcar(true)).json(), guardado, 'repetir la marca conserva su autor y fecha')
+    assert.deepEqual(await (await pedir(ruta, player.cookie)).json(), guardado)
+    const lectura = await (await pedir(rutaMsp, msp.cookie)).json()
+    assert.deepEqual(lectura, [{ id: '42', ...guardado }, { id: '43', ...inicial }])
+    assert.equal((await pedir(rutaMsp, msp.cookie, 'PUT')).status, 404)
+    assert.equal((await pool.query("SELECT count(*)::int AS total FROM auditoria_ministerio WHERE accion='consultar_saberes'")).rows[0].total, 1)
+    const desmarcado = await (await marcar(false)).json()
+    assert.equal(desmarcado.porcentaje, 0)
+    assert.equal(desmarcado.items[0].actualizadoPor, 'ana')
+    assert.equal((await pool.query('SELECT puntos FROM usuario_general WHERE id_usuario=$1', [jugador])).rows[0].puntos, 60)
+
     // Desactivar la cuenta corta el acceso aunque la sesión siga abierta.
     await pool.query('UPDATE usuario_ministerio SET activo=false WHERE id_usuario=$1', [supervisor])
     assert.equal((await pedir('/api/msp/gremios', msp.cookie)).status, 403)
+    assert.equal((await pedir(rutaMsp, msp.cookie)).status, 403)
     assert.equal((await entrar('supervisor', 'clave-ministerio')).status, 401)
   } finally {
     if (server) {

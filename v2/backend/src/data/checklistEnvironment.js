@@ -1,5 +1,6 @@
 import { SearchMoonQuarter, NextMoonQuarter } from 'astronomy-engine'
 import { requireMember } from './postgres.js'
+import { registrarAltitudPendiente } from './elevacion.js'
 
 const DAY = 86400000
 export function ignoreTemporalRestrictions(env={}) {
@@ -82,14 +83,14 @@ export function sunny(env) {
     && Math.abs(new Date(env.ahora) - new Date(env.clima.observadaEn)) <= 30 * 60000
 }
 
-export async function loadEnvironment(db, user, garden) {
+export async function loadEnvironment(db, user, garden, { consultarAltitud = false } = {}) {
   await requireMember(db,user,garden)
-  const row = (await db.query(`SELECT g.latitud,g.longitud,c.zona_horaria FROM huerto h
+  const row = (await db.query(`SELECT g.latitud,g.longitud,c.zona_horaria${consultarAltitud ? ',g.id_gremio,g.altitud_msnm' : ''} FROM huerto h
     JOIN gremio g USING(id_gremio) LEFT JOIN checklist_configuracion c USING(id_huerto) WHERE h.id_huerto=$1`, [garden])).rows[0]
-  let clima = null
-  if(!ignoreTemporalRestrictions()) {
-    try { clima = await weatherAt(Number(row.latitud),Number(row.longitud)) } catch { /* No se inventa clima soleado. */ }
-  }
+  const [clima, altitudMsnm] = await Promise.all([
+    ignoreTemporalRestrictions() ? null : weatherAt(Number(row.latitud),Number(row.longitud)).catch(() => null),
+    consultarAltitud ? registrarAltitudPendiente(db, row) : null,
+  ])
   const zone = row.zona_horaria || clima?.zonaHoraria || null
-  return { ahora: new Date(), zonaHoraria: zone, clima, amanecer: clima?.amanecer || null }
+  return { ahora: new Date(), zonaHoraria: zone, clima, amanecer: clima?.amanecer || null, altitudMsnm }
 }
