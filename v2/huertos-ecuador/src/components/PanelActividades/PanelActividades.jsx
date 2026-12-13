@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { cultivosDelChecklist } from '../../data/cultivosChecklist'
+import { SaberesHuerto } from '../SaberesAncestrales/SaberesAncestrales'
 import styles from './PanelActividades.module.css'
 
 const TEXTOS={ritualAmanecer:'Realicé el ritual al amanecer',cultivoListo:'El cultivo está listo',rocioSeco:'El rocío está seco',
@@ -49,7 +50,7 @@ function Tarea({tarea,checklist,ejecutar,ocupado,nombreCultivo,onCosechar}) {
   </article>
 }
 
-export default function PanelActividades({checklist,ejecutar,conClave,ocupado,seleccionInicial,onCerrar,error,mensaje,cultivosVista=[],vistaInicial='recordatorios',onRegar,onCosechar}) {
+export default function PanelActividades({checklist,huertoId,ejecutar,conClave,ocupado,seleccionInicial,onCerrar,error,mensaje,cultivosVista=[],vistaInicial='recordatorios',onRegar,onCosechar}) {
   const [vista,setVista]=useState(vistaInicial)
   const [seccionId,setSeccionId]=useState(seleccionInicial||'')
   const [actividad,setActividad]=useState('riego')
@@ -81,12 +82,14 @@ export default function PanelActividades({checklist,ejecutar,conClave,ocupado,se
     <h2 id="actividades-titulo">Actividades y recordatorios</h2>
     {checklist.panel?.contexto?.ignorarRestriccionesTemporales&&<p role="status" className={styles.modoPrueba}>Modo de prueba: se omiten las ventanas de fechas, fases lunares, clima y plazos. Por eso se adelantan avisos y actividades. Siguen vigentes los requisitos del cultivo, la sección y las confirmaciones.</p>}
     {error&&<p role="alert">{error}</p>}{mensaje&&<p role="status">{mensaje}</p>}
-    {checklist.error&&<p role="alert">{checklist.error}<button onClick={checklist.recargar}>Reintentar consulta</button></p>}
-    {checklist.cargando&&<p role="status">Actualizando actividades…</p>}
+    {vista!=='saberes'&&checklist.error&&<p role="alert">{checklist.error}<button onClick={checklist.recargar}>Reintentar consulta</button></p>}
+    {vista!=='saberes'&&checklist.cargando&&<p role="status">Actualizando actividades…</p>}
     <nav className={styles.acciones} aria-label="Vista de actividades">
       <button aria-pressed={vista==='recordatorios'} onClick={()=>setVista('recordatorios')}>Recordatorios</button>
       <button aria-pressed={vista==='tareas'} onClick={()=>setVista('tareas')}>Actividades</button>
+      {huertoId&&<button aria-pressed={vista==='saberes'} onClick={()=>setVista('saberes')}>Saberes ancestrales</button>}
     </nav>
+    {vista==='saberes' ? <SaberesHuerto key={huertoId} huertoId={huertoId} /> : <>
     <label>Sección del huerto<select value={seccionId} onChange={e=>setSeccionId(e.target.value)} disabled={ocupado}>
       <option value="">Todas las secciones</option>{sections.map(s=><option key={s.id} value={s.id}>{s.nombre} · {ocupadas.has(s.id)?'con plantas':'vacía'}</option>)}</select></label>
     {vista==='recordatorios'?<>
@@ -119,6 +122,7 @@ export default function PanelActividades({checklist,ejecutar,conClave,ocupado,se
       nombreCultivo={nombres[`${t.cultivo?.plantaId}:${t.cultivo?.fechaSiembra}`]}
       onCosechar={()=>onCosechar?.(t)}/>)}
     <h3>Lotes de cosecha</h3>{checklist.panel?.lotes?.map(l=><Lote key={l.id} lote={l} checklist={checklist} ejecutar={ejecutar} ocupado={ocupado}/>)}
+    </>}
     </>}
   </section></div>
 }

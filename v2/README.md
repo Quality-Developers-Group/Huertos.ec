@@ -113,12 +113,26 @@ Se ejecutan desde `backend`. Los scripts con `--apply` trabajan en una transacci
 | `node scripts/migrate-recurring-fertilizer.js [--apply]` | Migración 005: abono recurrente |
 | `node scripts/migrate-medicinal-catalog.js [--apply]` | Migración 006: catálogo medicinal |
 
+### Saberes ancestrales (HU-019)
+
+Ejecuta [la migración 014](backend/database/migrations/20261212_014_saberes_ancestrales.sql) en el SQL Editor de Supabase antes de desplegar el backend. Crea el catálogo de diez prácticas y el registro de cumplimiento por huerto. La migración se puede volver a ejecutar y conserva el progreso.
+
+En el juego, abre **Recordatorios → Saberes ancestrales**. Cada miembro puede marcar o desmarcar una práctica y consultar el avance, el usuario y la fecha del último cambio. Las marcas son independientes de los puntos de las actividades del juego. El personal del MSP puede consultar el avance desde el detalle del gremio, después de aplicar las migraciones 009 y 010 de su perfil.
+
+El checklist parte del JSON del MSP curado en [#49](https://github.com/Quality-Developers-Group/Huertos.ec/issues/49). En la app también se enlaza el [contraste de fuentes de región y altitud](https://github.com/Quality-Developers-Group/Huertos.ec/blob/main/v2/docs/fuentes_geografia_plantas_msp.md) para consultar los datos completados del catálogo.
+
 La migración 001 (`checklist_baseline`) ya está aplicada en la base compartida: no volver a ejecutarla allí. En la base compartida ya están aplicadas de la 001 a la 006.
 
 Aplica `backend/database/migrations/20261209_008_rango_jugador.sql` en la base de V2 antes de desplegar el backend que consulta el rango. El rango del jugador se calcula en PostgreSQL a partir de sus puntos y se actualiza con cada recompensa.
 
 La migración `backend/database/migrations/20261212_013_roles_gremio.sql` separa la membresía del rango. El creador es **Fundador** y quienes ingresan por invitación son **Miembro**. Los miembros con rango **Oficial** o **Maestro** pueden editar la descripción y los anuncios de su gremio. Despliega el backend que guarda **Miembro** al unirse antes de aplicar la restricción SQL. Si la migración indica que un gremio tiene un fundador ambiguo o ausente, confirma el creador y corrige el registro de membresía antes de repetirla.
 La migración `007` agrega `uso_medicinal` y `catalogo_referencia` a `huertos.planta`. Desde `v2/backend`, genera la carga privada con `node scripts/generar-carga-msp.js <ruta-al-json> <ruta-al-sql>` y ejecuta el SQL completo en Supabase. El archivo generado incluye la migración y la carga en una transacción. Conserva el JSON y el SQL generado fuera del repositorio.
+
+### Altitud al sembrar (HU-018)
+
+Ejecuta [la migración 016](backend/database/migrations/20261212_016_altitud_gremio.sql) en el SQL Editor de Supabase antes de desplegar el backend. Agrega `huertos.gremio.altitud_msnm` como dato opcional y reutiliza las cotas de `huertos.planta` cargadas en el #52. Desde `v2/backend`, `node scripts/completar-altitud-gremios.js` cuenta los gremios pendientes y `node scripts/completar-altitud-gremios.js --apply` completa los que tienen coordenadas válidas.
+
+El juego muestra la cota en la información del huerto. Si el valor está fuera del rango registrado de una planta, la primera confirmación muestra las cotas y ofrece **Elegir otra planta** o **Sembrar de todas formas**. Los extremos cuentan como compatibles. Si la elevación está pendiente, la app vuelve a consultarla al abrir el huerto o al intentar sembrar. Una falla del proveedor permite continuar con la creación o la siembra. El dato procede del modelo Copernicus DEM GLO-90 a través de la API de elevación de Open-Meteo. [API de elevación](https://open-meteo.com/en/docs/elevation-api) · [Copernicus DEM](https://doi.org/10.5270/ESA-c5d3d65).
 
 La carga incorpora las ubicaciones contrastadas en el [documento de fuentes](docs/fuentes_geografia_plantas_msp.md). Completa región y altitud vacías en fichas de consulta que ya existan y conserva los datos de las plantas habilitadas para siembra.
 
