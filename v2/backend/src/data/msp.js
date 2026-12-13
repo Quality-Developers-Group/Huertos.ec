@@ -20,9 +20,9 @@ export const requireMinistry = (db) => async (req, res, next) => {
   }
 }
 
-export async function recordAudit(db, usuarioId, accion, gremioId = null) {
-  await db.query('INSERT INTO auditoria_ministerio(id_usuario,accion,id_gremio) VALUES($1,$2,$3)',
-    [usuarioId, accion, gremioId])
+export async function recordAudit(db, usuarioId, accion, gremioId = null, { huertoId = null, detalle = {} } = {}) {
+  await db.query('INSERT INTO auditoria_ministerio(id_usuario,accion,id_gremio,id_huerto,detalle) VALUES($1,$2,$3,$4,$5)',
+    [usuarioId, accion, gremioId, huertoId, JSON.stringify(detalle)])
 }
 
 export async function readGuildDetail(db, gremioId) {
@@ -44,7 +44,8 @@ export async function readGuildDetail(db, gremioId) {
     LEFT JOIN usuario_general ug ON ug.id_usuario=t.completada_por
     WHERE h.id_gremio=$1 AND t.completada_en IS NOT NULL
     ORDER BY t.completada_en DESC LIMIT 50`, [gremioId])
-  return { ...guild, miembros: miembros.rows, cultivos: cultivos.rows, actividades: actividades.rows }
+  const huerto = (await db.query('SELECT id_huerto::text AS id FROM huerto WHERE id_gremio=$1 ORDER BY id_huerto LIMIT 1', [gremioId])).rows[0]
+  return { ...guild, huertoId: huerto?.id || null, miembros: miembros.rows, cultivos: cultivos.rows, actividades: actividades.rows }
 }
 
 // Alta administrativa: no existe ninguna ruta HTTP que cree cuentas del Ministerio.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button/Button'
+import FichaHuerto from '../components/FichaHuerto/FichaHuerto'
 import { clearSession, goToLogin } from '../authSession'
 import styles from './css/Ministerio.module.css'
 
@@ -87,6 +88,8 @@ function Ministerio() {
                   <h2>{gremio.nombre}</h2>
                   <p>{gremio.puntos} puntos · {Number(gremio.areaTotal)} m² · Lat {gremio.latitud}, Lng {gremio.longitud}</p>
                 </section>
+
+                {gremio.huertoId && <FichaHuerto huertoId={gremio.huertoId} />}
 
                 <section className={styles.bloque}>
                   <h3>Miembros</h3>

@@ -1,0 +1,29 @@
+.bloque {
+  margin-top: 16px;
+  padding: 16px;
+  border: 2px solid var(--borde-campo);
+  border-radius: 8px;
+  background: var(--crema);
+  font-family: 'Nunito', sans-serif;
+}
+.bloque h3 { margin-top: 0; }
+.resumen { margin: 0 0 12px; }
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.campo label { font-weight: 700; }
+.campo input, .campo select, .campo textarea {
+  padding: 8px;
+  border: 2px solid var(--borde-campo);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: inherit;
+}
+.conError input, .conError select, .conError textarea { border-color: #a32d2d; }
+.errorTexto { color: #a32d2d; font-size: 0.9rem; font-weight: 700; }
+.mensaje { min-height: 1.4em; font-weight: 700; }
