@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button/Button'
 import FichaHuerto from '../components/FichaHuerto/FichaHuerto'
+import { SaberesMinisterio } from '../components/SaberesAncestrales/SaberesAncestrales'
 import { clearSession, goToLogin } from '../authSession'
 import styles from './css/Ministerio.module.css'
 
@@ -119,6 +120,10 @@ function Ministerio() {
                     </ul>
                   )}
                 </section>
+
+                <div className={styles.bloque}>
+                  <SaberesMinisterio key={gremio.id} gremioId={gremio.id} />
+                </div>
 
                 <section className={styles.bloque}>
                   <h3>Actividades realizadas</h3>

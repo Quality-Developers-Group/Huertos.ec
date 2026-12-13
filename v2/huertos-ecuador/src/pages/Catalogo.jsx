@@ -12,7 +12,7 @@ import styles from './css/Catalogo.module.css'
 function Catalogo() {
   const { plantas, cargando, error } = usePlantas({ incluirReferencias: true })
   const { huerto } = useHuerto()
-  const estadoFiltros = useFiltrosPlantas(plantas, huerto?.ubicacion)
+  const estadoFiltros = useFiltrosPlantas(plantas, huerto?.ubicacion, huerto?.altitudMsnm)
   const { visibles, restablecer } = estadoFiltros
   const [plantaAbierta, setPlantaAbierta] = useState(null)
   const tipos = useMemo(() => [...new Set(plantas.map((planta) => planta.tipo))].sort(), [plantas])

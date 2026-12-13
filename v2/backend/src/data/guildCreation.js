@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto'
 import { guildDescription } from './guildProfile.js'
 import { httpError } from './postgres.js'
+import { consultarElevacion } from './elevacion.js'
 
 async function invitation(db, guildId, userId) {
   for (let attempt = 0; attempt < 10; attempt += 1) {
@@ -12,7 +13,7 @@ async function invitation(db, guildId, userId) {
   throw httpError(503, 'No se pudo generar el código. Inténtalo de nuevo.')
 }
 
-export async function createGuildRecords(db, userId, input) {
+export async function createGuildRecords(db, userId, input, obtenerAltitud = consultarElevacion) {
   const { nombre, area, lat, lng } = input || {}
   const descripcion = guildDescription(input?.descripcion, true)
   if (typeof nombre !== 'string' || !nombre.trim() || nombre.trim().length > 150
@@ -44,9 +45,10 @@ export async function createGuildRecords(db, userId, input) {
     catalog[key] = selected.rows[0][key]
   }
 
-  const { rows: guildRows } = await db.query(`INSERT INTO gremio(nombre_gremio,area_total,latitud,longitud,descripcion,anuncios)
-    VALUES($1,$2,$3,$4,$5,'') RETURNING id_gremio`,
-  [nombre.trim(), Number(area), Number(lat), Number(lng), descripcion])
+  const altitudMsnm = await obtenerAltitud(Number(lat), Number(lng))
+  const { rows: guildRows } = await db.query(`INSERT INTO gremio(nombre_gremio,area_total,latitud,longitud,descripcion,anuncios,altitud_msnm)
+    VALUES($1,$2,$3,$4,$5,'',$6) RETURNING id_gremio`,
+  [nombre.trim(), Number(area), Number(lat), Number(lng), descripcion, altitudMsnm])
   const guildId = guildRows[0].id_gremio
 
   await db.query(`INSERT INTO miembro_gremio(id_usuario,id_gremio,fecha_ingreso,rol)
@@ -64,6 +66,7 @@ export async function createGuildRecords(db, userId, input) {
     anuncios: '',
     areaTotal: Number(area),
     ubicacion: { lat: Number(lat), lng: Number(lng) },
+    altitudMsnm,
     huerto: { id: Number(gardenRows[0].id) },
   }
 }

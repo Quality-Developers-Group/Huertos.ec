@@ -11,10 +11,10 @@ export function requireUser(req) {
   return req.session.usuarioId
 }
 
-export async function requireMember(db, usuarioId, huertoId) {
+export async function requireMember(db, usuarioId, huertoId, { bloquear = false } = {}) {
   const { rows } = await db.query(`SELECT h.id_huerto, h.id_gremio FROM huerto h
     JOIN miembro_gremio m ON m.id_gremio=h.id_gremio AND m.id_usuario=$1
-    WHERE h.id_huerto=$2`, [usuarioId, huertoId])
+    WHERE h.id_huerto=$2${bloquear ? ' FOR SHARE OF m' : ''}`, [usuarioId, huertoId])
   if (!rows.length) throw httpError(403, 'No perteneces al gremio de este huerto.')
   return rows[0]
 }
@@ -55,5 +55,8 @@ export function cropResponse(row) {
 
 export function sendError(res, error) {
   console.error('[PostgreSQL]', error.code || error.status || error.stack || 'ERROR')
-  return res.status(error.status || 503).json({ error: error.status ? error.message : 'No se pudo guardar o consultar la base de datos.' })
+  return res.status(error.status || 503).json({
+    error: error.status ? error.message : 'No se pudo guardar o consultar la base de datos.',
+    ...(error.advertenciaAltitud && { advertenciaAltitud: error.advertenciaAltitud }),
+  })
 }
