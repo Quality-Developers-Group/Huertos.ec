@@ -440,6 +440,49 @@ test('008: recalcula el rango de jugadores existentes y respeta todos los umbral
   }
 })
 
+test('013: conserva el fundador, normaliza roles y exige identificar al creador', { skip: !url }, async () => {
+  const target = new URL(url)
+  assert.ok(['localhost', '127.0.0.1'].includes(target.hostname))
+  assert.equal(target.pathname, '/gr2_checklist_test')
+  const db = new pg.Client({ connectionString: url })
+  await db.connect()
+  try {
+    await db.query(`BEGIN; CREATE SCHEMA huertos;
+      CREATE TABLE huertos.miembro_gremio(
+        id_usuario bigint, id_gremio bigint, rol text NOT NULL DEFAULT 'Aprendiz',
+        modified_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (id_usuario, id_gremio)
+      );
+      INSERT INTO huertos.miembro_gremio VALUES
+        (1, 10, 'Líder de Gremio'), (2, 10, 'Maestro'), (3, 11, 'Oficial');`)
+    const migration = (await readFile(
+      new URL('../database/migrations/20261212_013_roles_gremio.sql', import.meta.url), 'utf8'
+    )).replace(/^BEGIN;\s*/u, '').replace(/\bCOMMIT;\s*$/u, '')
+
+    async function rechazar(sql, error) {
+      await db.query('SAVEPOINT roles_invalidos')
+      await assert.rejects(db.query(sql), error)
+      await db.query('ROLLBACK TO SAVEPOINT roles_invalidos')
+      await db.query('RELEASE SAVEPOINT roles_invalidos')
+    }
+
+    const roles = async () => (await db.query('SELECT rol FROM huertos.miembro_gremio ORDER BY id_usuario')).rows.map(r => r.rol)
+    await rechazar(migration, /Confirma quién fundó cada gremio/)
+    assert.deepEqual(await roles(), ['Líder de Gremio', 'Maestro', 'Oficial'])
+
+    await db.query("UPDATE huertos.miembro_gremio SET rol='Fundador' WHERE id_usuario=3 AND id_gremio=11")
+    await db.query(migration)
+    await db.query(migration)
+    const nuevo = await db.query('INSERT INTO huertos.miembro_gremio (id_usuario,id_gremio) VALUES (4,10) RETURNING rol')
+    assert.equal(nuevo.rows[0].rol, 'Miembro')
+    await rechazar("INSERT INTO huertos.miembro_gremio (id_usuario,id_gremio,rol) VALUES (5,10,'Fundador')", { code: '23505' })
+    await rechazar("UPDATE huertos.miembro_gremio SET rol='Oficial' WHERE id_usuario=4 AND id_gremio=10", { code: '23514' })
+    assert.deepEqual(await roles(), ['Fundador', 'Miembro', 'Fundador', 'Miembro'])
+  } finally {
+    await db.query('ROLLBACK')
+    await db.end()
+  }
+})
+
 test('HTTP: zona → maleza → preparación → siembra → señalética/abono → cosecha → secado', {skip:!url},async()=>{
   const target=new URL(url)
   assert.ok(['localhost','127.0.0.1'].includes(target.hostname));assert.equal(target.pathname,'/gr2_checklist_test')

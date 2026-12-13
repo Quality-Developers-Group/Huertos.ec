@@ -5,6 +5,29 @@ import { altitudEnMetros } from './elevacion.js'
 
 const AVISO_MSP = 'Información orientativa sobre usos tradicionales. No sustituye la valoración ni la prescripción de un profesional de la salud.'
 
+const precaucionesPorEspecie = new Map([
+  ['bixa orellana', {
+    texto: 'Un sangrado abundante después del parto requiere atención médica urgente.',
+    fuente: 'OMS · Hemorragia posparto',
+    url: 'https://www.who.int/publications/i/item/9789240115637/',
+  }],
+  ['matricaria chamomilla', {
+    texto: 'Puede causar reacciones alérgicas. Se han notificado interacciones con warfarina.',
+    fuente: 'NCCIH · Manzanilla',
+    url: 'https://www.nccih.nih.gov/health/chamomile',
+  }],
+  ['manihot esculenta', {
+    texto: 'La yuca contiene compuestos que pueden liberar cianuro. Evita ingerir jugo de hojas crudas.',
+    fuente: 'OMS · Cianuro en alimentos',
+    url: 'https://www.who.int/docs/default-source/wash-documents/wash-chemicals/cyanide-background-document.pdf#page=12',
+  }],
+  ['annona cherimola', {
+    texto: 'Evita el contacto de las semillas y sus extractos con los ojos. Se han documentado lesiones corneales.',
+    fuente: 'Revista Peruana de Medicina Experimental y Salud Pública',
+    url: 'https://paperity.org/p/190922888/ulceras-corneales-producidas-por-el-macerado-de-semillas-de-chirimoya-annona-cherimola',
+  }],
+])
+
 const texto = (valor) => typeof valor === 'string' && valor.trim() ? valor.trim() : null
 const lista = (valor) => Array.isArray(valor) ? valor.map(texto).filter(Boolean) : []
 
@@ -13,10 +36,11 @@ function usoMedicinalResponse(planta) {
   const fuente = texto(uso?.fuente)
   if (!fuente) return null
 
-  const clave = [planta.nombre_comun, planta.nombre_cientifico]
-    .map(valor => texto(valor)?.toLowerCase())
-    .join('|')
+  const nombre = texto(planta.nombre_comun)?.toLowerCase()
+  const especie = texto(planta.nombre_cientifico)?.toLowerCase()
+  const clave = `${nombre}|${especie}`
   const preparacion = preparacionesMsp[clave]
+  const precaucion = precaucionesPorEspecie.get(especie)
 
   return {
     usos: lista(uso.usos),
@@ -24,6 +48,7 @@ function usoMedicinalResponse(planta) {
     partesUsadas: preparacion?.partes ?? [],
     formasPreparacion: preparacion?.formas ?? [],
     contraindicaciones: lista(uso.contraindicaciones),
+    precaucionesVerificadas: precaucion ? [precaucion] : [],
     cualidadAndina: texto(uso.cualidadAndina),
     fuente,
     aviso: texto(uso.aviso) ?? AVISO_MSP,

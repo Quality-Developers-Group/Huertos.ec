@@ -1,0 +1,54 @@
+﻿@startuml secuencia_06_clima_luna
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI, Inter, Arial, sans-serif"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1
+skinparam LifeLineBorderColor #94A3B8
+skinparam LifeLineBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #64748B
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #334155
+skinparam ActorBackgroundColor #F1F5F9
+skinparam ActorFontColor #0F172A
+skinparam NoteBackgroundColor #F8FAFC
+skinparam NoteBorderColor #CBD5E1
+skinparam NoteFontColor #475569
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title HU-006 — Consulta del Clima Actual y Fase Lunar
+
+actor "Jugador" as U
+participant "React SPA\n(useClima hook)" as FE
+participant "Express API\n(/api/recordatorios)" as BE
+participant "Open-Meteo API\n(/v1/forecast)" as OE
+database "PostgreSQL\n(huertos)" as DB
+
+U -> FE : Abre panel del huerto
+FE -> BE : GET /api/recordatorios/huerto/:id/panel
+BE -> DB : SELECT huerto (latitud, longitud)
+DB --> BE : coordenadas del huerto
+
+BE -> OE : GET /v1/forecast?latitude=lat&longitude=lon\n&current=temperature_2m,weathercode
+alt Open-Meteo disponible
+  OE --> BE : {current: {temperature_2m, weathercode}}
+  BE -> BE : Calcula fase lunar\n(algoritmo astronómico local)
+  BE --> FE : 200 OK {clima: {temp, estado},\nfase_lunar: {nombre, icono}}
+else Open-Meteo no disponible
+  OE --> BE : timeout / error
+  BE --> FE : 200 OK {clima: null,\nfase_lunar: {nombre, icono}}
+  note right of FE
+    El clima se omite pero la
+    fase lunar siempre se muestra
+  end note
+end
+
+FE --> U : Muestra temperatura,\nestado del clima y fase lunar\nen el panel del huerto
+
+@enduml
+

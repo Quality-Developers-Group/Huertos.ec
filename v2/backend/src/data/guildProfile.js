@@ -3,8 +3,8 @@ import { httpError } from './postgres.js'
 export const MAX_GUILD_DESCRIPTION = 120
 export const MAX_GUILD_ANNOUNCEMENT = 160
 
-export function canEditGuildProfile(role) {
-  return typeof role === 'string' && ['oficial', 'maestro'].includes(role.trim().toLowerCase())
+export function canEditGuildProfile(rank) {
+  return typeof rank === 'string' && ['oficial', 'maestro'].includes(rank.trim().toLowerCase())
 }
 
 export function guildDescription(value, required = false) {
@@ -17,10 +17,10 @@ export function guildDescription(value, required = false) {
 export async function updateGuildProfile(db, userId, guildId, body) {
   const id = Number(guildId)
   if (!Number.isSafeInteger(id) || id <= 0) throw httpError(400, 'Gremio inválido.')
-  // Bloquear la membresía hasta el final de la transacción: el rango se verifica al guardar.
-  const membership = await db.query(`SELECT rol FROM miembro_gremio
-    WHERE id_gremio=$1 AND id_usuario=$2 FOR SHARE`, [id, userId])
-  if (!canEditGuildProfile(membership.rows[0]?.rol)) {
+  // Bloquear la membresía y el rango del jugador hasta finalizar la edición.
+  const membership = await db.query(`SELECT ug.rango FROM miembro_gremio m JOIN usuario_general ug USING(id_usuario)
+    WHERE m.id_gremio=$1 AND m.id_usuario=$2 FOR SHARE OF m, ug`, [id, userId])
+  if (!canEditGuildProfile(membership.rows[0]?.rango)) {
     throw httpError(403, 'Solo Oficial y Maestro pueden editar la descripción y los anuncios del gremio.')
   }
   const descripcion = guildDescription(body?.descripcion)
