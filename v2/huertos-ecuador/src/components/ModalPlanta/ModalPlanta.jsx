@@ -134,9 +134,11 @@ function ModalPlanta({ planta, onCerrar }) {
             {planta.soloConsulta ? (
               <p className={styles.vacio}>{planta.nombreCientifico}</p>
             ) : <div role="tabpanel" className={styles.panel}>
-              {pestana === 'fases'
-                ? <FasesPlanta fases={fases} nombre={planta.nombre} />
-                : <CuidadosPlanta categorias={categorias} />}
+              {pestana === 'fases' ? (
+                <FasesPlanta fases={fases} nombre={planta.nombre} />
+              ) : (
+                <CuidadosPlanta categorias={categorias} />
+              )}
             </div>}
           </div>
         </section>
