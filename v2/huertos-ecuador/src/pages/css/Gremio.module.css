@@ -397,4 +397,6 @@
   .tabla { font-size: 8px; }
   .tabla th, .tabla td { padding: 8px 6px; }
   .tabla td { white-space: normal; }
+  .tablaScroll { overflow-x: auto; }
+  .filtros { flex-direction: column; align-items: flex-start; }
 }

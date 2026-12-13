@@ -331,4 +331,6 @@
   .genero,
   .anchoCompleto { grid-column: auto; }
   .modal { padding: 38px 22px 26px; }
+  .opcionesGenero { gap: 8px; }
 }
+
