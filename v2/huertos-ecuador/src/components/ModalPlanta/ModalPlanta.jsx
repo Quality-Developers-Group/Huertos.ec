@@ -17,6 +17,54 @@ const CATEGORIAS = [
   { clave: 'extras',   etiqueta: 'Extras',   icono: `${BUCKET_ICONS_BASE}/extras.png?v=4`,   fallback: iconoExtrasLocal },
 ]
 
+function FasesPlanta({ fases, nombre }) {
+  if (!fases.length) return <p className={styles.vacio}>Esta planta aún no tiene fases registradas.</p>
+  return (
+    <ul className={styles.fases}>
+      {fases.map((f, i) => (
+        <li key={f.nombre} className={styles.fase}>
+          <div className={styles.foto}>
+            {f.imagen
+              ? <img src={f.imagen} alt={`${nombre} en fase de ${f.nombre}`} loading="lazy" />
+              : <span aria-hidden="true">🌱</span>}
+          </div>
+          <span className={styles.faseNombre}>{i + 1}. {f.nombre}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function CuidadosPlanta({ categorias }) {
+  if (!categorias.length) return <p className={styles.vacio}>Sin cuidados registrados.</p>
+  return (
+    <ul className={styles.listaCuidados}>
+      {categorias.map(({ clave, etiqueta, icono, fallback, textos }) => (
+        <li key={clave} className={styles.fila}>
+          <div className={styles.iconoCuidado}>
+            <img
+              src={icono}
+              alt=""
+              loading="lazy"
+              onError={(e) => {
+                if (fallback && e.currentTarget.src !== fallback) {
+                  e.currentTarget.src = fallback
+                }
+              }}
+            />
+          </div>
+          <div className={styles.info}>
+            <span className={styles.etiqueta}>{etiqueta}</span>
+            <ul className={styles.textos}>
+              {textos.map((t, i) => <li key={i}>{t}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function ModalPlanta({ planta, onCerrar }) {
   // En el modal del catálogo solo se muestran las fases activas hasta Cosecha (marchita queda oculta)
   const fases = (planta.fases ?? []).filter(
@@ -86,51 +134,9 @@ function ModalPlanta({ planta, onCerrar }) {
             {planta.soloConsulta ? (
               <p className={styles.vacio}>{planta.nombreCientifico}</p>
             ) : <div role="tabpanel" className={styles.panel}>
-              {pestana === 'fases' ? (
-                fases.length === 0 ? (
-                  <p className={styles.vacio}>Esta planta aún no tiene fases registradas.</p>
-                ) : (
-                  <ul className={styles.fases}>
-                    {fases.map((f, i) => (
-                      <li key={f.nombre} className={styles.fase}>
-                        <div className={styles.foto}>
-                          {f.imagen
-                            ? <img src={f.imagen} alt={`${planta.nombre} en fase de ${f.nombre}`} loading="lazy" />
-                            : <span aria-hidden="true">🌱</span>}
-                        </div>
-                        <span className={styles.faseNombre}>{i + 1}. {f.nombre}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )
-              ) : categorias.length === 0 ? (
-                <p className={styles.vacio}>Sin cuidados registrados.</p>
-              ) : (
-                <ul className={styles.listaCuidados}>
-                  {categorias.map(({ clave, etiqueta, icono, fallback, textos }) => (
-                    <li key={clave} className={styles.fila}>
-                      <div className={styles.iconoCuidado}>
-                        <img
-                          src={icono}
-                          alt=""
-                          loading="lazy"
-                          onError={(e) => {
-                            if (fallback && e.currentTarget.src !== fallback) {
-                              e.currentTarget.src = fallback
-                            }
-                          }}
-                        />
-                      </div>
-                      <div className={styles.info}>
-                        <span className={styles.etiqueta}>{etiqueta}</span>
-                        <ul className={styles.textos}>
-                          {textos.map((t, i) => <li key={i}>{t}</li>)}
-                        </ul>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {pestana === 'fases'
+                ? <FasesPlanta fases={fases} nombre={planta.nombre} />
+                : <CuidadosPlanta categorias={categorias} />}
             </div>}
           </div>
         </section>

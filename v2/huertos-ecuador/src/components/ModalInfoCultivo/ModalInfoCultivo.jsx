@@ -22,6 +22,7 @@ function ModalInfoCultivo({ cultivo, zona, parcela, ahora, enviando, onCosechar,
   const cosecha = fechaCosecha(cultivo)
   const progreso = Math.min(100, Math.max(0, ((ahora - sembrado) / (cosecha - sembrado)) * 100))
   const diasFaltan = Math.max(0, Math.ceil((cosecha - ahora) / DIA_MS))
+  const unidad = diasFaltan === 1 ? 'día' : 'días'
   const imagen = imagenCultivo(cultivo, ahora)
 
   return (
@@ -49,7 +50,7 @@ function ModalInfoCultivo({ cultivo, zona, parcela, ahora, enviando, onCosechar,
           <span style={{ width: `${progreso}%` }} />
         </div>
         <p className={styles.aviso}>
-          {lista ? 'Fase visual de cosecha alcanzada. Revisa los requisitos de la actividad.' : `Faltan ${diasFaltan} ${diasFaltan === 1 ? 'día' : 'días'} para la fase visual de cosecha.`}
+          {lista ? 'Fase visual de cosecha alcanzada. Revisa los requisitos de la actividad.' : `Faltan ${diasFaltan} ${unidad} para la fase visual de cosecha.`}
         </p>
         {disponibilidadCosecha?.motivos?.map(m=><p key={m}>{m}</p>)}
 
