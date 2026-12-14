@@ -19,39 +19,9 @@ function mejorCuadricula(n, aspecto) {
   return mejor
 }
 
-// rect   = [x, y, ancho, alto] de la parcela (clicable), en % de la imagen del fondo.
-// tierra = [x, y, ancho, alto] de la tierra de esa parcela, en % de la imagen del fondo.
-// relacion = ancho / alto de la imagen (para pasar % de alto a % de ancho).
-function Parcela({ numero, rect, tierra, relacion = 1, cultivo, ahora, modo, deshabilitada, cosechando = false, regando = false, onSembrar, onCosechar, onRegar, onVerInfo }) {
-  const [x, y, ancho, alto] = rect
-  // Si `tierra` falta o no es [x, y, ancho, alto], se usa toda la parcela.
-  const tierraValida = Array.isArray(tierra) && tierra.length === 4 && tierra.every((n) => Number.isFinite(n))
-  const [tx, ty, tw, th] = tierraValida ? tierra : rect
-  const muerta = Boolean(cultivo?.muerto)
-  const ocupada = Boolean(cultivo) && !muerta
-  // Al cosechar sale la fase 5; en el terreno nunca pasa de la fase 4.
-  const animando = ocupada && cosechando
-  const imagen = !ocupada ? '' : animando ? imagenCosecha(cultivo.planta) : imagenCultivo(cultivo, ahora)
-  const cosechar = ocupada && modo === 'cosecha'
-  const regar = ocupada && modo === 'riego' && Boolean(onRegar)
-  // La herramienta selecciona una parcela ocupada. El servidor decide si puede cosecharse.
-  // Sin herramienta, la parcela ocupada muestra información y la libre permite sembrar.
-  const accion = cosechar
-    ? () => onCosechar(cultivo)
-    : regar
-      ? () => onRegar(cultivo)
-      : ocupada
-        ? () => onVerInfo(cultivo)
-        : () => onSembrar(numero)
-
-  const etiqueta = ocupada
-    ? `Parcela ${numero}: ${cultivo.planta?.nombre} (${cultivo.cantidad} plantas)${cosechar ? '. Cosechar' : regar ? '. Regar' : '. Ver información'}`
-    : `Parcela ${numero}: libre. ${modo?'Sin plantas para esta herramienta':'Sembrar'}`
-
+function distribuirPlantas(visibles, tw, th, alto, relacion) {
   // Una imagen por planta, repartidas en cuadrícula SOBRE la tierra. Medidas en "% del ancho
   // de la imagen" para que el sprite sea cuadrado en pantalla.
-  const cantidad = Math.max(1, Math.trunc(Number(cultivo?.cantidad)) || 1)
-  const visibles = ocupada && imagen ? Math.min(cantidad, MAX_IMAGENES) : 0
   const thAncho = th / relacion // alto de la tierra expresado en % del ancho de la imagen
   const { cols, filas } = mejorCuadricula(Math.max(visibles, 1), tw / thAncho)
   const celdaW = tw / cols
@@ -70,13 +40,56 @@ function Parcela({ numero, rect, tierra, relacion = 1, cultivo, ahora, modo, des
     const base = (fila + 1) * celdaH - (celdaH - Math.min(lado, celdaH)) / 2 // base dentro de la celda
     return { cx, base }
   })
+  return { plantas, lado, thAncho }
+}
+
+function imagenParcela(cultivo, ocupada, animando, ahora) {
+  if (!ocupada) return ''
+  return animando ? imagenCosecha(cultivo.planta) : imagenCultivo(cultivo, ahora)
+}
+
+function etiquetaParcela(numero, cultivo, ocupada, modo, accion) {
+  if (ocupada) return `Parcela ${numero}: ${cultivo.planta?.nombre} (${cultivo.cantidad} plantas). ${accion}`
+  const detalle = modo ? 'Sin plantas para esta herramienta' : 'Sembrar'
+  return `Parcela ${numero}: libre. ${detalle}`
+}
+
+// rect y tierra usan [x, y, ancho, alto] como porcentajes de la imagen del fondo.
+function Parcela({ numero, rect, tierra, relacion = 1, cultivo, ahora, modo, deshabilitada, cosechando = false, regando = false, onSembrar, onCosechar, onRegar, onVerInfo }) {
+  const [x, y, ancho, alto] = rect
+  const tierraValida = Array.isArray(tierra) && tierra.length === 4 && tierra.every(Number.isFinite)
+  const [tx, ty, tw, th] = tierraValida ? tierra : rect
+  const ocupada = Boolean(cultivo) && !cultivo.muerto
+  const animando = ocupada && cosechando
+  const cosechar = ocupada && modo === 'cosecha'
+  const regar = ocupada && modo === 'riego' && Boolean(onRegar)
+  const accionCultivo = cosechar ? onCosechar : onVerInfo
+  const etiquetaCultivo = cosechar ? 'Cosechar' : 'Ver información'
+  const accionVisible = regar ? 'Regar' : etiquetaCultivo
+  const etiqueta = etiquetaParcela(numero, cultivo, ocupada, modo, accionVisible)
+
+  function actuar() {
+    if (regar) onRegar(cultivo)
+    else if (ocupada) accionCultivo(cultivo)
+    else onSembrar(numero)
+  }
+
+  // La fase 5 se muestra durante la animación de cosecha.
+  const imagen = imagenParcela(cultivo, ocupada, animando, ahora)
+  const cantidad = Math.max(1, Math.trunc(Number(cultivo?.cantidad)) || 1)
+  const visibles = imagen ? Math.min(cantidad, MAX_IMAGENES) : 0
+  const { plantas, lado, thAncho } = distribuirPlantas(visibles, tw, th, alto, relacion)
+  const posicionTierra = {
+    left: `${((tx - x) / ancho) * 100}%`, top: `${((ty - y) / alto) * 100}%`,
+    width: `${(tw / ancho) * 100}%`, height: `${(th / alto) * 100}%`,
+  }
 
   return (
     <button
       type="button"
       className={`${styles.parcela} ${ocupada ? styles.ocupada : styles.libre} ${cosechar ? styles.cosechable : ''} ${regar ? styles.regable : ''}`}
       style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}%`, height: `${alto}%`, overflow: 'visible' }}
-      onClick={accion}
+      onClick={actuar}
       disabled={deshabilitada||(Boolean(modo)&&!ocupada)}
       aria-label={etiqueta}
       title={etiqueta}
@@ -86,10 +99,7 @@ function Parcela({ numero, rect, tierra, relacion = 1, cultivo, ahora, modo, des
           aria-hidden="true"
           style={{
             position: 'absolute',
-            left: `${((tx - x) / ancho) * 100}%`,
-            top: `${((ty - y) / alto) * 100}%`,
-            width: `${(tw / ancho) * 100}%`,
-            height: `${(th / alto) * 100}%`,
+            ...posicionTierra,
             pointerEvents: 'none',
           }}
         >
@@ -131,10 +141,7 @@ function Parcela({ numero, rect, tierra, relacion = 1, cultivo, ahora, modo, des
           className={styles.riego}
           aria-hidden="true"
           style={{
-            left: `${((tx - x) / ancho) * 100}%`,
-            top: `${((ty - y) / alto) * 100}%`,
-            width: `${(tw / ancho) * 100}%`,
-            height: `${(th / alto) * 100}%`,
+            ...posicionTierra,
             '--duracion-riego': `${DURACION_RIEGO_MS}ms`,
           }}
         >

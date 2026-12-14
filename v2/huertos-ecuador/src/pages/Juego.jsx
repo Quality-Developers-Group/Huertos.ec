@@ -233,9 +233,10 @@ function Juego() {
     &&r.recordatorioActivo&&seccionesDelChecklist.has(r.zonaId)).map(r=>r.zonaId)).size
   const herramientas = HERRAMIENTAS_HUERTO.map(h => {
     const activa=h.clave===herramientaActiva
+    const nombreCancelar = h.clave === 'riego' ? 'Cancelar riego' : 'Cancelar cosecha'
     return {...h,activo:activa,cantidad:h.clave==='riego'?riegosPendientes:0,
-      nombre:activa?`Cancelar ${h.clave==='riego'?'riego':'cosecha'}`:h.nombre,
-      etiqueta:activa?`Cancelar ${h.clave==='riego'?'riego':'cosecha'}`:h.etiqueta,
+      nombre:activa?nombreCancelar:h.nombre,
+      etiqueta:activa?nombreCancelar:h.etiqueta,
       descripcion:activa?'Pulsa otra vez o Esc para volver al cursor normal.':h.descripcion}
   })
   const iconoActivo=HERRAMIENTAS_HUERTO.find(h=>h.clave===herramientaActiva)?.icono
@@ -383,7 +384,14 @@ function Juego() {
       )}
       {modal === 'recordatorios' && <PanelActividades checklist={checklist} huertoId={huerto.id} ejecutar={ejecutar} conClave={conClave}
         vistaInicial={vistaPanel} onRegar={()=>{setModal(null);setHerramientaActiva('riego')}}
-        onCosechar={t=>{const section=checklist.panel?.zonas?.find(s=>s.id===t.zona?.id);if(section?.zona)setZona(section.zona);setModal(null);setHerramientaActiva('cosecha')}}
+        onCosechar={t => {
+          const seccion = checklist.panel?.zonas?.find(s => s.id === t.zona?.id)
+          if (seccion?.zona) {
+            setZona(seccion.zona)
+          }
+          setModal(null)
+          setHerramientaActiva('cosecha')
+        }}
         cultivosVista={huerto.cultivos}
         ocupado={loadingAccion} seleccionInicial={seccionPanel} error={errorAccion} mensaje={mensajeAccion}
         onCerrar={()=>setModal(null)}/>}
