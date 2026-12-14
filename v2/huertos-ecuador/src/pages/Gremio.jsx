@@ -21,6 +21,89 @@ function formatearFecha(fecha) {
   return fecha ? String(fecha).slice(0, 10).replaceAll('-', '/') : '—'
 }
 
+function DatosGremio({ gremio, mostrarEdicion, borrador, setBorrador }) {
+  return (
+    <dl className={styles.datos}>
+      <div className={styles.dato}>
+        <dt>Nombre:</dt>
+        <dd className={styles.nombre}>{gremio.nombre}</dd>
+      </div>
+
+      <div className={styles.dato}>
+        <dt>Descripción:</dt>
+        <dd>
+          {mostrarEdicion ? (
+            <>
+              <textarea
+                className={styles.textarea}
+                value={borrador.descripcion}
+                maxLength={MAX_DESCRIPCION}
+                onChange={(e) => setBorrador((b) => ({ ...b, descripcion: e.target.value }))}
+                aria-label="Descripción del gremio"
+                rows={2}
+              />
+              <span className={styles.contador}>{borrador.descripcion.length}/{MAX_DESCRIPCION}</span>
+            </>
+          ) : (
+            <>
+              {gremio.descripcion || 'Sin descripción.'}{' '}
+            </>
+          )}
+        </dd>
+      </div>
+
+      <div className={styles.dato}>
+        <dt>Fama:</dt>
+        <dd>{gremio.nivel ? `Rango ${gremio.rango} (Nivel ${gremio.nivel})` : '—'}</dd>
+      </div>
+
+      <div className={styles.dato}>
+        <dt>Clasificación:</dt>
+        <dd>{gremio.clasificacion ? `${gremio.clasificacion}º (Posición global)` : '—'}</dd>
+      </div>
+
+      <div className={styles.dato}>
+        <dt>Creado en:</dt>
+        <dd>{formatearFecha(gremio.creadoEn)}</dd>
+      </div>
+    </dl>
+  )
+}
+
+function MiembrosGremio({ miembros }) {
+  if (!miembros.length) return <p className={styles.vacio}>Este gremio aún no tiene miembros.</p>
+  const ranking = [...miembros].sort((a, b) => b.puntos - a.puntos)
+  return (
+    <div className={styles.tablaScroll}>
+      <table className={styles.tabla}>
+        <thead>
+          <tr>
+            <th scope="col">Ranking</th>
+            <th scope="col">Jugador</th>
+            <th scope="col">Rol</th>
+            <th scope="col">Rango</th>
+            <th scope="col">En Línea</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ranking.map((m, i) => (
+            <tr key={m.id}>
+              <td>{i + 1}</td>
+              <td>{m.nombre}</td>
+              <td>{m.rol}</td>
+              <td>{m.rango ?? '—'}</td>
+              <td>
+                <span className={`${styles.punto} ${m.enLinea ? styles.conectado : ''}`} aria-hidden="true" />
+                {m.enLinea ? 'en línea' : 'desconectado'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function Gremio() {
   const navigate = useNavigate()
   const { gremio, cargando, error, reintentar, guardarPerfil } = useGremio()
@@ -57,7 +140,6 @@ function Gremio() {
   const titulo = PESTANAS.find((p) => p.clave === pestana).titulo
   const miembros = gremio?.miembros ?? []
   const enLinea = miembros.filter((m) => m.enLinea).length
-  const ranking = [...miembros].sort((a, b) => b.puntos - a.puntos)
 
   return (
     <div className="pagina">
@@ -119,50 +201,7 @@ function Gremio() {
                           : <span aria-hidden="true">🦁</span>}
                       </div>
 
-                      <dl className={styles.datos}>
-                        <div className={styles.dato}>
-                          <dt>Nombre:</dt>
-                          <dd className={styles.nombre}>{gremio.nombre}</dd>
-                        </div>
-
-                        <div className={styles.dato}>
-                          <dt>Descripción:</dt>
-                          <dd>
-                            {mostrarEdicion ? (
-                              <>
-                                <textarea
-                                  className={styles.textarea}
-                                  value={borrador.descripcion}
-                                  maxLength={MAX_DESCRIPCION}
-                                  onChange={(e) => setBorrador((b) => ({ ...b, descripcion: e.target.value }))}
-                                  aria-label="Descripción del gremio"
-                                  rows={2}
-                                />
-                                <span className={styles.contador}>{borrador.descripcion.length}/{MAX_DESCRIPCION}</span>
-                              </>
-                            ) : (
-                              <>
-                                {gremio.descripcion || 'Sin descripción.'}{' '}
-                              </>
-                            )}
-                          </dd>
-                        </div>
-
-                        <div className={styles.dato}>
-                          <dt>Fama:</dt>
-                          <dd>{gremio.nivel ? `Rango ${gremio.rango} (Nivel ${gremio.nivel})` : '—'}</dd>
-                        </div>
-
-                        <div className={styles.dato}>
-                          <dt>Clasificación:</dt>
-                          <dd>{gremio.clasificacion ? `${gremio.clasificacion}º (Posición global)` : '—'}</dd>
-                        </div>
-
-                        <div className={styles.dato}>
-                          <dt>Creado en:</dt>
-                          <dd>{formatearFecha(gremio.creadoEn)}</dd>
-                        </div>
-                      </dl>
+                      <DatosGremio gremio={gremio} mostrarEdicion={mostrarEdicion} borrador={borrador} setBorrador={setBorrador} />
                     </div>
 
                     <div className={styles.anuncios}>
@@ -201,39 +240,7 @@ function Gremio() {
                   </>
                 )}
 
-                {pestana === 'miembros' && (
-                  ranking.length === 0 ? (
-                    <p className={styles.vacio}>Este gremio aún no tiene miembros.</p>
-                  ) : (
-                    <div className={styles.tablaScroll}>
-                      <table className={styles.tabla}>
-                        <thead>
-                          <tr>
-                            <th scope="col">Ranking</th>
-                            <th scope="col">Jugador</th>
-                            <th scope="col">Rol</th>
-                            <th scope="col">Rango</th>
-                            <th scope="col">En Línea</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {ranking.map((m, i) => (
-                            <tr key={m.id}>
-                              <td>{i + 1}</td>
-                              <td>{m.nombre}</td>
-                              <td>{m.rol}</td>
-                              <td>{m.rango ?? '—'}</td>
-                              <td>
-                                <span className={`${styles.punto} ${m.enLinea ? styles.conectado : ''}`} aria-hidden="true" />
-                                {m.enLinea ? 'en línea' : 'desconectado'}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )
-                )}
+                {pestana === 'miembros' && <MiembrosGremio miembros={miembros} />}
 
               </div>
             </section>
