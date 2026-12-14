@@ -6,25 +6,28 @@ import { recordAudit } from './msp.js'
 
 const ids = (rows) => rows.map((r) => ({ ...r, id: Number(r.id) }))
 
+// Una sola consulta: dentro de la transacción de guardado las consultas van en serie, y con una base
+// remota cada ida y vuelta cuesta ~100 ms. Siete consultas separadas dejaban el guardado sobre 1,5 s (HU-012).
+const CATALOGOS = `SELECT
+  (SELECT coalesce(json_agg(json_build_object('id',"id_diseño",'nombre',nombre) ORDER BY "id_diseño"),'[]') FROM "diseño_huerto") AS disenos,
+  (SELECT coalesce(json_agg(json_build_object('padre',"id_diseño",'id',"id_subdiseño",'nombre',nombre) ORDER BY "id_subdiseño"),'[]') FROM "subdiseño_huerto") AS subdisenos,
+  (SELECT coalesce(json_agg(json_build_object('id',id_cerca,'nombre',nombre) ORDER BY id_cerca),'[]') FROM cerca_seguridad) AS cercas,
+  (SELECT coalesce(json_agg(json_build_object('padre',id_cerca,'id',id_subcerca,'nombre',nombre) ORDER BY id_subcerca),'[]') FROM subcerca_seguridad) AS subcercas,
+  (SELECT coalesce(json_agg(json_build_object('id',id_suelo,'nombre',nombre) ORDER BY id_suelo),'[]') FROM tipo_suelo) AS suelos,
+  (SELECT coalesce(json_agg(json_build_object('id',id_riego,'nombre',nombre) ORDER BY id_riego),'[]') FROM tipo_riego) AS riegos,
+  (SELECT coalesce(json_agg(json_build_object('id',id_abono,'nombre',nombre) ORDER BY id_abono),'[]') FROM tipo_abono) AS abonos`
+
 export async function readCatalogs(db) {
-  const [disenos, subdisenos, cercas, subcercas, suelos, riegos, abonos] = await Promise.all([
-    db.query('SELECT "id_diseño" AS id, nombre FROM "diseño_huerto" ORDER BY 1'),
-    db.query('SELECT "id_diseño" AS padre, "id_subdiseño" AS id, nombre FROM "subdiseño_huerto" ORDER BY 2'),
-    db.query('SELECT id_cerca AS id, nombre FROM cerca_seguridad ORDER BY 1'),
-    db.query('SELECT id_cerca AS padre, id_subcerca AS id, nombre FROM subcerca_seguridad ORDER BY 2'),
-    db.query('SELECT id_suelo AS id, nombre FROM tipo_suelo ORDER BY 1'),
-    db.query('SELECT id_riego AS id, nombre FROM tipo_riego ORDER BY 1'),
-    db.query('SELECT id_abono AS id, nombre FROM tipo_abono ORDER BY 1'),
-  ])
-  const hijos = (padres, filas) => ids(padres.rows).map((p) => ({
-    ...p, hijos: ids(filas.rows).filter((f) => Number(f.padre) === p.id).map(({ id, nombre }) => ({ id, nombre })),
+  const { disenos, subdisenos, cercas, subcercas, suelos, riegos, abonos } = (await db.query(CATALOGOS)).rows[0]
+  const hijos = (padres, filas) => ids(padres).map((p) => ({
+    ...p, hijos: ids(filas).filter((f) => Number(f.padre) === p.id).map(({ id, nombre }) => ({ id, nombre })),
   }))
   return {
     disenos: hijos(disenos, subdisenos).map(({ hijos: subdisenos, ...d }) => ({ ...d, subdisenos })),
     cercas: hijos(cercas, subcercas).map(({ hijos: subcercas, ...c }) => ({ ...c, subcercas })),
-    suelos: ids(suelos.rows),
-    riegos: ids(riegos.rows),
-    abonos: ids(abonos.rows),
+    suelos: ids(suelos),
+    riegos: ids(riegos),
+    abonos: ids(abonos),
   }
 }
 
