@@ -2,7 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import morgan from 'morgan'
 
-import { checkDbConnection, query } from './config/db.js'
+import { checkDbConnection, query, transaction } from './config/db.js'
 import { createSessionStore, sessionMiddleware } from './config/sessions.js'
 import authRoutes from './routes/auth.routes.js'
 import gremiosRoutes from './routes/gremios.routes.js'
