@@ -33,11 +33,12 @@ test('PostgreSQL HU-012: la ficha se valida, versiona y audita; solo el supervis
   let server
   try {
     await pool.query(BASE)
-    for (const file of ['20261209_009_perfil_ministerio.sql', '20261209_010_ficha_auditoria_ministerio.sql', '20261212_017_ficha_altitud.sql']) {
-      await pool.query(await readFile(new URL(`../database/migrations/${file}`, import.meta.url), 'utf8'))
-    }
-    // La migración 017 es idempotente.
-    await pool.query(await readFile(new URL('../database/migrations/20261212_017_ficha_altitud.sql', import.meta.url), 'utf8'))
+    const migrar = async (file) => pool.query(await readFile(new URL(`../database/migrations/${file}`, import.meta.url), 'utf8'))
+    for (const file of ['20261209_009_perfil_ministerio.sql', '20261209_010_ficha_auditoria_ministerio.sql',
+      '20261212_017_ficha_altitud.sql', '20261214_018_auditoria_rol.sql']) await migrar(file)
+    // Las migraciones 017 y 018 son idempotentes.
+    await migrar('20261212_017_ficha_altitud.sql')
+    await migrar('20261214_018_auditoria_rol.sql')
     const jugador = (await pool.query('INSERT INTO usuario(nombres,apellidos,contrasenia_hash) VALUES($1,$2,$3) RETURNING id_usuario',
       ['Ana', 'Paz', await bcrypt.hash('clave-jugador', 4)])).rows[0].id_usuario
     await pool.query(`INSERT INTO usuario_general(id_usuario,nombre_usuario) VALUES($1,'ana')`, [jugador])
@@ -45,7 +46,7 @@ test('PostgreSQL HU-012: la ficha se valida, versiona y audita; solo el supervis
     const client = await pool.connect()
     try {
       await createMinistryAccount(client, { usuario: 'supervisor', nombres: 'Luis', apellidos: 'Vera',
-        fechaNacimiento: '1990-01-31', genero: 'M', contrasena: 'clave-ministerio' })
+        fechaNacimiento: '1990-01-31', genero: 'M', cargo: 'Técnico de salud comunitaria', contrasena: 'clave-ministerio' })
     } finally { client.release() }
 
     async function transaction(operation) {
@@ -120,9 +121,15 @@ test('PostgreSQL HU-012: la ficha se valida, versiona y audita; solo el supervis
     assert.equal(segunda.revisiones[1].areaM2, 120.5)
 
     // Auditoría: una fila por guardado, con el resumen de cambios, y no se puede alterar.
-    const auditoria = (await pool.query(`SELECT accion, id_gremio, id_huerto, detalle FROM auditoria_ministerio
-      WHERE accion='registrar_ficha' ORDER BY id_auditoria`)).rows
+    const auditoria = (await pool.query(`SELECT id_usuario, rol, cargo, accion, id_gremio, id_huerto, detalle, registrado_en
+      FROM auditoria_ministerio WHERE accion='registrar_ficha' ORDER BY id_auditoria`)).rows
     assert.equal(auditoria.length, 2)
+    // HU-012: cada evento guarda como datos propios quién actuó, con qué rol y cargo, y cuándo (UTC).
+    const supervisorId = (await pool.query(`SELECT id_usuario FROM usuario_ministerio WHERE nombre_usuario='supervisor'`)).rows[0].id_usuario
+    for (const evento of auditoria) {
+      assert.deepEqual([evento.id_usuario, evento.rol, evento.cargo], [supervisorId, 'ministerio', 'Técnico de salud comunitaria'])
+      assert.ok(evento.registrado_en instanceof Date)
+    }
     assert.deepEqual([auditoria[0].id_gremio, auditoria[0].id_huerto], ['10', '42'])
     assert.equal(auditoria[0].detalle.primeraFicha, true)
     assert.equal(auditoria[0].detalle.valores.areaM2, 120.5)
@@ -130,12 +137,23 @@ test('PostgreSQL HU-012: la ficha se valida, versiona y audita; solo el supervis
       fechaVisita: ['2026-12-10', '2026-12-11'], areaM2: [120.5, 150], idSuelo: [1, 2], altitudMsnm: [2750, null],
     })
     await assert.rejects(pool.query('UPDATE auditoria_ministerio SET accion=accion'), { code: '42501' })
+    await assert.rejects(pool.query(`UPDATE auditoria_ministerio SET rol='ministerio', cargo='Otro'`), { code: '42501' })
+
+    // El rol y el cargo los pone la base: lo que envíe quien inserta se descarta.
+    const forzado = (await pool.query(`INSERT INTO auditoria_ministerio(id_usuario,rol,cargo,accion)
+      VALUES($1,'ministerio','Director falso','consultar_gremios') RETURNING rol, cargo`, [supervisorId])).rows[0]
+    assert.deepEqual(forzado, { rol: 'ministerio', cargo: 'Técnico de salud comunitaria' })
+    // El cargo queda fijado al momento del evento: si después cambia, los eventos anteriores no se alteran.
+    await pool.query(`UPDATE usuario_ministerio SET cargo='Coordinador zonal' WHERE id_usuario=$1`, [supervisorId])
+    assert.equal((await pedir('/api/msp/huertos/42/ficha', msp, 'PUT', { ...ficha, fechaVisita: '2026-12-12' })).status, 200)
+    const cargos = (await pool.query(`SELECT cargo FROM auditoria_ministerio WHERE accion='registrar_ficha' ORDER BY id_auditoria`)).rows
+    assert.deepEqual(cargos.map((c) => c.cargo), ['Técnico de salud comunitaria', 'Técnico de salud comunitaria', 'Coordinador zonal'])
 
     // Si la auditoría falla, la ficha tampoco se guarda (misma transacción).
     await pool.query(`CREATE FUNCTION huertos.fallar() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'falla'; END $$;
       CREATE TRIGGER fallar BEFORE INSERT ON huertos.auditoria_ministerio FOR EACH ROW WHEN (NEW.accion='registrar_ficha') EXECUTE FUNCTION huertos.fallar()`)
     assert.equal((await pedir('/api/msp/huertos/42/ficha', msp, 'PUT', { ...ficha, areaM2: 999 })).status, 503)
-    assert.equal((await pool.query('SELECT count(*)::int AS n FROM revision_huerto')).rows[0].n, 2)
+    assert.equal((await pool.query('SELECT count(*)::int AS n FROM revision_huerto')).rows[0].n, 3)
     await pool.query('DROP TRIGGER fallar ON huertos.auditoria_ministerio')
 
     // Consultar también queda auditado.
