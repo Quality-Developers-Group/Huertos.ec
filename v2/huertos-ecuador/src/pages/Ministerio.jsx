@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button/Button'
-import { BandejaEvidencias } from '../components/Evidencias/Evidencias'
 import { SaberesMinisterio } from '../components/SaberesAncestrales/SaberesAncestrales'
 import { clearSession, goToLogin } from '../authSession'
 import styles from './css/Ministerio.module.css'
@@ -78,8 +77,6 @@ function Ministerio() {
             </ul>
           </section>
         )}
-
-        {!seleccionado && <BandejaEvidencias />}
 
         {seleccionado && (
           <>

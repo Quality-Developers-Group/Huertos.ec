@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { cultivosDelChecklist } from '../../data/cultivosChecklist'
-import { EvidenciasHuerto } from '../Evidencias/Evidencias'
 import { SaberesHuerto } from '../SaberesAncestrales/SaberesAncestrales'
 import styles from './PanelActividades.module.css'
 
@@ -83,15 +82,14 @@ export default function PanelActividades({checklist,huertoId,ejecutar,conClave,o
     <h2 id="actividades-titulo">Actividades y recordatorios</h2>
     {checklist.panel?.contexto?.ignorarRestriccionesTemporales&&<p role="status" className={styles.modoPrueba}>Modo de prueba: se omiten las ventanas de fechas, fases lunares, clima y plazos. Por eso se adelantan avisos y actividades. Siguen vigentes los requisitos del cultivo, la sección y las confirmaciones.</p>}
     {error&&<p role="alert">{error}</p>}{mensaje&&<p role="status">{mensaje}</p>}
-    {vista!=='saberes'&&vista!=='fotos'&&checklist.error&&<p role="alert">{checklist.error}<button onClick={checklist.recargar}>Reintentar consulta</button></p>}
-    {vista!=='saberes'&&vista!=='fotos'&&checklist.cargando&&<p role="status">Actualizando actividades…</p>}
+    {vista!=='saberes'&&checklist.error&&<p role="alert">{checklist.error}<button onClick={checklist.recargar}>Reintentar consulta</button></p>}
+    {vista!=='saberes'&&checklist.cargando&&<p role="status">Actualizando actividades…</p>}
     <nav className={styles.acciones} aria-label="Vista de actividades">
       <button aria-pressed={vista==='recordatorios'} onClick={()=>setVista('recordatorios')}>Recordatorios</button>
       <button aria-pressed={vista==='tareas'} onClick={()=>setVista('tareas')}>Actividades</button>
       {huertoId&&<button aria-pressed={vista==='saberes'} onClick={()=>setVista('saberes')}>Saberes ancestrales</button>}
-      {huertoId&&<button aria-pressed={vista==='fotos'} onClick={()=>setVista('fotos')}>Fotos</button>}
     </nav>
-    {vista==='fotos' ? <EvidenciasHuerto key={huertoId} huertoId={huertoId} /> : vista==='saberes' ? <SaberesHuerto key={huertoId} huertoId={huertoId} /> : <>
+    {vista==='saberes' ? <SaberesHuerto key={huertoId} huertoId={huertoId} /> : <>
     <label>Sección del huerto<select value={seccionId} onChange={e=>setSeccionId(e.target.value)} disabled={ocupado}>
       <option value="">Todas las secciones</option>{sections.map(s=><option key={s.id} value={s.id}>{s.nombre} · {ocupadas.has(s.id)?'con plantas':'vacía'}</option>)}</select></label>
     {vista==='recordatorios'?<>
