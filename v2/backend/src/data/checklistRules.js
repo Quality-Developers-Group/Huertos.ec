@@ -47,87 +47,129 @@ export function sowingReasons(prepared,env) {
   if (!lunarWindow(env.ahora,env.zonaHoraria,[1,2])) reasons.push('No está dentro del día de cuarto creciente o luna llena, más un día a cada lado.')
   return reasons
 }
+const HARVESTED=()=>Number(process.env.HARVEST_STATE_ID || 6)
+const SAME_DAY_ACTIVITIES=['abono_organico','limpieza_huerto','secado_almacenamiento','ritual_agradecimiento']
+const CROP_ACTIVITIES=['abono_organico','cosecha','siembra','senaletica']
+const sunnyReason=(env,message)=>env.clima?message:'No se pudo comprobar el clima; vuelve a intentarlo.'
+
+// Retirar maleza y Preparar la tierra se hacen sobre una sección libre del ciclo vigente.
+function preparationSectionReasons(task,ctx) {
+  if(!['retiro_maleza','preparacion_tierra'].includes(task.codigo_actividad)) return
+  if(!task.id_zona) ctx.pending('Falta vincular la preparación a una sección del huerto.')
+  if(task.ciclo_vigente===false) ctx.reason('La tarea pertenece a un ciclo anterior de la sección.')
+  if(task.seccion_ocupada) ctx.reason('La sección todavía tiene cultivos activos.')
+}
+
+// Una tarea futura espera su fecha; algunas actividades se permiten durante todo el día local programado.
+function scheduledLater(task,{env,zone}) {
+  if(!task.programada_para||!(new Date(task.programada_para)>new Date(env.ahora))) return false
+  return !(SAME_DAY_ACTIVITIES.includes(task.codigo_actividad)
+    && zone && localDate(task.programada_para,zone)===localDate(env.ahora,zone))
+}
+
+function cropReasons(task,ctx) {
+  if (!CROP_ACTIVITIES.includes(task.codigo_actividad)) return
+  if (!task.id_planta || task.id_estado==null) ctx.reason('La tarea necesita un cultivo registrado.')
+  if (Number(task.id_estado)===HARVESTED()) ctx.reason('El cultivo ya fue cosechado.')
+}
+
+// Motivos comunes a todas las actividades, en el orden en que se muestran.
+function commonReasons(task,ctx) {
+  preparationSectionReasons(task,ctx)
+  if (!ctx.zone&&!ctx.ignoreTime) ctx.pending('No se conoce la zona horaria del huerto.')
+  if (!ctx.ignoreTime&&scheduledLater(task,ctx)) ctx.reason('La fecha programada todavía no ha llegado.')
+  cropReasons(task,ctx)
+}
+
+// El riego de hace dos días (o cualquier riego en modo de prueba) viene en la consulta de detalles;
+// si no, se consulta para esta tarea.
+async function harvestWatered(db,task,ctx) {
+  const {env,zone,ignoreTime}=ctx
+  const cached=ignoreTime?task.regada_seccion:task.regada_dos_dias
+  if(cached!=null) return cached
+  const query=ignoreTime
+    ? `SELECT EXISTS(SELECT 1 FROM tareas_huerto r JOIN tareas_huerto actual
+        ON r.id_huerto=actual.id_huerto AND r.id_zona=$2 WHERE actual.id_tarea=$1
+        AND r.codigo_actividad='riego' AND r.completada_en IS NOT NULL) AS ok`
+    : `SELECT EXISTS(SELECT 1 FROM tareas_huerto r JOIN tareas_huerto actual
+        ON r.id_huerto=actual.id_huerto AND r.id_zona=$4
+        WHERE actual.id_tarea=$1 AND r.codigo_actividad='riego' AND r.completada_en IS NOT NULL
+        AND (r.completada_en AT TIME ZONE $2)::date=(($3::timestamptz AT TIME ZONE $2)::date-2)) AS ok`
+  const params=ignoreTime?[task.id,task.id_zona||null]:[task.id,zone,env.ahora,task.id_zona||null]
+  return (await db.query(query,params)).rows[0].ok
+}
+
+function harvestCycleReasons(task,ctx) {
+  const {env,zone,ignoreTime}=ctx
+  const days=catalogDays(task.ciclo_cultivo)
+  if (!days) ctx.pending('El catálogo no indica un ciclo en días para esta especie.')
+  else if (!ignoreTime && new Date(env.ahora)-new Date(task.fecha_exacta)<days*86400000) ctx.reason(`El cultivo debe cumplir ${days} días desde su siembra.`)
+  if (!task.parte_cosecha) ctx.pending('Falta registrar qué parte del cultivo se cosechará.')
+  else if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,['semillas','raices'].includes(task.parte_cosecha)?[3]:[1,2])) ctx.reason('La fecha no está en la ventana lunar de la parte que se cosechará.')
+}
+
+async function harvestReasons(db,task,ctx) {
+  const {env,zone,ignoreTime}=ctx
+  if (!ignoreTime&&zone && localMinutes(env.ahora,zone)<480) ctx.reason('Espera al menos hasta las 08:00 para que se seque el rocío antes de cosechar.')
+  harvestCycleReasons(task,ctx)
+  if (zone) {
+    if(!task.id_zona) ctx.pending('Falta vincular el cultivo a una sección del huerto.')
+    if (!await harvestWatered(db,task,ctx)) ctx.reason('Falta un riego de la sección del cultivo en la fecha local de hace dos días.')
+  }
+  if (!ignoreTime&&!sunny(env)) ctx.reason(sunnyReason(env,'Se necesita sol o tiempo mayormente soleado, de día y sin lluvia.'))
+}
+
+// Reglas propias de cada actividad. Una actividad sin regla queda pendiente de configuración.
+const ACTIVITY_RULES=new Map([
+  ['riego',(db,task,ctx)=>{
+    if(!task.id_zona) ctx.pending('Falta vincular el riego a una sección del huerto.')
+    if(!task.seccion_ocupada) ctx.reason('Solo puedes regar secciones que tengan plantas activas en el huerto.')
+  }],
+  ['abono_organico',(db,task,{env,zone,ignoreTime,reason})=>{
+    if(!ignoreTime&&zone&&daysBetween(task.ultimo_abono||task.fecha_exacta,env.ahora,zone)<20)
+      reason('Deben pasar 20 días desde la siembra o la última aplicación de abono.')
+  }],
+  ['senaletica',()=>{}],
+  ['limpieza_huerto',()=>{}],
+  ['retiro_maleza',(db,task,{env,zone,ignoreTime,reason})=>{
+    if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,[0])) reason('Retirar maleza requiere el día de luna nueva, el anterior o el siguiente.')
+    if (!ignoreTime&&!sunny(env)) reason(sunnyReason(env,'Retirar maleza requiere sol o tiempo mayormente soleado y sin lluvia.'))
+  }],
+  ['siembra',(db,task,{env,reason})=>{ sowingReasons(task.preparada_en,env).forEach(reason) }],
+  ['preparacion_tierra',(db,task,{env,zone,ignoreTime,reason})=>{
+    if (!task.maleza_retirada_en) reason('Primero debe completarse Retirar maleza en este ciclo de la zona.')
+    if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,[0])) reason('La preparación de la tierra requiere luna oscura (el día de luna nueva o uno de los días contiguos).')
+  }],
+  ['cosecha',harvestReasons],
+  ['ritual_agradecimiento',(db,task,{env,zone,ignoreTime,reason})=>{
+    if(!ignoreTime&&zone&&(localDate(env.ahora,zone).slice(-2)!=='15'||task.clave_generacion!==`ritual:${localDate(env.ahora,zone)}`))
+      reason('El ritual es opcional y solo se puede marcar el día 15 del mes correspondiente.')
+  }],
+  ['secado_almacenamiento',(db,task,{env,zone,ignoreTime,reason})=>{
+    if (!task.secado_iniciado_en) reason('Falta registrar el inicio del secado a la sombra.')
+    else if (!ignoreTime&&zone && daysBetween(task.secado_iniciado_en,env.ahora,zone)<10) reason('Todavía no llegó el día 10 del secado.')
+  }],
+])
+
+const undefinedRule=(db,task,ctx)=>ctx.pending('Esta actividad todavía tiene reglas de disponibilidad pendientes de definir.')
+
+function availabilityState(reasons,pending) {
+  if(!reasons.length) return 'disponible'
+  return pending?'pendiente_configuracion':'no_disponible'
+}
+
 export async function availability(db,task,env) {
-  const ignoreTime=ignoreTemporalRestrictions(env)
   const required=confirmations[task.codigo_actividad] || []
   const decisions=task.codigo_actividad==='cosecha'?['conservarCultivo']:[]
   if (task.completada_en) return { estado:'completada',puedeCompletar:false,motivos:[],confirmacionesRequeridas:required,decisionesRequeridas:decisions }
   const reasons=[]
   let pending=false
-  const zone=env.zonaHoraria
-  if(['retiro_maleza','preparacion_tierra'].includes(task.codigo_actividad)) {
-    if(!task.id_zona) {reasons.push('Falta vincular la preparación a una sección del huerto.');pending=true}
-    if(task.ciclo_vigente===false) reasons.push('La tarea pertenece a un ciclo anterior de la sección.')
-    if(task.seccion_ocupada) reasons.push('La sección todavía tiene cultivos activos.')
-  }
-  if (!zone&&!ignoreTime) { reasons.push('No se conoce la zona horaria del huerto.');pending=true }
-  if (!ignoreTime && task.programada_para && new Date(task.programada_para)>new Date(env.ahora)
-    && !(['abono_organico','limpieza_huerto','secado_almacenamiento','ritual_agradecimiento'].includes(task.codigo_actividad)
-      && zone && localDate(task.programada_para,zone)===localDate(env.ahora,zone))) {
-    reasons.push('La fecha programada todavía no ha llegado.')
-  }
-  const cropRequired=['abono_organico','cosecha','siembra','senaletica'].includes(task.codigo_actividad)
-  if (cropRequired && (!task.id_planta || task.id_estado==null)) reasons.push('La tarea necesita un cultivo registrado.')
-  if (cropRequired && Number(task.id_estado)===Number(process.env.HARVEST_STATE_ID || 6)) reasons.push('El cultivo ya fue cosechado.')
-  switch(task.codigo_actividad) {
-    case 'riego':
-      if(!task.id_zona) {reasons.push('Falta vincular el riego a una sección del huerto.');pending=true}
-      if(!task.seccion_ocupada) reasons.push('Solo puedes regar secciones que tengan plantas activas en el huerto.')
-      break
-    case 'abono_organico':
-      if(!ignoreTime&&zone&&daysBetween(task.ultimo_abono||task.fecha_exacta,env.ahora,zone)<20)
-        reasons.push('Deben pasar 20 días desde la siembra o la última aplicación de abono.')
-      break
-    case 'senaletica': case 'limpieza_huerto': break
-    case 'retiro_maleza':
-      if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,[0])) reasons.push('Retirar maleza requiere el día de luna nueva, el anterior o el siguiente.')
-      if (!ignoreTime&&!sunny(env)) reasons.push(env.clima?'Retirar maleza requiere sol o tiempo mayormente soleado y sin lluvia.':'No se pudo comprobar el clima; vuelve a intentarlo.')
-      break
-    case 'siembra': reasons.push(...sowingReasons(task.preparada_en,env));break
-    case 'preparacion_tierra':
-      if (!task.maleza_retirada_en) reasons.push('Primero debe completarse Retirar maleza en este ciclo de la zona.')
-      if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,[0])) reasons.push('La preparación de la tierra requiere luna oscura (el día de luna nueva o uno de los días contiguos).')
-      break
-    case 'cosecha': {
-      if (!ignoreTime&&zone && localMinutes(env.ahora,zone)<480) reasons.push('Espera al menos hasta las 08:00 para que se seque el rocío antes de cosechar.')
-      const days=catalogDays(task.ciclo_cultivo)
-      if (!days) {reasons.push('El catálogo no indica un ciclo en días para esta especie.');pending=true}
-      else if (!ignoreTime && new Date(env.ahora)-new Date(task.fecha_exacta)<days*86400000) reasons.push(`El cultivo debe cumplir ${days} días desde su siembra.`)
-      if (!task.parte_cosecha) {reasons.push('Falta registrar qué parte del cultivo se cosechará.');pending=true}
-      else if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,['semillas','raices'].includes(task.parte_cosecha)?[3]:[1,2])) reasons.push('La fecha no está en la ventana lunar de la parte que se cosechará.')
-      if (zone) {
-        if(!task.id_zona) {reasons.push('Falta vincular el cultivo a una sección del huerto.');pending=true}
-        const wateredCached=ignoreTime?task.regada_seccion:task.regada_dos_dias
-        let watered=wateredCached
-        if(watered==null) {
-          const query=ignoreTime
-            ? `SELECT EXISTS(SELECT 1 FROM tareas_huerto r JOIN tareas_huerto actual
-                ON r.id_huerto=actual.id_huerto AND r.id_zona=$2 WHERE actual.id_tarea=$1
-                AND r.codigo_actividad='riego' AND r.completada_en IS NOT NULL) AS ok`
-            : `SELECT EXISTS(SELECT 1 FROM tareas_huerto r JOIN tareas_huerto actual
-                ON r.id_huerto=actual.id_huerto AND r.id_zona=$4
-                WHERE actual.id_tarea=$1 AND r.codigo_actividad='riego' AND r.completada_en IS NOT NULL
-                AND (r.completada_en AT TIME ZONE $2)::date=(($3::timestamptz AT TIME ZONE $2)::date-2)) AS ok`
-          const params=ignoreTime?[task.id,task.id_zona||null]:[task.id,zone,env.ahora,task.id_zona||null]
-          watered=(await db.query(query,params)).rows[0].ok
-        }
-        if (!watered) reasons.push('Falta un riego de la sección del cultivo en la fecha local de hace dos días.')
-      }
-      if (!ignoreTime&&!sunny(env)) reasons.push(env.clima?'Se necesita sol o tiempo mayormente soleado, de día y sin lluvia.':'No se pudo comprobar el clima; vuelve a intentarlo.')
-      break
-    }
-    case 'ritual_agradecimiento':
-      if(!ignoreTime&&zone&&(localDate(env.ahora,zone).slice(-2)!=='15'||task.clave_generacion!==`ritual:${localDate(env.ahora,zone)}`))
-        reasons.push('El ritual es opcional y solo se puede marcar el día 15 del mes correspondiente.')
-      break
-    case 'secado_almacenamiento':
-      if (!task.secado_iniciado_en) reasons.push('Falta registrar el inicio del secado a la sombra.')
-      else if (!ignoreTime&&zone && daysBetween(task.secado_iniciado_en,env.ahora,zone)<10) reasons.push('Todavía no llegó el día 10 del secado.')
-      break
-    default:
-      pending=true;reasons.push('Esta actividad todavía tiene reglas de disponibilidad pendientes de definir.')
-  }
-  return { estado:reasons.length?(pending?'pendiente_configuracion':'no_disponible'):'disponible',
+  const ctx={env,zone:env.zonaHoraria,ignoreTime:ignoreTemporalRestrictions(env),
+    reason:message=>{ reasons.push(message) },
+    pending:message=>{ reasons.push(message);pending=true }}
+  commonReasons(task,ctx)
+  await (ACTIVITY_RULES.get(task.codigo_actividad) || undefinedRule)(db,task,ctx)
+  return { estado:availabilityState(reasons,pending),
     puedeCompletar:reasons.length===0,motivos:[...new Set(reasons)],confirmacionesRequeridas:required,decisionesRequeridas:decisions }
 }
 export async function assertAvailable(db,task,env,body) {
