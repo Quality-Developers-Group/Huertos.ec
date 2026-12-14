@@ -7,7 +7,7 @@
     "predev": "pnpm install",
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "test": "node --test --test-concurrency=1 --test-timeout=30000 test/*.test.js",
     "preview": "vite preview"
   },
