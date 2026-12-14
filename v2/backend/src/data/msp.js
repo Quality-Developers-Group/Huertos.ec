@@ -20,9 +20,9 @@ export const requireMinistry = (db) => async (req, res, next) => {
   }
 }
 
-export async function recordAudit(db, usuarioId, accion, gremioId = null) {
-  await db.query('INSERT INTO auditoria_ministerio(id_usuario,accion,id_gremio) VALUES($1,$2,$3)',
-    [usuarioId, accion, gremioId])
+export async function recordAudit(db, usuarioId, accion, gremioId = null, { huertoId = null, detalle = {} } = {}) {
+  await db.query('INSERT INTO auditoria_ministerio(id_usuario,accion,id_gremio,id_huerto,detalle) VALUES($1,$2,$3,$4,$5)',
+    [usuarioId, accion, gremioId, huertoId, JSON.stringify(detalle)])
 }
 
 export async function readGuildDetail(db, gremioId) {
