@@ -11,6 +11,8 @@ import plantasRoutes from './routes/plantas.routes.js'
 import perfilRoutes from './routes/perfil.routes.js'
 import recordatoriosRoutes from './routes/recordatorios.routes.js'
 import { createMspRouter } from './routes/msp.routes.js'
+import { createEvidenciasRouter, createEvidenciasMspRouter } from './routes/evidencias.routes.js'
+import { createSupabaseStorage } from './data/evidenciaStorage.js'
 
 const app = express()
 const PORT = process.env.PORT || 3001
@@ -50,10 +52,13 @@ app.get('/api/health', (req, res) => {
 // Rutas de la API
 app.use('/api/auth', authRoutes)
 app.use('/api/gremios', gremiosRoutes)
+const evidenceStorage = createSupabaseStorage()
+app.use('/api/huertos/:id/evidencias', createEvidenciasRouter({ db: { query }, storage: evidenceStorage }))
 app.use('/api/huertos', huertosRoutes)
 app.use('/api/plantas', plantasRoutes)
 app.use('/api/perfil', perfilRoutes)
 app.use('/api/recordatorios', recordatoriosRoutes)
+app.use('/api/msp/evidencias', createEvidenciasMspRouter({ db: { query }, transaction, storage: evidenceStorage }))
 app.use('/api/msp', createMspRouter({ db: { query }, transaction }))
 
 // Manejo de rutas inexistentes
