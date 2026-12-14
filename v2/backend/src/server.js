@@ -13,8 +13,10 @@ import recordatoriosRoutes from './routes/recordatorios.routes.js'
 import { createMspRouter } from './routes/msp.routes.js'
 import { createEvidenciasRouter, createEvidenciasMspRouter } from './routes/evidencias.routes.js'
 import { createSupabaseStorage } from './data/evidenciaStorage.js'
+import { bodyErrorHandler, securityHeaders } from './config/security.js'
 
 const app = express()
+app.disable('x-powered-by')
 const PORT = process.env.PORT || 3001
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173'
 
@@ -34,9 +36,11 @@ app.locals.sessionStore = sessionStore
 app.set('trust proxy', 1)
 
 // Middlewares globales (las sesiones deben ir antes de las rutas)
+app.use(securityHeaders())
 app.use(cors({ origin: FRONTEND_URL, credentials: true }))
 app.use(express.json())
-app.use(morgan('dev'))
+// En producción, formato estándar de registro de accesos; en desarrollo, el formato breve con colores.
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 app.use(sessionMiddleware(sessionStore))
 
 // Estado de la API
@@ -65,6 +69,9 @@ app.use('/api/msp', createMspRouter({ db: { query } }))
 app.use((req, res) => {
   res.status(404).json({ error: `Ruta ${req.method} ${req.url} no encontrada.` })
 })
+
+// Errores del cuerpo de la petición (JSON inválido o demasiado grande)
+app.use(bodyErrorHandler)
 
 // Manejo de errores global
 app.use((err, req, res, next) => {
