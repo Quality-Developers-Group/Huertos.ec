@@ -8,6 +8,15 @@ const TEXTOS={ritualAmanecer:'Realicé el ritual al amanecer',cultivoListo:'El c
   seco:'El lote está seco',empacado:'Está empacado',etiquetado:'Está etiquetado',almacenado:'Está almacenado'}
 const PARTES=['hojas','flores','frutos','semillas','raices']
 
+function mensajeInscripcion(puedeCompletar, lista, bloqueos) {
+  if (!puedeCompletar) {
+    return `Inscripción confirmada. La tarea seguirá pendiente: ${bloqueos.join(' ') || 'espera a que se actualice su disponibilidad.'}`
+  }
+  return lista
+    ? 'Inscripción confirmada. Ya puedes completar la actividad.'
+    : 'Inscripción confirmada. Completa las confirmaciones para habilitar el botón.'
+}
+
 function Tarea({tarea,checklist,ejecutar,ocupado,nombreCultivo,onCosechar}) {
   const [confirmaciones,setConfirmaciones]=useState({})
   const state=tarea.disponibilidad
@@ -25,9 +34,7 @@ function Tarea({tarea,checklist,ejecutar,ocupado,nombreCultivo,onCosechar}) {
       {state?.motivos?.map(m=><p key={m}>{m}</p>)}
       {tarea.modalidad==='grupal'&&!tarea.yaInscrito && <button disabled={ocupado} onClick={()=>ejecutar(()=>checklist.inscribirse(tarea.id))}>Inscribirme en la jornada</button>}
       {tarea.modalidad==='grupal'&&tarea.yaInscrito&&<p role="status" className={styles.estadoInscripcion}>
-        {state?.puedeCompletar
-          ? (lista?'Inscripción confirmada. Ya puedes completar la actividad.':'Inscripción confirmada. Completa las confirmaciones para habilitar el botón.')
-          : `Inscripción confirmada. La tarea seguirá pendiente: ${bloqueos.join(' ')||'espera a que se actualice su disponibilidad.'}`}
+        {mensajeInscripcion(state?.puedeCompletar, lista, bloqueos)}
       </p>}
       {!state&&<p role="status">No se pudo consultar la disponibilidad. Actualiza las actividades para revisar los requisitos.</p>}
       {!esCosecha&&requeridas.map(c=><label key={c}><input type="checkbox" checked={confirmaciones[c]===true} disabled={ocupado}
