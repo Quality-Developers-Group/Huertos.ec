@@ -41,7 +41,13 @@ function CrearGremio() {
   useEffect(() => {
     const controller = new AbortController()
     fetch('/api/gremios/configuracion', { signal: controller.signal, credentials: 'include' })
-      .then(async (res) => { const data = await res.json(); if (!res.ok) throw new Error(data.error); return data })
+      .then(async (res) => {
+        const data = await res.json()
+        if (!res.ok) {
+          throw new Error(data.error)
+        }
+        return data
+      })
       .then(setConfiguracion)
       .catch((err) => { if (!controller.signal.aborted) setError(err.message) })
     return () => controller.abort()

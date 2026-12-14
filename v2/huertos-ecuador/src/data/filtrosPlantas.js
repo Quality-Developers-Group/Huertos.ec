@@ -26,6 +26,12 @@ export function mostrarRangoAltitud(planta) {
   return `${planta.altitudMinima}–${planta.altitudMaxima} m\u00a0s.\u00a0n.\u00a0m.`
 }
 
+function intersectaPiso({ altitudMinima, altitudMaxima }, piso) {
+  if (!piso) return true
+  const alcanzaMinimo = piso.max === Infinity ? altitudMaxima > piso.min : altitudMaxima >= piso.min
+  return alcanzaMinimo && altitudMinima <= piso.max
+}
+
 export function filtrarPlantas(plantas, {
   busqueda = '', tipo = '', region = '', piso = '', altitudHuerto = null, compatibles = altitudHuerto != null,
 }) {
@@ -42,10 +48,7 @@ export function filtrarPlantas(plantas, {
     if (!tieneRango(planta)) return false
 
     const { altitudMinima, altitudMaxima } = planta
-    if (intervalo) {
-      const alcanzaMinimo = intervalo.max === Infinity ? altitudMaxima > intervalo.min : altitudMaxima >= intervalo.min
-      if (!alcanzaMinimo || altitudMinima > intervalo.max) return false
-    }
-    return altitudHuerto == null || (altitudMinima <= altitudHuerto && altitudHuerto <= altitudMaxima)
+    return intersectaPiso(planta, intervalo)
+      && (altitudHuerto == null || (altitudMinima <= altitudHuerto && altitudHuerto <= altitudMaxima))
   })
 }
