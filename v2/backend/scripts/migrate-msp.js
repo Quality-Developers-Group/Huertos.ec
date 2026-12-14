@@ -42,7 +42,7 @@ try {
   if (after.length !== created.length) throw new Error('Las tablas resultantes no coinciden con lo esperado.')
   console.log(`Tablas MSP verificadas: ${after.join(', ')}`)
   await db.query(apply ? 'COMMIT' : 'ROLLBACK')
-  console.log(apply ? 'Migraciones 009-012 y 017 confirmadas.' : 'Simulación terminada; cambios revertidos. Usa --apply para confirmar.')
+  console.log(apply ? 'Migraciones 009-012, 017 y 018 confirmadas.' : 'Simulación terminada; cambios revertidos. Usa --apply para confirmar.')
 } catch (error) {
   if (db) await db.query('ROLLBACK').catch(() => {})
   console.error('No se aplicaron las migraciones MSP:', error.code || error.message)
