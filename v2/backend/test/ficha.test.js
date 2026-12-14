@@ -33,7 +33,7 @@ test('ficha incompleta: señala cada campo faltante', () => {
 })
 
 test('ficha inválida: área, fecha, altitud, catálogos y subtipos ajenos', () => {
-  for (const areaM2 of [0, -5, '0', 'abc', null, 1_000_001, Infinity]) {
+  for (const areaM2 of [0, -5, '0', 'abc', null, 1_000_001, Infinity, 0.001, '0.001', 0.004, 1e-9]) {
     assert.ok(validateFicha({ ...valida, areaM2 }, catalogos, hoy).errores.areaM2, `área ${areaM2}`)
   }
   for (const fechaVisita of ['2026-12-13', '2026-02-30', '10/12/2026', '']) {
@@ -47,4 +47,11 @@ test('ficha inválida: área, fecha, altitud, catálogos y subtipos ajenos', () 
   assert.ok(validateFicha({ ...valida, idSubdiseno: 3 }, catalogos, hoy).errores.idSubdiseno, 'Paredes no es de En tierra')
   assert.ok(validateFicha({ ...valida, observaciones: 'x'.repeat(1001) }, catalogos, hoy).errores.observaciones)
   assert.ok(validateFicha({ ...valida, observaciones: 5 }, catalogos, hoy).errores.observaciones)
+})
+
+test('el área se redondea a 2 decimales antes de validar: 0.005 es válida y 0.001 no', () => {
+  assert.equal(validateFicha({ ...valida, areaM2: 0.005 }, catalogos, hoy).values.areaM2, 0.01)
+  assert.equal(validateFicha({ ...valida, areaM2: '0.01' }, catalogos, hoy).values.areaM2, 0.01)
+  assert.equal(validateFicha({ ...valida, areaM2: 120.456 }, catalogos, hoy).values.areaM2, 120.46)
+  assert.match(validateFicha({ ...valida, areaM2: 0.001 }, catalogos, hoy).errores.areaM2, /0,01/)
 })

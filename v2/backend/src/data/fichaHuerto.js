@@ -41,9 +41,10 @@ export function validateFicha(body, catalogos, now = new Date()) {
   else errores.fechaVisita = 'Ingresa una fecha de visita válida que no sea futura.'
 
   const area = typeof b.areaM2 === 'string' && b.areaM2.trim() !== '' ? Number(b.areaM2) : b.areaM2
-  if (typeof area === 'number' && Number.isFinite(area) && area > 0 && area <= 1_000_000) {
-    values.areaM2 = Math.round(area * 100) / 100
-  } else errores.areaM2 = 'El área debe ser un número mayor que cero (máximo 1 000 000 m²).'
+  // La columna guarda 2 decimales: se redondea antes de validar para que 0.001 no pase como positivo y llegue a la base como 0.00.
+  const areaRedondeada = typeof area === 'number' && Number.isFinite(area) ? Math.round(area * 100) / 100 : null
+  if (areaRedondeada !== null && areaRedondeada >= 0.01 && areaRedondeada <= 1_000_000) values.areaM2 = areaRedondeada
+  else errores.areaM2 = 'El área debe estar entre 0,01 y 1 000 000 m² (máximo 2 decimales).'
 
   const diseno = catalogos.disenos.find((d) => d.id === asId(b.idDiseno))
   if (diseno) values.idDiseno = diseno.id

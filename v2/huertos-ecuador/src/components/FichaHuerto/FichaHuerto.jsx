@@ -18,7 +18,9 @@ function validar(v) {
   const e = {}
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v.fechaVisita) || v.fechaVisita > hoy()) e.fechaVisita = 'Ingresa una fecha de visita válida que no sea futura.'
   const area = Number(v.areaM2)
-  if (v.areaM2 === '' || !Number.isFinite(area) || area <= 0) e.areaM2 = 'El área debe ser un número mayor que cero.'
+  if (v.areaM2 === '' || !Number.isFinite(area) || Math.round(area * 100) / 100 < 0.01 || area > 1_000_000) {
+    e.areaM2 = 'El área debe estar entre 0,01 y 1 000 000 m² (máximo 2 decimales).'
+  }
   if (!v.idDiseno) e.idDiseno = 'Elige un diseño de huerto.'
   if (!v.idSubdiseno) e.idSubdiseno = 'Elige el tipo de huerto.'
   if (!v.idCerca) e.idCerca = 'Elige un tipo de cerca.'

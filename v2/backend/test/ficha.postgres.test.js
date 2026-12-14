@@ -96,6 +96,12 @@ test('PostgreSQL HU-012: la ficha se valida, versiona y audita; solo el supervis
     assert.equal(mala.status, 400)
     const cuerpo = await mala.json()
     assert.deepEqual(Object.keys(cuerpo.campos).sort(), ['areaM2', 'idSubdiseno', 'idSuelo'])
+    // Un área que se redondea a 0.00 se rechaza con 400 en el campo, no con 503.
+    for (const areaM2 of [0.001, '0.004']) {
+      const chica = await pedir('/api/msp/huertos/42/ficha', msp, 'PUT', { ...ficha, areaM2 })
+      assert.equal(chica.status, 400, `área ${areaM2}`)
+      assert.deepEqual(Object.keys((await chica.json()).campos), ['areaM2'])
+    }
     assert.equal((await pedir('/api/msp/huertos/999/ficha', msp, 'PUT', ficha)).status, 404)
     assert.equal((await pedir('/api/msp/huertos/abc/ficha', msp, 'PUT', ficha)).status, 400)
     assert.equal((await pool.query('SELECT count(*)::int AS n FROM revision_huerto')).rows[0].n, 0)
