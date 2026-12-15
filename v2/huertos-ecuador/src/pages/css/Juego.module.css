@@ -187,5 +187,20 @@
 @media (max-width: 720px) {
   .avatar { width: 60px; height: 60px; font-size: 28px; }
   .placa { padding: 6px 10px 6px 22px; font-size: 9px; }
-  .estados { top: auto; right: 14px; bottom: 90px; flex-direction: column; gap: 8px; }
+  .estados { top: auto; right: 14px; bottom: 100px; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .altitudHuerto { position: static; max-width: 190px; font-size: 9px; text-align: right; }
+}
+
+@media (max-width: 480px) {
+  .avatar { width: 48px; height: 48px; font-size: 22px; }
+  .placa { display: none; }           /* ocupa demasiado en 360px; solo se muestra el avatar */
+  .lateral { right: 14px; }
+  .estados { right: 12px; bottom: 96px; gap: 6px; }
+  .altitudHuerto { font-size: 8px; max-width: 185px; }
+  .principales > *, .herramientas > * { width: 52px; }
+  .principales > * button, .herramientas > * button { width: 52px; height: 52px; --tamano-icono: 40px; }
+  .principales > * > span:not([role="tooltip"]),
+  .herramientas > * > span:not([role="tooltip"]) { font-size: 6px; }
+  .zonas { gap: 8px; padding: 6px 10px; font-size: 9px; }
+  .avisoSiembra { top: 80px; left: 12px; right: 12px; }
 }
