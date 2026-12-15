@@ -5,7 +5,7 @@ import { presenceConfig } from '../config/presence.js'
 // El WHERE también evita escrituras duplicadas entre dos backends independientes.
 export async function touchSharedPresence(req, knownLastSeen, dbQuery = query, now = Date.now()) {
   if (req.session.source !== 'postgres') return
-  const known = knownLastSeen ? new Date(knownLastSeen).getTime() : NaN
+  const known = knownLastSeen ? new Date(knownLastSeen).getTime() : Number.NaN
   if (Number.isFinite(known)) {
     req.session.presenceDueAt = known + presenceConfig.updateIntervalMs
     req.session.sharedLastSeen = new Date(known).toISOString()

@@ -84,4 +84,7 @@ async function uploadAll() {
   console.log(`Errores: ${errors}`)
 }
 
-uploadAll()
+uploadAll().catch((error) => {
+  console.error('No se pudo completar la subida:', error.message)
+  process.exitCode = 1
+})

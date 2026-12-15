@@ -1,6 +1,8 @@
 import { useApiData } from './useApiData'
-import { authenticatedFetch } from '../authSession'
-export function usePerfil(usuarioId) {
+import { authenticatedFetch, idPositivo } from '../authSession'
+export function usePerfil(usuarioIdRecibido) {
+  // El ID puede venir del navegador: solo se usa en la URL si es un entero positivo.
+  const usuarioId = idPositivo(usuarioIdRecibido)
   const { data, recargar, ...state } = useApiData(usuarioId ? `/api/perfil/${usuarioId}` : null)
   async function guardarDescripcion(descripcion) {
     const res = await authenticatedFetch(`/api/perfil/${usuarioId}/descripcion`, {
