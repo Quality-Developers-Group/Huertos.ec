@@ -201,7 +201,7 @@ export async function panel(db,user,garden,env) {
         crecienteOLlena:lunarWindow(env.ahora,env.zonaHoraria,[1,2]),menguante:lunarWindow(env.ahora,env.zonaHoraria,[3])}:null}}
 }
 
-export async function createZone(db,user,garden,body,env) {
+export async function createZone(db,user,garden,body) {
   await member(db,user,garden)
   const zona=Number(body?.zona),parcela=Number(body?.parcela)
   const layout=await gardenLayout(db,garden)

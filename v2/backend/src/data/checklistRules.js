@@ -62,7 +62,9 @@ function preparationSectionReasons(task,ctx) {
 
 // Una tarea futura espera su fecha; algunas actividades se permiten durante todo el día local programado.
 function scheduledLater(task,{env,zone}) {
-  if(!task.programada_para||!(new Date(task.programada_para)>new Date(env.ahora))) return false
+  // Una fecha inválida nunca cuenta como futura.
+  const future=new Date(task.programada_para)>new Date(env.ahora)
+  if(!task.programada_para||!future) return false
   return !(SAME_DAY_ACTIVITIES.includes(task.codigo_actividad)
     && zone && localDate(task.programada_para,zone)===localDate(env.ahora,zone))
 }

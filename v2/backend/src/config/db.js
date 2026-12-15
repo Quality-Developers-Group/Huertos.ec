@@ -1,9 +1,7 @@
 import pkg from 'pg'
 import dotenv from 'dotenv'
-import path from 'path'
 import { fileURLToPath } from 'node:url'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
 dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)) })
 
 const { Pool } = pkg
@@ -33,7 +31,7 @@ export async function checkDbConnection() {
     return true
   } catch (err) {
     connected = false
-    throw new Error(`No se pudo conectar a PostgreSQL (${err.code || 'CONNECTION_FAILED'}).`)
+    throw new Error(`No se pudo conectar a PostgreSQL (${err.code || 'CONNECTION_FAILED'}).`, { cause: err })
   }
 }
 
