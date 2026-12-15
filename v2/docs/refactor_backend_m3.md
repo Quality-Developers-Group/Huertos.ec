@@ -26,6 +26,7 @@ Para que no vuelvan a aparecer, el backend tiene ahora su propio `pnpm lint` (`e
 | Expresión regular superlineal | `postgres.js` (`growthDays`) | Búsqueda por número con expresiones ancladas. Con 40 000 dígitos el original tardaba 581 ms y la nueva versión menos de 1 ms. El texto viene del catálogo de plantas, no del usuario, por lo que el riesgo era bajo. |
 | Expresión regular con complejidad 22 | `watering.js` | Se separan la fecha y hora de la zona horaria. Acepta exactamente los mismos formatos. |
 | Cabecera `X-Powered-By` | `server.js` | Se desactiva. |
+| Complejidad cognitiva 35 | `fichaHuerto.js` (`validateFicha`, llegó con el PR #124) | Un validador por campo y uno común para los pares diseño y tipo, y cerca y material. Conserva los mensajes y su orden. |
 
 ## Revisión de seguridad
 
@@ -46,9 +47,9 @@ Para que no vuelvan a aparecer, el backend tiene ahora su propio `pnpm lint` (`e
 
 ## Verificación
 
-- **Pruebas del backend:** 88 de 88 con PostgreSQL 16 local, incluidas las de integración. Son las 80 existentes y 8 nuevas, en `security.test.js`, `watering.test.js` y `private-routes.test.js`, para cabeceras, límites, JSON inválido, ReDoS, formatos de fecha y rutas privadas.
+- **Pruebas del backend:** 94 de 94 con PostgreSQL 16 local, incluidas las de integración y las de la ficha física. Entre ellas hay 8 nuevas de este refactor, en `security.test.js`, `watering.test.js` y `private-routes.test.js`, para cabeceras, límites, JSON inválido, ReDoS, formatos de fecha y rutas privadas.
 - **Lint:** `pnpm lint` en `v2/backend`, 0 errores y 0 avisos.
-- **Equivalencia:** el código original y el refactorizado se ejecutaron con las mismas 5000 entradas aleatorias. La base de datos se simuló y se registró cada consulta. Resultado: **0 diferencias** en resultados, errores y secuencia de consultas (78 571 consultas comparadas en la sincronización). Se recorrieron los 15 tipos de aviso, los 4 estados de disponibilidad y todos los errores de configuración de cultivos.
+- **Equivalencia:** el código original y el refactorizado se ejecutaron con las mismas 5000 entradas aleatorias. La base de datos se simuló y se registró cada consulta. Resultado: **0 diferencias** en resultados, errores y secuencia de consultas (78 571 consultas comparadas en la sincronización). Se recorrieron los 15 tipos de aviso, los 4 estados de disponibilidad y todos los errores de configuración de cultivos. La validación de la ficha se comparó aparte con 20 000 entradas aleatorias, también con 0 diferencias en valores, errores y su orden.
 - **Servidor real contra Supabase:**
   - responde `/api/health` con las cabeceras de seguridad y sin `X-Powered-By`;
   - un JSON mal formado devuelve 400;
