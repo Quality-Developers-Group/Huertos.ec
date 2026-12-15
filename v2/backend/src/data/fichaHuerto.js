@@ -34,55 +34,63 @@ export async function readCatalogs(db) {
 const asId = (value) => (typeof value === 'number' || (typeof value === 'string' && /^\d+$/.test(value))) && Number(value) > 0
   ? Number(value) : null
 
+// Cada validador anota en r el valor limpio de su campo o su error.
+function validarFechaVisita(b, r, now) {
+  if (isValidBirthDate(b.fechaVisita, now)) r.values.fechaVisita = b.fechaVisita
+  else r.errores.fechaVisita = 'Ingresa una fecha de visita válida que no sea futura.'
+}
+
+function validarArea(b, r) {
+  const area = typeof b.areaM2 === 'string' && b.areaM2.trim() !== '' ? Number(b.areaM2) : b.areaM2
+  // La columna guarda 2 decimales: se redondea antes de validar para que 0.001 no pase como positivo y llegue a la base como 0.00.
+  const redondeada = typeof area === 'number' && Number.isFinite(area) ? Math.round(area * 100) / 100 : null
+  if (redondeada !== null && redondeada >= 0.01 && redondeada <= 1_000_000) r.values.areaM2 = redondeada
+  else r.errores.areaM2 = 'El área debe estar entre 0,01 y 1 000 000 m² (máximo 2 decimales).'
+}
+
+// Un elemento del catálogo y su opción dependiente: diseño y tipo, o cerca y material.
+function validarPar(b, r, { lista, campo, hijos, campoHijo, falta, faltaHijo, faltaPadre }) {
+  const padre = lista.find((p) => p.id === asId(b[campo]))
+  if (padre) r.values[campo] = padre.id
+  else r.errores[campo] = falta
+  const hijo = padre?.[hijos].find((h) => h.id === asId(b[campoHijo]))
+  if (hijo) r.values[campoHijo] = hijo.id
+  else r.errores[campoHijo] = padre ? faltaHijo : faltaPadre
+}
+
+function validarAltitud(b, r) {
+  const altitud = b.altitudMsnm === '' || b.altitudMsnm == null ? null : Number(b.altitudMsnm)
+  if (altitud === null) r.values.altitudMsnm = null
+  else if (Number.isInteger(altitud) && altitud >= 0 && altitud <= 6400) r.values.altitudMsnm = altitud
+  else r.errores.altitudMsnm = 'La altitud debe ser un número entero entre 0 y 6400 m s. n. m.'
+}
+
+function validarObservaciones(b, r) {
+  const observaciones = typeof b.observaciones === 'string' ? b.observaciones.trim() : ''
+  if (b.observaciones != null && typeof b.observaciones !== 'string') r.errores.observaciones = 'Las observaciones deben ser texto.'
+  else if (observaciones.length > 1000) r.errores.observaciones = 'Las observaciones admiten hasta 1000 caracteres.'
+  else r.values.observaciones = observaciones || null
+}
+
 // Devuelve los valores limpios y un error por campo, para señalarlos todos a la vez.
 export function validateFicha(body, catalogos, now = new Date()) {
   const b = body && typeof body === 'object' ? body : {}
-  const errores = {}
-  const values = {}
-
-  if (isValidBirthDate(b.fechaVisita, now)) values.fechaVisita = b.fechaVisita
-  else errores.fechaVisita = 'Ingresa una fecha de visita válida que no sea futura.'
-
-  const area = typeof b.areaM2 === 'string' && b.areaM2.trim() !== '' ? Number(b.areaM2) : b.areaM2
-  // La columna guarda 2 decimales: se redondea antes de validar para que 0.001 no pase como positivo y llegue a la base como 0.00.
-  const areaRedondeada = typeof area === 'number' && Number.isFinite(area) ? Math.round(area * 100) / 100 : null
-  if (areaRedondeada !== null && areaRedondeada >= 0.01 && areaRedondeada <= 1_000_000) values.areaM2 = areaRedondeada
-  else errores.areaM2 = 'El área debe estar entre 0,01 y 1 000 000 m² (máximo 2 decimales).'
-
-  const diseno = catalogos.disenos.find((d) => d.id === asId(b.idDiseno))
-  if (diseno) values.idDiseno = diseno.id
-  else errores.idDiseno = 'Elige un diseño de huerto.'
-  const subdiseno = diseno?.subdisenos.find((s) => s.id === asId(b.idSubdiseno))
-  if (subdiseno) values.idSubdiseno = subdiseno.id
-  else if (diseno) errores.idSubdiseno = 'Elige un tipo que pertenezca al diseño elegido.'
-  else errores.idSubdiseno = 'Elige primero el diseño.'
-
-  const cerca = catalogos.cercas.find((c) => c.id === asId(b.idCerca))
-  if (cerca) values.idCerca = cerca.id
-  else errores.idCerca = 'Elige un tipo de cerca.'
-  const subcerca = cerca?.subcercas.find((s) => s.id === asId(b.idSubcerca))
-  if (subcerca) values.idSubcerca = subcerca.id
-  else if (cerca) errores.idSubcerca = 'Elige un material que pertenezca a la cerca elegida.'
-  else errores.idSubcerca = 'Elige primero la cerca.'
-
+  const r = { errores: {}, values: {} }
+  validarFechaVisita(b, r, now)
+  validarArea(b, r)
+  validarPar(b, r, { lista: catalogos.disenos, campo: 'idDiseno', hijos: 'subdisenos', campoHijo: 'idSubdiseno',
+    falta: 'Elige un diseño de huerto.', faltaHijo: 'Elige un tipo que pertenezca al diseño elegido.', faltaPadre: 'Elige primero el diseño.' })
+  validarPar(b, r, { lista: catalogos.cercas, campo: 'idCerca', hijos: 'subcercas', campoHijo: 'idSubcerca',
+    falta: 'Elige un tipo de cerca.', faltaHijo: 'Elige un material que pertenezca a la cerca elegida.', faltaPadre: 'Elige primero la cerca.' })
   for (const [campo, lista, mensaje] of [['idSuelo', catalogos.suelos, 'Elige un tipo de suelo.'],
     ['idRiego', catalogos.riegos, 'Elige un tipo de riego.'], ['idAbono', catalogos.abonos, 'Elige un tipo de abono.']]) {
     const item = lista.find((i) => i.id === asId(b[campo]))
-    if (item) values[campo] = item.id
-    else errores[campo] = mensaje
+    if (item) r.values[campo] = item.id
+    else r.errores[campo] = mensaje
   }
-
-  const altitud = b.altitudMsnm === '' || b.altitudMsnm == null ? null : Number(b.altitudMsnm)
-  if (altitud === null) values.altitudMsnm = null
-  else if (Number.isInteger(altitud) && altitud >= 0 && altitud <= 6400) values.altitudMsnm = altitud
-  else errores.altitudMsnm = 'La altitud debe ser un número entero entre 0 y 6400 m s. n. m.'
-
-  const observaciones = typeof b.observaciones === 'string' ? b.observaciones.trim() : ''
-  if (b.observaciones != null && typeof b.observaciones !== 'string') errores.observaciones = 'Las observaciones deben ser texto.'
-  else if (observaciones.length > 1000) errores.observaciones = 'Las observaciones admiten hasta 1000 caracteres.'
-  else values.observaciones = observaciones || null
-
-  return { errores, values }
+  validarAltitud(b, r)
+  validarObservaciones(b, r)
+  return r
 }
 
 const SELECT_REVISION = `SELECT r.id_revision::text AS id, r.fecha_visita::text AS "fechaVisita", r.area_m2::float8 AS "areaM2",

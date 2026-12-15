@@ -21,3 +21,14 @@ test('riego rechaza cuerpos, claves, selecciones y cultivos inválidos', () => {
     assert.throws(() => wateringInput(body), { status: 400 })
   }
 })
+
+test('riego acepta la fecha de siembra con segundos, fracción opcional y zona horaria', () => {
+  const acepta = (fechaSiembra) => wateringInput({ claveSolicitud, cultivos: [{ plantaId: '3', fechaSiembra }] }).cultivos[0].fechaSiembra
+  for (const fecha of ['2026-11-08T10:00:00Z', '2026-11-08 10:00:00+05', '2026-11-08T10:00:00.1-0530', '2026-11-08 10:00:00.123456+05:30']) {
+    assert.equal(acepta(fecha), fecha)
+  }
+  for (const fecha of ['2026-11-08T10:00:00', '2026-11-08T10:00:00.1234567Z', '2026-11-08T10:00:00z', '2026-11-08T10:00:00+5',
+    '2026-11-08T10:00:00+05:3', '2026-11-08T10:00:00ZZ', '2026-11-08T10:00Z', '2026-13-08T10:00:00Z']) {
+    assert.throws(() => acepta(fecha), { status: 400 }, fecha)
+  }
+})
