@@ -137,7 +137,7 @@ const ACTIVITY_RULES=new Map([
     if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,[0])) reason('Retirar maleza requiere el día de luna nueva, el anterior o el siguiente.')
     if (!ignoreTime&&!sunny(env)) reason(sunnyReason(env,'Retirar maleza requiere sol o tiempo mayormente soleado y sin lluvia.'))
   }],
-  ['siembra',(db,task,{env,reason})=>{ sowingReasons(task.preparada_en,env).forEach(reason) }],
+  ['siembra',(db,task,{env,reason})=>{ sowingReasons(task.preparada_en,env).forEach((motivo)=>reason(motivo)) }],
   ['preparacion_tierra',(db,task,{env,zone,ignoreTime,reason})=>{
     if (!task.maleza_retirada_en) reason('Primero debe completarse Retirar maleza en este ciclo de la zona.')
     if (!ignoreTime&&zone && !lunarWindow(env.ahora,zone,[0])) reason('La preparación de la tierra requiere luna oscura (el día de luna nueva o uno de los días contiguos).')

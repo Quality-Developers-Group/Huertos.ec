@@ -126,5 +126,11 @@ END $$;
 CREATE TRIGGER sincronizar_membresia_gremio AFTER INSERT OR UPDATE OR DELETE ON huertos.miembro_gremio
   FOR EACH ROW EXECUTE FUNCTION huertos.sincronizar_membresia_gremio();
 
-UPDATE huertos.gremio g SET puntos_gremio=(SELECT COALESCE(sum(COALESCE(u.puntos,0)),0)
-  FROM huertos.miembro_gremio m JOIN huertos.usuario_general u USING(id_usuario) WHERE m.id_gremio=g.id_gremio);
+-- Total inicial de cada gremio: la suma de sus miembros, o 0 si no tiene. El LEFT JOIN desde gremio cubre todos.
+UPDATE huertos.gremio g SET puntos_gremio=t.total
+FROM (SELECT g2.id_gremio, COALESCE(sum(COALESCE(u.puntos,0)),0) AS total
+  FROM huertos.gremio g2
+  LEFT JOIN huertos.miembro_gremio m ON m.id_gremio=g2.id_gremio
+  LEFT JOIN huertos.usuario_general u ON u.id_usuario=m.id_usuario
+  GROUP BY g2.id_gremio) t
+WHERE g.id_gremio=t.id_gremio;
