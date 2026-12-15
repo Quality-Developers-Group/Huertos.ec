@@ -5,7 +5,9 @@ import { recordWatering } from '../data/watering.js'
 import { saberesHandler } from '../data/saberesAncestrales.js'
 import { workflowHandler, panel, synchronize, createZone, startCycle, configureCrop, finalizeCrop, schedule, sow, finish, startDrying } from '../data/checklistWorkflow.js'
 
-export function createRecordatoriosRouter(db = { query }, runTransaction = transaction, environment) {
+const defaultDb = { query }
+
+export function createRecordatoriosRouter(db = defaultDb, runTransaction = transaction, environment) {
   const router = Router()
   const workflow=(operation,read=false,consultarAltitud=false)=>workflowHandler(db,runTransaction,operation,{read,environment,consultarAltitud})
 

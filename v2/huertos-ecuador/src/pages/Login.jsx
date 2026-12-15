@@ -4,7 +4,7 @@ import Header from '../components/Header/Header'
 import Button from '../components/Button/Button'
 import Tarjeta from '../components/Tarjeta/Tarjeta'
 import styles from './css/Login.module.css'
-import { guardarGremioActivo } from '../authSession'
+import { guardarGremioActivo, guardarUsuarioActual } from '../authSession'
 
 function Login() {
   const navigate = useNavigate()
@@ -28,7 +28,7 @@ function Login() {
       const datos = await res.json()
       if (res.ok) {
         setMensaje(`¡Bienvenido, ${datos.usuario?.nombre || usuario}!`)
-        localStorage.setItem('usuario_actual', JSON.stringify(datos.usuario))
+        guardarUsuarioActual(datos.usuario)
 
         if (datos.usuario?.rol === 'ministerio') {
           guardarGremioActivo(null, null)
