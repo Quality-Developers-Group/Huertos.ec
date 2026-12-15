@@ -10,6 +10,8 @@ Este documento organiza el trabajo de V2 y las evidencias necesarias para revisa
 
 ## Roles y responsabilidades
 
+La revisión del 15 de diciembre detectó una dependencia administrativa de SonarCloud que no estaba cubierta por la configuración de GitHub. Óscar coordina la vinculación y acceso como propietario; Mateo integra y ejecuta el análisis. El [seguimiento actual](seguimiento-diciembre.md#revision-del-15-de-diciembre-sonarcloud-y-cierre) registra el bloqueo y los pendientes de cierre. Un `Quality gate` correcto en GitHub Actions no acredita un análisis de SonarCloud.
+
 | Integrante | Cuenta GitHub | Rol | Trabajo principal |
 |---|---|---|---|
 | Óscar Tamayo | OscarTamayoL | Gestor | Tablero, hitos, seguimiento, organización de la entrega, video e informe |

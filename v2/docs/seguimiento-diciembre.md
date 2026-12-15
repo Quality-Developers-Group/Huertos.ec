@@ -158,3 +158,47 @@ No se atribuye falta de participación a Karen ni a otro integrante por no obser
 - #81–#83: cerrar versión con Mateo, coordinar video y preparar informe cuando existan despliegue, pruebas y revisión. El guion y la estructura del informe están en [Gestión V2](gestion.md); el PDF final y la etiqueta v2.0 todavía no se declaran entregados.
 
 Apoyo de IA: ChatGPT/Codex consultó Issues, PR, CI y configuración del repositorio y actualizó este seguimiento y el listado de herramientas. La revisión humana del PR permanece pendiente.
+
+## Revisión del 15 de diciembre: SonarCloud y cierre
+
+Base consultada: main `8dd2c48`. El PR #113 ya está integrado. Los Issues del gestor #36, #44, #45 y #55 están cerrados. Siguen abiertos #69, #76 y #81–#83; no se declara concluido todo el rol de gestión.
+
+### Bloqueo administrativo de SonarCloud (#46)
+
+La revisión anterior confirmó la configuración de GitHub, pero no verificó la vinculación de SonarCloud. Debe corregirse su conclusión de que #46 no necesitaba intervención del gestor. El 15 de diciembre se observó lo siguiente:
+
+- SonarCloud muestra la pantalla de acceso, sin sesión iniciada en el navegador.
+- GitHub informa cero secretos de repositorio y cero secretos de organización disponibles para Huertos.ec; tampoco hay variables de Actions.
+- main contiene `ci.yml` y `docs.yml`, sin workflow de SonarCloud ni archivo de configuración Sonar. Las correcciones locales con SonarJS no sustituyen un análisis publicado en SonarCloud.
+- No se pudo verificar mediante la API la instalación de la aplicación de Sonar en la organización (respuesta 404). Esto no demuestra que la aplicación no exista: debe comprobarse tras iniciar sesión.
+
+Para importar una organización GitHub, Sonar exige un propietario de esa organización. [Procedimiento oficial](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-organization/creating-organization/importing-github-organization).
+
+| Paso | Responsable | Evidencia de salida |
+|---|---|---|
+| Iniciar sesión con la cuenta GitHub del propietario | Óscar, personalmente | Cuenta correcta en SonarCloud; no compartir contraseñas ni tokens en Issues |
+| Comprobar organización y proyecto existentes antes de crear otros | Óscar con Mateo | Claves reales de organización y proyecto, enlace al panel |
+| Autorizar la aplicación para Huertos.ec si falta vinculación | Propietario de GitHub | Acceso al repositorio concreto, sin ampliar a repositorios ajenos al proyecto |
+| Confirmar que Mateo puede administrar el proyecto y ejecutar análisis | Óscar con Mateo | Acceso comprobado desde la cuenta de Mateo |
+| Configurar credencial de análisis si se usa GitHub Actions | Propietario autorizado | Secreto `SONAR_TOKEN` en GitHub, nunca en el código ni en documentación |
+| Integrar análisis del código V2 y verificar un resultado real | Mateo, #46 | Workflow/configuración revisados, URL del análisis y commit analizado |
+
+La elección entre análisis automático y Actions debe quedar explícita para evitar duplicar ejecuciones. La evaluación de V2 utiliza las rutas `v2/backend/` y `v2/huertos-ecuador/`, excluyendo la copia V1, dependencias y archivos generados. El resultado de Sonar se registra aunque falle; no se rebajan reglas ni se omiten problemas para obtener una aprobación. No se activa un check obligatorio inexistente que bloquee main.
+
+#46 permanece bloqueado por esta preparación administrativa. Puede prepararse el código del análisis, pero no declararlo conectado hasta comprobar proyecto, acceso y ejecución. No se han creado cuentas, tokens, suscripciones ni aplicaciones durante esta revisión.
+
+### Pendientes propios y condición de cierre
+
+| Issue | Trabajo del gestor que falta | Dependencia externa concreta |
+|---|---|---|
+| #69 | Resolver y registrar con Emilio el alcance final de fotos y el backlog V3 | #65 sigue abierto; comprobar el efecto del revert antes de afirmar que las fotos están entregadas |
+| #76 | Consolidar defectos y evidencias de contribución/revisión de los seis integrantes | Jorge debe completar #74 y Emilio la evaluación con usuarios #75; no inventar resultados |
+| #81 | Verificar estructura, instalación, URL desplegada, commit y versión final con Mateo | Despliegue #72 abierto; conservar V1 y reservar `v2.0` para el candidato aceptado |
+| #82 | Coordinar y comprobar video de 5–10 minutos | Usar el guion de gestión; mostrar los perfiles realmente implementados, URL y versión del despliegue |
+| #83 | Completar informe `Proyecto-Version2-QualityDevelopersGroup.pdf` | Plantilla oficial, resultados QA, enlaces al producto y video, aprendizajes y declaración de IA revisados por el equipo |
+
+En #74 Jorge registró HEC-16, HEC-18 y HEC-21 en Passed para el PR #121 (`e5feb66`), y HEC-19 en Blocked por la medición con usuarios nuevos en escritorio y celular. [Ejecución Qase indicada por Jorge](https://app.qase.io/run/HEC/dashboard/2). Esta revisión recoge su registro; no ejecutó ni verificó personalmente toda la suite en Qase.
+
+Para grabar, cada responsable aporta su tramo al guion existente: Mateo demuestra MSP, seguridad y despliegue; Velky los flujos del jugador; Karen adaptación a dispositivos y diseño; Jorge los resultados y límites de pruebas; Emilio requisitos y alcance; Óscar abre la presentación y muestra repositorio, tablero y enlaces. Es una propuesta de reparto, pendiente de confirmación del equipo. No se fija una reunión ni se declara grabado el video.
+
+La revisión no modifica main, la base de datos ni las implementaciones del equipo. Se presenta mediante PR para revisión humana. Apoyo de IA: Codex consultó GitHub y documentación de Sonar y preparó esta actualización de gestión; las autorizaciones y la validación final permanecen pendientes.
