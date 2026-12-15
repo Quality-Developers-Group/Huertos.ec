@@ -25,6 +25,7 @@ const CAMPOS_USUARIO = {
   id: idPositivo, usuario: texto, nombre: texto, rol: texto, cargo: texto, descripcion: texto, puntos: numero,
   rango: texto, gremioId: idPositivo, gremioNombre: texto, rolGremio: texto, huertoId: idPositivo,
 }
+const CAMPOS_UBICACION = { lat: numero, lng: numero }
 const CAMPOS_GREMIO = { id: idPositivo, nombre: texto, areaTotal: numero, puntos: numero, direccion: texto }
 
 export function guardarUsuarioActual(usuario) {
@@ -35,9 +36,7 @@ export function guardarUsuarioActual(usuario) {
 export function guardarGremioActivo(gremio, huertoId) {
   if (gremio && typeof gremio === 'object') {
     const limpio = soloCampos(gremio, CAMPOS_GREMIO)
-    if (gremio.ubicacion && typeof gremio.ubicacion === 'object') {
-      limpio.ubicacion = { lat: numero(gremio.ubicacion.lat), lng: numero(gremio.ubicacion.lng) }
-    }
+    if (gremio.ubicacion && typeof gremio.ubicacion === 'object') limpio.ubicacion = soloCampos(gremio.ubicacion, CAMPOS_UBICACION)
     localStorage.setItem('gremio_activo', JSON.stringify(limpio))
   } else localStorage.removeItem('gremio_activo')
 
