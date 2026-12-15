@@ -48,8 +48,9 @@ function imagenParcela(cultivo, ocupada, animando, ahora) {
   return animando ? imagenCosecha(cultivo.planta) : imagenCultivo(cultivo, ahora)
 }
 
-function etiquetaParcela(numero, cultivo, ocupada, modo, accion) {
+function etiquetaParcela(numero, cultivo, ocupada, modo, accion, onSembrar) {
   if (ocupada) return `Parcela ${numero}: ${cultivo.planta?.nombre} (${cultivo.cantidad} plantas). ${accion}`
+  if (!onSembrar) return `Parcela ${numero}: libre`
   const detalle = modo ? 'Sin plantas para esta herramienta' : 'Sembrar'
   return `Parcela ${numero}: libre. ${detalle}`
 }
@@ -66,12 +67,12 @@ function Parcela({ numero, rect, tierra, relacion = 1, cultivo, ahora, modo, des
   const accionCultivo = cosechar ? onCosechar : onVerInfo
   const etiquetaCultivo = cosechar ? 'Cosechar' : 'Ver información'
   const accionVisible = regar ? 'Regar' : etiquetaCultivo
-  const etiqueta = etiquetaParcela(numero, cultivo, ocupada, modo, accionVisible)
+  const etiqueta = etiquetaParcela(numero, cultivo, ocupada, modo, accionVisible, onSembrar)
 
   function actuar() {
     if (regar) onRegar(cultivo)
     else if (ocupada) accionCultivo(cultivo)
-    else onSembrar(numero)
+    else onSembrar?.(numero)
   }
 
   // La fase 5 se muestra durante la animación de cosecha.
@@ -90,7 +91,7 @@ function Parcela({ numero, rect, tierra, relacion = 1, cultivo, ahora, modo, des
       className={`${styles.parcela} ${ocupada ? styles.ocupada : styles.libre} ${cosechar ? styles.cosechable : ''} ${regar ? styles.regable : ''}`}
       style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}%`, height: `${alto}%`, overflow: 'visible' }}
       onClick={actuar}
-      disabled={deshabilitada||(Boolean(modo)&&!ocupada)}
+      disabled={deshabilitada || (!ocupada && (!onSembrar || Boolean(modo)))}
       aria-label={etiqueta}
       title={etiqueta}
     >

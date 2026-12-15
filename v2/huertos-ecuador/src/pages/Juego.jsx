@@ -6,12 +6,12 @@ import { useClima } from '../hooks/useClima'
 import { useFaseLunar } from '../hooks/useFaseLunar'
 import { useAhora } from '../hooks/useAhora'
 import { useChecklist } from '../hooks/useChecklist'
-import { fondoHuerto, capacidadParcela, distribucionHuerto } from '../data/parcelasHuerto'
+import { capacidadParcela, distribucionHuerto } from '../data/parcelasHuerto'
 import { cultivosDelChecklist } from '../data/cultivosChecklist'
 import { DURACION_RIEGO_MS, HERRAMIENTAS_HUERTO } from '../data/herramientasHuerto'
-import { iconoHuerto } from '../data/iconosHuerto'
+import { iconoHuerto, mapaEcuador, pinGremio } from '../data/iconosHuerto'
 import { DURACION_COSECHA_MS } from '../data/fasesPlanta'
-import Parcela from '../components/Parcela/Parcela'
+import EscenarioHuerto from '../components/EscenarioHuerto/EscenarioHuerto'
 import ModalCantidadSiembra from '../components/ModalCantidadSiembra/ModalCantidadSiembra'
 import BotonLateral from '../components/BotonLateral/BotonLateral'
 import IconoHerramienta from '../components/BotonLateral/IconoHerramienta'
@@ -30,6 +30,7 @@ const BOTONES = [
   { clave: 'ajustes',       nombre: 'Ajustes',       etiqueta: 'Ajustes',       icono: { src: iconoHuerto('herramientas', 'ajustes') }, descripcion: 'Cambia las opciones de tu cuenta y del juego.', accion: 'panel' },
   { clave: 'gremio',        nombre: 'Gremio',        etiqueta: 'Gremio',        icono: { src: iconoHuerto('herramientas', 'gremio') }, descripcion: 'Mira a tu gremio y su ranking.',               accion: 'ruta', destino: '/gremio' },
   { clave: 'catalogo',      nombre: 'Catálogo',      etiqueta: 'Catálogo',      icono: { src: iconoHuerto('herramientas', 'catalogo') }, descripcion: 'Consulta las plantas disponibles.',            accion: 'ruta', destino: '/catalogo-plantas' },
+  { clave: 'mapa', nombre: 'Mapa nacional', etiqueta: 'Mapa', icono: { src: mapaEcuador, respaldo: pinGremio }, descripcion: 'Visita los huertos del Ecuador.', accion: 'ruta', destino: '/mapa' },
   { clave: 'recordatorios', nombre: 'Recordatorios', etiqueta: 'Recordatorios', icono: { src: iconoHuerto('herramientas', 'recordatorios') }, descripcion: 'Revisa tus tareas pendientes.',                accion: 'pendiente' },
 ]
 
@@ -246,18 +247,13 @@ function Juego() {
     &&`${t.cultivo?.plantaId}:${t.cultivo?.fechaSiembra}`===cultivoParaCosecha.id)
 
   const tipo = huerto.tipo ?? 'surcos'
-  const fondo = fondoHuerto(tipo)
   // El backend envía zonas = [[m² de cada parcela], ...]; si no llega (o es el formato viejo), se calcula aquí.
   const distribucion = Array.isArray(huerto.parcelas?.zonas?.[0])
     ? huerto.parcelas
     : distribucionHuerto(huerto.areaTotal, tipo)
   const zonas = distribucion.zonas
   const zonaActual = Math.min(zona, zonas.length)
-  const habilitadas = fondo.parcelas.slice(0, zonas[zonaActual - 1].length)
   const areaParcela = (numero) => zonas[zonaActual - 1]?.[numero - 1] ?? distribucion.m2PorParcela
-  // Último cultivo no cosechado de cada parcela (los cultivos llegan ordenados por fecha)
-  const cultivoEn = (numero) =>
-    huerto.cultivos.filter((c) => c.zona === zonaActual && c.parcela === numero && !c.cosechado).at(-1)
   const altitudRedondeada = Number.isFinite(huerto.altitudMsnm) ? Math.round(huerto.altitudMsnm) : null
   const etiquetaAltitud = altitudRedondeada !== null ? `Altitud (${altitudRedondeada} msnm)` : 'Altitud (-- msnm)'
   const descripcionAltitud = altitudRedondeada !== null
@@ -306,39 +302,13 @@ function Juego() {
         />
       </div>
 
-      <div className={styles.escenario}
-        style={{ '--relacion': fondo.relacion, backgroundImage: `url(/huertos/${tipo}.png)` }}>
-        {habilitadas.map((rect, i) => (
-          <Parcela
-            key={`${zonaActual}-${i}`}
-            numero={i + 1}
-            rect={rect}
-            relacion={fondo.relacion}
-            tierra={fondo.tierra?.[i]}
-            cultivo={cultivoEn(i + 1)}
-            ahora={ahora}
-            modo={herramientaActiva}
-            deshabilitada={loadingAccion}
-            cosechando={cosechaAnimada != null && cultivoEn(i + 1)?.id === cosechaAnimada}
-            regando={riegoAnimado != null && cultivoEn(i + 1)?.id === riegoAnimado}
-            onSembrar={elegirParcela}
-            onRegar={regarParcela}
-            onCosechar={onCultivoSeleccionado}
-            onVerInfo={setCultivoInfo}
-          />
-        ))}
-      </div>
+      <EscenarioHuerto tipo={tipo} cultivos={huerto.cultivos} zonas={zonas} zonaActual={zonaActual} setZona={setZona}
+        ahora={ahora} onVerInfo={setCultivoInfo} modo={herramientaActiva} deshabilitada={loadingAccion}
+        cosechaAnimada={cosechaAnimada} riegoAnimado={riegoAnimado}
+        onSembrar={elegirParcela} onRegar={regarParcela} onCosechar={onCultivoSeleccionado} />
       {mostrarCursor&&<span ref={cursorHerramienta} className={styles.cursorHerramienta} aria-hidden="true">
         <IconoHerramienta icono={iconoActivo}/>
       </span>}
-
-      {zonas.length > 1 && (
-        <nav className={styles.zonas} aria-label="Zonas del huerto">
-          <button type="button" onClick={() => setZona(zonaActual - 1)} disabled={zonaActual === 1} aria-label="Zona anterior"><img src={iconoHuerto('navegacion', 'flecha_izquierda')} alt="" /></button>
-          <span>Zona {zonaActual} de {zonas.length}</span>
-          <button type="button" onClick={() => setZona(zonaActual + 1)} disabled={zonaActual === zonas.length} aria-label="Zona siguiente"><img src={iconoHuerto('navegacion', 'flecha_derecha')} alt="" /></button>
-        </nav>
-      )}
 
       {/* Botones laterales */}
       <nav className={styles.lateral} aria-label="Menú del juego">

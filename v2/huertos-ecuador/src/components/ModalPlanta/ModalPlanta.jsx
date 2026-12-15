@@ -7,7 +7,8 @@ import iconoAmbienteLocal from '../../assets/iconos/ambiente.png'
 import iconoAbonoLocal from '../../assets/iconos/abono.png'
 import iconoExtrasLocal from '../../assets/iconos/extras.png'
 
-const BUCKET_ICONS_BASE = 'https://aceafqbfposisfmjxgkj.supabase.co/storage/v1/object/public/huertos-assets/iconos'
+import { BUCKET_ICONS_BASE } from '../../data/iconosHuerto'
+
 const LINEAMIENTOS_MSP = 'https://www.salud.gob.ec/wp-content/uploads/2022/09/MSP-Lineamientos-implementaci%D0%B2n-huertos-medicinales-PNA-2017-2.pdf'
 
 export function UsoMedicinal({ uso }) {

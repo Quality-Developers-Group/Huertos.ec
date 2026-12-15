@@ -167,6 +167,11 @@
   gap: 8px;
 }
 
+@media (max-height: 600px) and (min-width: 769px) {
+  .lateral { gap: 12px; }
+  .principales { min-height: 0; overflow-y: auto; padding: 4px; }
+}
+
 .herramientas {
   display: flex;
   justify-content: flex-end;
@@ -243,23 +248,23 @@
 
   .principales {
     position: absolute;
-    top: 68px;
-    left: 12px;
-    right: 12px;
+    top: 66px;
+    left: 8px;
+    right: 8px;
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 6px;
-    --boton-lateral-size: 46px;
-    --boton-lateral-icono: 34px;
+    gap: 2px;
+    --boton-lateral-size: 42px;
+    --boton-lateral-icono: 30px;
     --boton-lateral-border: 3px;
-    --boton-lateral-emoji: 20px;
-    --boton-lateral-label-size: 7px;
+    --boton-lateral-emoji: 18px;
+    --boton-lateral-label-size: 6px;
   }
 
   .principales > * {
     width: auto;
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
   }
 
@@ -297,11 +302,14 @@
 
   .zonas {
     bottom: 14px;
-    left: 12px;
-    transform: none;
     padding: 6px 10px;
     gap: 8px;
     font-size: 8px;
+  }
+
+  .pantalla:has(.lateral) .zonas {
+    left: 12px;
+    transform: none;
   }
 
   .avisoSiembra {
