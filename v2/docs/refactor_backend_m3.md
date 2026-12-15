@@ -13,7 +13,9 @@ El [#71](https://github.com/Quality-Developers-Group/Huertos.ec/issues/71) es un
 
 ## Resultados de desarrollo
 
-El perfil recomendado de `eslint-plugin-sonarjs@4.2.3` se ejecutó sobre `v2/backend/src`, fuera de las dependencias del repositorio. **Pasó de 11 hallazgos a cero.**
+El perfil recomendado de `eslint-plugin-sonarjs@4.2.3` se ejecutó sobre `v2/backend/src`. **Pasó de 11 hallazgos a cero.**
+
+Para que no vuelvan a aparecer, el backend tiene ahora su propio `pnpm lint` (`eslint.config.js`) con las reglas recomendadas de ESLint y SonarJS, y el job «Backend tests» del CI lo ejecuta antes de las pruebas y falla con cualquier aviso. Las reglas de ESLint añadieron 4 hallazgos, también corregidos: una variable `__dirname` sin uso y un error sin `cause` en `db.js`, una comparación negada en `checklistRules.js` y un parámetro `env` sin uso en `createZone`.
 
 | Hallazgo | Ubicación | Cambio |
 | --- | --- | --- |
@@ -33,6 +35,7 @@ El perfil recomendado de `eslint-plugin-sonarjs@4.2.3` se ejecutó sobre `v2/bac
 | Contraseñas | Correcto | bcrypt y un hash señuelo para usuarios inexistentes, de modo que el tiempo de respuesta no revela si el usuario existe. |
 | Sesiones | Correcto | Guardadas en PostgreSQL, se regeneran al iniciar sesión, cookie `httpOnly` y `secure` en producción. `SESSION_SECRET` es obligatorio en producción. |
 | Acceso por rol | Correcto | Las rutas MSP comprueban el rol en la base en cada petición. Las cuentas del Ministerio no usan las rutas del juego. |
+| **Rutas privadas sin sesión** | **Prueba automática nueva** | `private-routes.test.js` lee las rutas de los routers y comprueba que las 36 privadas respondan 401 sin sesión y sin consultar la base. Una ruta nueva queda cubierta sola; si debe ser pública, hay que declararla en la prueba. Públicas por diseño: login, registro, logout, configuración de presencia y catálogo de plantas. |
 | Errores | Correcto | Los errores de base de datos responden con un mensaje genérico, sin detalles internos. |
 | Dependencias | Correcto | `pnpm audit --prod`: sin vulnerabilidades conocidas. |
 | **Fuerza bruta en login** | **Corregido** | Tras 10 intentos fallidos en 15 minutos por IP y usuario, responde 429. Los inicios de sesión correctos no cuentan y otros usuarios de la misma red no se bloquean. |
@@ -43,7 +46,8 @@ El perfil recomendado de `eslint-plugin-sonarjs@4.2.3` se ejecutó sobre `v2/bac
 
 ## Verificación
 
-- **Pruebas del backend:** 86 de 86 con PostgreSQL 16 local, incluidas las de integración. Son las 80 existentes y 6 nuevas, en `security.test.js` y `watering.test.js`, para cabeceras, límites, JSON inválido, ReDoS y formatos de fecha.
+- **Pruebas del backend:** 88 de 88 con PostgreSQL 16 local, incluidas las de integración. Son las 80 existentes y 8 nuevas, en `security.test.js`, `watering.test.js` y `private-routes.test.js`, para cabeceras, límites, JSON inválido, ReDoS, formatos de fecha y rutas privadas.
+- **Lint:** `pnpm lint` en `v2/backend`, 0 errores y 0 avisos.
 - **Equivalencia:** el código original y el refactorizado se ejecutaron con las mismas 5000 entradas aleatorias. La base de datos se simuló y se registró cada consulta. Resultado: **0 diferencias** en resultados, errores y secuencia de consultas (78 571 consultas comparadas en la sincronización). Se recorrieron los 15 tipos de aviso, los 4 estados de disponibilidad y todos los errores de configuración de cultivos.
 - **Servidor real contra Supabase:**
   - responde `/api/health` con las cabeceras de seguridad y sin `X-Powered-By`;
@@ -59,4 +63,5 @@ El perfil recomendado de `eslint-plugin-sonarjs@4.2.3` se ejecutó sobre `v2/bac
   - configurar `NODE_ENV=production`, `SESSION_SECRET` y `FRONTEND_URL`;
   - si el frontend y la API quedan en dominios distintos, la cookie necesitará `SameSite=None`, porque con `lax` el navegador no la envía en peticiones entre sitios;
   - el límite de intentos guarda sus contadores en memoria, lo cual sirve con una sola instancia; con varias instancias haría falta un almacén compartido.
+- **Auditoría de acciones:** HUC-002 pide un registro inmutable de toda operación crítica en `auditoria_acciones`. Hoy existe `auditoria_ministerio`, que es inmutable y guarda usuario, rol, cargo, acción, entidad y fecha, pero solo cubre las acciones del Ministerio. Falta confirmar con Emilio si el criterio se refiere a esa tabla o si también deben auditarse acciones de los jugadores.
 - **QA:** repetir QA-R001 a QA-R006 (login) y los casos del checklist sobre la versión integrada, y registrar el resultado en Qase.
