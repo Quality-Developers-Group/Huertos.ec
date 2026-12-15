@@ -6,7 +6,7 @@ import { useClima } from '../hooks/useClima'
 import { useFaseLunar } from '../hooks/useFaseLunar'
 import { useAhora } from '../hooks/useAhora'
 import { useChecklist } from '../hooks/useChecklist'
-import { capacidadParcela, distribucionHuerto } from '../data/parcelasHuerto'
+import { capacidadParcela, distribucionHuerto, fondoHuerto } from '../data/parcelasHuerto'
 import { cultivosDelChecklist } from '../data/cultivosChecklist'
 import { DURACION_RIEGO_MS, HERRAMIENTAS_HUERTO } from '../data/herramientasHuerto'
 import { iconoHuerto, mapaEcuador, pinGremio } from '../data/iconosHuerto'
@@ -227,7 +227,27 @@ function Juego() {
   if (errorHuerto) return <p role="alert">No pudimos cargar tu huerto. Inténtalo nuevamente. <button onClick={recargar}>Reintentar</button></p>
 
   if (cargando || !huerto) {
-    return <p className={styles.cargando} role="status">Cargando huerto...</p>
+    const tipoInicial = typeof usuarioActual?.huertoTipo === 'string' && /^[a-z0-9_]+$/.test(usuarioActual.huertoTipo)
+      ? usuarioActual.huertoTipo
+      : null
+    if (tipoInicial) {
+      const fondoInicial = fondoHuerto(tipoInicial)
+      return (
+        <main className={styles.pantalla} style={{ '--fondo': `url(/huertos/${tipoInicial}.png)` }}>
+          <div className={styles.escenario} style={{ '--relacion': fondoInicial.relacion }}>
+            <img
+              className={styles.escenarioFondo}
+              src={`/huertos/${tipoInicial}.png`}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
+          <p className={styles.cargando} role="status">Cargando huerto...</p>
+        </main>
+      )
+    }
+    return <main className={styles.pantalla}><p className={styles.cargando} role="status">Cargando huerto...</p></main>
   }
 
   const seccionesDelChecklist=new Set(cultivosDelChecklist(checklist).filter(c=>c.activo).map(c=>c.zonaId))

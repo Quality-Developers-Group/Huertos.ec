@@ -30,11 +30,14 @@ export function usePresencia() {
         programar()
       }
     }
-    loadPresenceConfig().then((config) => { intervalMs = config.updateIntervalMs; if (!stopped) void actualizar() })
-      .catch(() => { nextUpdateAt = Date.now() + intervalMs; programar() })
+    const startTimer = setTimeout(() => {
+      loadPresenceConfig().then((config) => { intervalMs = config.updateIntervalMs; if (!stopped) void actualizar() })
+        .catch(() => { nextUpdateAt = Date.now() + intervalMs; programar() })
+    }, 1500)
     document.addEventListener('visibilitychange', actualizar)
     return () => {
       stopped = true
+      clearTimeout(startTimer)
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', actualizar)
     }
