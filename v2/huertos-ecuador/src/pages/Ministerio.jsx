@@ -21,20 +21,16 @@ function Ministerio() {
     const control = new AbortController()
     const ruta = seleccionado ? `/api/msp/gremios/${seleccionado}` : '/api/msp/gremios'
     async function cargar() {
-      try {
-        const res = await fetch(ruta, { credentials: 'include', signal: control.signal })
-        if (res.status === 401) return goToLogin()
-        if (res.status === 403) return navigate('/juego', { replace: true })
-        const datos = await res.json()
-        if (!res.ok) return setError(datos.error || 'No se pudo cargar la información.')
-        setError('')
-        if (seleccionado) setDetalle(datos)
-        else setGremios(datos)
-      } catch (fallo) {
-        if (fallo.name !== 'AbortError') setError('No se pudo conectar con el servidor.')
-      }
+      const res = await fetch(ruta, { credentials: 'include', signal: control.signal })
+      if (res.status === 401) return goToLogin()
+      if (res.status === 403) return navigate('/juego', { replace: true })
+      const datos = await res.json()
+      if (!res.ok) return setError(datos.error || 'No se pudo cargar la información.')
+      setError('')
+      if (seleccionado) setDetalle(datos)
+      else setGremios(datos)
     }
-    cargar()
+    cargar().catch((fallo) => { if (fallo.name !== 'AbortError') setError('No se pudo conectar con el servidor.') })
     return () => control.abort()
   }, [seleccionado, navigate])
 
