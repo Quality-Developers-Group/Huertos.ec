@@ -222,4 +222,7 @@
 @media (max-width: 560px) {
   .titulo { font-size: 12px; }
   .formulario { grid-template-columns: 1fr; }
+  .acciones { grid-template-columns: 1fr; }
+  .mapa { height: 160px; }
 }
+

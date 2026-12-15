@@ -1,0 +1,78 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 14px;
+  background: var(--fondo);
+  font: 700 15px/1.4 Nunito, sans-serif;
+}
+
+.barra, .pagina > p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 3px solid var(--madera-oscura);
+  border-bottom: 0;
+  background: var(--crema);
+}
+.barra { border-radius: 8px 8px 0 0; }
+.barra h1 { flex: 1; margin: 0; font: 13px/1.7 var(--fuente-pixel); }
+.barra button { order: 1; }
+.barra button, .resumen button, .pagina > p button { min-height: 36px; background: var(--hoja); }
+.barra select {
+  width: min(25vw, 280px);
+  padding: 8px;
+  border: 2px solid var(--madera);
+  border-radius: 4px;
+  color: var(--tinta);
+  background: white;
+  font: inherit;
+}
+.pagina > [role="alert"] { background: #fde8e8; color: #7f1d1d; }
+.pagina .mapa {
+  flex: 1;
+  min-height: 270px;
+  isolation: isolate;
+  border: 3px solid var(--madera-oscura);
+  border-radius: 0 0 8px 8px;
+  background: #e8f3ea;
+}
+.mapa :global(.leaflet-marker-icon) { image-rendering: pixelated; filter: drop-shadow(0 2px 2px #30211466); }
+.mapa :global(.leaflet-popup-content-wrapper) {
+  border: 2px solid var(--madera-oscura);
+  border-radius: 8px;
+  background: var(--crema);
+}
+.mapa :global(.leaflet-popup-content) { margin: 17px 16px; }
+.resumen {
+  width: min(256px, 100vw - 104px);
+  max-height: max(155px, 100dvh - 290px);
+  overflow: auto;
+  color: var(--tinta);
+  font: 600 14px/1.45 Nunito, sans-serif;
+  padding: 4px 3px 7px;
+}
+.resumen h2 { margin: 0; overflow-wrap: anywhere; font: 12px/1.6 var(--fuente-pixel); }
+.coincidencia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.resumen dl { display: grid; grid-template-columns: 1fr auto; gap: 5px; }
+.resumen dd { margin: 0; font-weight: 800; text-align: right; }
+.acciones { display: flex; gap: 8px; }
+.acciones button { flex: 1; padding: 6px 4px; }
+
+@media (max-width: 720px) {
+  .mapa :global(.leaflet-top.leaflet-left) { top: auto; bottom: 26px; }
+  .pagina { padding: 6px; }
+  .barra { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .barra h1 { font-size: 10px; }
+  .barra select { width: 100%; order: 2; }
+  .pagina > p { font-size: 13px; padding: 8px; }
+}

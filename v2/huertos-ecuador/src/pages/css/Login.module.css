@@ -137,4 +137,6 @@
 
 @media (max-width: 480px) {
   .titulo { font-size: 13px; }
+  .opciones { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
+

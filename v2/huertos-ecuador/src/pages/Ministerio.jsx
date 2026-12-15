@@ -56,6 +56,7 @@ function Ministerio() {
     <div className="pagina">
       <header className={styles.barra}>
         <h1 className={styles.titulo}>Panel de Supervisión MSP (Solo lectura)</h1>
+        <Button onClick={() => navigate('/mapa')}>Mapa nacional</Button>
         <Button onClick={salir}>Cerrar sesión</Button>
       </header>
 

@@ -7,6 +7,7 @@ import Catalogo from './pages/Catalogo'
 import Juego from './pages/Juego'
 import Gremio from './pages/Gremio'
 import Ministerio from './pages/Ministerio'
+import Mapa from './pages/Mapa'
 import { usePresencia } from './hooks/usePresencia'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path="/juego" element={<Juego />} />
         <Route path="/gremio" element={<Gremio />} />
         <Route path="/msp" element={<Ministerio />} />
+        <Route path="/mapa" element={<Mapa />} />
         <Route path="/foro" element={<Navigate to="/juego" replace />} />
       </Routes>
     </BrowserRouter>
