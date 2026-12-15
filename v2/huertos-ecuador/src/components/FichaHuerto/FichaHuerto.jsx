@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../Button/Button'
-import { goToLogin } from '../../authSession'
+import { goToLogin, idPositivo } from '../../authSession'
 import styles from './FichaHuerto.module.css'
 
 const hoy = () => {
@@ -44,6 +44,8 @@ const desdeFicha = (f) => !f ? { ...VACIO, fechaVisita: hoy() } : {
 // HU-012: ficha física verificada del huerto. Cada guardado crea una revisión nueva.
 function FichaHuerto({ huertoId }) {
   const navigate = useNavigate()
+  // El ID llega de la API: solo se usa en la URL si es un entero positivo.
+  const id = idPositivo(huertoId)
   const [catalogos, setCatalogos] = useState(null)
   const [ficha, setFicha] = useState(undefined)
   const [valores, setValores] = useState(null)
@@ -61,23 +63,20 @@ function FichaHuerto({ huertoId }) {
   useEffect(() => {
     let activo = true
     async function cargar() {
-      try {
-        const [c, f] = await Promise.all([pedir('/api/msp/catalogos'), pedir(`/api/msp/huertos/${huertoId}/ficha`)])
-        if (!activo || !c || !f) return
-        const datosFicha = await f.json()
-        if (!c.ok || !f.ok) return setMensaje(datosFicha.error || 'No se pudo cargar la ficha.')
-        setCatalogos(await c.json())
-        setFicha(datosFicha)
-        setValores(desdeFicha(datosFicha.vigente))
-      } catch {
-        if (activo) setMensaje('No se pudo conectar con el servidor.')
-      }
+      if (!id) return setMensaje('El huerto seleccionado no es válido.')
+      const [c, f] = await Promise.all([pedir('/api/msp/catalogos'), pedir(`/api/msp/huertos/${id}/ficha`)])
+      if (!activo || !c || !f) return
+      const datosFicha = await f.json()
+      if (!c.ok || !f.ok) return setMensaje(datosFicha.error || 'No se pudo cargar la ficha.')
+      setCatalogos(await c.json())
+      setFicha(datosFicha)
+      setValores(desdeFicha(datosFicha.vigente))
     }
-    cargar()
+    cargar().catch(() => { if (activo) setMensaje('No se pudo conectar con el servidor.') })
     return () => { activo = false }
     // pedir solo usa navigate, estable entre renders
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [huertoId])
+  }, [id])
 
   function cambiar(evento) {
     const { name, value } = evento.target
@@ -96,7 +95,7 @@ function FichaHuerto({ huertoId }) {
     if (Object.keys(encontrados).length) return setMensaje('Revisa los campos marcados.')
     setGuardando(true)
     try {
-      const res = await pedir(`/api/msp/huertos/${huertoId}/ficha`, {
+      const res = await pedir(`/api/msp/huertos/${id}/ficha`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(valores),
       })
       if (!res) return
