@@ -35,6 +35,7 @@ const BOTONES = [
 ]
 
 const MEDALLAS = { Novato: 'novato', Aprendiz: 'aprendiz', Oficial: 'oficial', Maestro: 'maestro' }
+const ICONO_ALTITUD = 'https://aceafqbfposisfmjxgkj.supabase.co/storage/v1/object/public/huertos-assets/iconos/altitud.png'
 
 function Juego() {
   const navigate = useNavigate()
@@ -253,6 +254,11 @@ function Juego() {
   const zonas = distribucion.zonas
   const zonaActual = Math.min(zona, zonas.length)
   const areaParcela = (numero) => zonas[zonaActual - 1]?.[numero - 1] ?? distribucion.m2PorParcela
+  const altitudRedondeada = Number.isFinite(huerto.altitudMsnm) ? Math.round(huerto.altitudMsnm) : null
+  const etiquetaAltitud = altitudRedondeada !== null ? `Altitud (${altitudRedondeada} msnm)` : 'Altitud (-- msnm)'
+  const descripcionAltitud = altitudRedondeada !== null
+    ? `Altitud del huerto: ${altitudRedondeada} metros sobre el nivel del mar.`
+    : 'Altitud del huerto sin registrar.'
 
   return (
     <div className={`${styles.pantalla} ${mostrarCursor?styles.modoHerramienta:''}`}
@@ -271,11 +277,8 @@ function Juego() {
         </span>
       </button>
 
-      {/* Clima y fase lunar */}
+      {/* Clima, fase lunar y altitud */}
       <div className={styles.estados}>
-        {Number.isFinite(huerto.altitudMsnm) && <span className={styles.altitudHuerto}>
-          Altitud del huerto {huerto.altitudMsnm.toLocaleString('es-EC')} m s. n. m.
-        </span>}
         <IconoEstado
           id="clima"
           src={iconoHuerto('clima', clima.clave)}
@@ -289,6 +292,13 @@ function Juego() {
           emoji={luna.emoji}
           etiqueta={`${luna.etiqueta} (${luna.iluminacion}%)`}
           descripcion={luna.descripcion}
+        />
+        <IconoEstado
+          id="altitud"
+          src={ICONO_ALTITUD}
+          emoji="⛰️"
+          etiqueta={etiquetaAltitud}
+          descripcion={descripcionAltitud}
         />
       </div>
 
@@ -304,7 +314,18 @@ function Juego() {
       <nav className={styles.lateral} aria-label="Menú del juego">
         <div className={styles.principales}>
           {BOTONES.map((b) => (
-            <BotonLateral key={b.clave} boton={b} onSeleccionar={seleccionar} />
+            <BotonLateral
+              key={b.clave}
+              boton={b}
+              onSeleccionar={seleccionar}
+              tooltipMovil={
+                b.clave === 'ajustes'
+                  ? 'derecha'
+                  : b.clave === 'recordatorios'
+                    ? 'abajoIzquierdaCompacto'
+                    : 'abajoIzquierda'
+              }
+            />
           ))}
         </div>
         <div className={styles.herramientas}>
