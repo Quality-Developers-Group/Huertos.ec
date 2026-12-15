@@ -19,9 +19,22 @@ export async function requireMember(db, usuarioId, huertoId, { bloquear = false 
   return rows[0]
 }
 
+// Días de un ciclo como "60 días" o "60-90 días" (en un rango, el segundo valor); 60 si no se reconoce.
+// Recorre cada número y comprueba lo que le sigue con expresiones ancladas (sticky), sin retroceso ilimitado.
+const CYCLE_NUMBER=/\d+/g
+const CYCLE_RANGE=/\s*-\s*(\d+)/y
+const CYCLE_DAYS=/\s*d[ií]as/iy
+const daysAt=(text,index)=>{ CYCLE_DAYS.lastIndex=index; return CYCLE_DAYS.test(text) }
 export function growthDays(cycle) {
-  const match = String(cycle || '').match(/(\d+)(?:\s*-\s*(\d+))?\s*d[ií]as/i)
-  return match ? Number(match[2] || match[1]) : 60
+  const text = String(cycle || '')
+  for (const number of text.matchAll(CYCLE_NUMBER)) {
+    const end = number.index + number[0].length
+    CYCLE_RANGE.lastIndex = end
+    const range = CYCLE_RANGE.exec(text)
+    if (range && daysAt(text, CYCLE_RANGE.lastIndex)) return Number(range[1])
+    if (daysAt(text, end)) return Number(number[0])
+  }
+  return 60
 }
 
 export function cropResponse(row) {

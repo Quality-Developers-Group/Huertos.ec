@@ -39,6 +39,12 @@ async function createTask(db,garden,code,key,options={}) {
     ORDER BY id_tarea LIMIT 1`,[garden,key,code,options.plantaId || null,options.fechaSiembra || null])).rows[0]?.id
 }
 
+// En modo de prueba se usa la fecha pedida o la actual; si no, nunca antes de 20 días desde la siembra o el último abono.
+function fertilizerDate(since,env,requestedDate) {
+  if(ignoreTemporalRestrictions(env)) return requestedDate||env.ahora
+  const earliest=new Date(new Date(since).getTime()+20*DAY)
+  return requestedDate&&new Date(requestedDate)>earliest?requestedDate:earliest
+}
 async function fertilizerTask(db,garden,crop,env,requestedDate=null) {
   // Serializa la generación con otras aplicaciones sobre este cultivo.
   await db.query(`SELECT 1 FROM huerto_planta WHERE id_huerto=$1 AND id_planta=$2 AND fecha_siembra=$3 FOR NO KEY UPDATE`,
@@ -49,29 +55,25 @@ async function fertilizerTask(db,garden,crop,env,requestedDate=null) {
   if(previous&&!previous.completada_en)return previous.id
   const since=previous?.completada_en||crop.fechaSiembra
   if(!ignoreTemporalRestrictions(env)&&!requestedDate&&(!env.zonaHoraria||daysBetween(since,env.ahora,env.zonaHoraria)<20))return null
-  const earliest=new Date(new Date(since).getTime()+20*DAY)
-  const date=ignoreTemporalRestrictions(env)?(requestedDate||env.ahora):requestedDate&&new Date(requestedDate)>earliest?requestedDate:earliest
+  const date=fertilizerDate(since,env,requestedDate)
   return createTask(db,garden,'abono_organico',`abono:${cropKey(crop)}:${previous?.id||'inicial'}`,
     {...crop,programadaPara:date})
 }
 
-export async function synchronize(db,user,garden,env) {
-  await member(db,user,garden)
-  await synchronizeSections(db,garden)
-  if(env.zonaHoraria) await db.query(`INSERT INTO checklist_configuracion(id_huerto,zona_horaria)
-    VALUES($1,$2) ON CONFLICT DO NOTHING`,[garden,env.zonaHoraria])
+// Cada ciclo vigente y libre necesita Retirar maleza y, cuando esta termina, Preparar la tierra.
+async function synchronizeCycleTasks(db,garden,env) {
   const cycles=(await db.query(`SELECT c.id_ciclo::text AS id FROM ciclos_zona c WHERE c.id_huerto=$1
     AND NOT EXISTS(SELECT 1 FROM ciclos_zona newer WHERE newer.id_zona=c.id_zona AND newer.id_ciclo>c.id_ciclo)
     AND NOT EXISTS(SELECT 1 FROM zonas_huerto z JOIN huerto_planta hp
       ON hp.id_huerto=z.id_huerto AND hp.zona=z.zona_mapa AND hp.parcela=z.parcela_mapa
       WHERE z.id_zona=c.id_zona AND hp.id_estado<>$2
-      AND NOT EXISTS(SELECT 1 FROM tareas_huerto s WHERE s.id_ciclo=c.id_ciclo AND s.codigo_actividad='siembra'))
+        AND NOT EXISTS(SELECT 1 FROM tareas_huerto s WHERE s.id_ciclo=c.id_ciclo AND s.codigo_actividad='siembra'))
     AND NOT (EXISTS(SELECT 1 FROM cultivos_checklist cc WHERE cc.id_ciclo=c.id_ciclo)
       AND NOT EXISTS(SELECT 1 FROM tareas_huerto s WHERE s.id_ciclo=c.id_ciclo AND s.codigo_actividad='siembra'))
     ORDER BY c.id_ciclo`,[garden,HARVEST()])).rows
   const cycleTasks=(await db.query(`SELECT id_ciclo::text AS "cicloId",codigo_actividad AS code,completada_en AS completed
     FROM tareas_huerto WHERE id_huerto=$1 AND id_ciclo IS NOT NULL
-    AND codigo_actividad IN ('retiro_maleza','preparacion_tierra')`,[garden])).rows
+      AND codigo_actividad IN ('retiro_maleza','preparacion_tierra')`,[garden])).rows
   const cycleTaskByKey=new Map(cycleTasks.map(t=>[`${t.code}:${t.cicloId}`,t]))
   for(const cycle of cycles) {
     let weed=cycleTaskByKey.get(`retiro_maleza:${cycle.id}`)
@@ -83,16 +85,27 @@ export async function synchronize(db,user,garden,env) {
       await createTask(db,garden,'preparacion_tierra',`preparacion:${cycle.id}`,
         {cicloId:cycle.id,modalidad:'grupal',programadaPara:weed.completed})
   }
+}
+
+// El abono se genera cuando no hay uno pendiente y pasaron 20 días desde la siembra o el último.
+function fertilizerDue(fertilizer,crop,env) {
+  if(fertilizer&&!fertilizer.completed) return false
+  if(ignoreTemporalRestrictions(env)) return true
+  return Boolean(env.zonaHoraria)&&daysBetween(fertilizer?.completed||crop.fechaSiembra,env.ahora,env.zonaHoraria)>=20
+}
+
+// Cada cultivo activo necesita señalética, cosecha y, periódicamente, abono.
+async function synchronizeCropTasks(db,garden,env) {
   const crops=(await db.query(`SELECT hp.id_planta::text AS "plantaId",hp.fecha_siembra::text AS "fechaSiembra",p.ciclo_cultivo,
     cc.id_ciclo::text AS "cicloId" FROM huerto_planta hp JOIN planta p USING(id_planta)
     LEFT JOIN cultivos_checklist cc USING(id_huerto,id_planta,fecha_siembra)
     WHERE hp.id_huerto=$1 AND hp.id_estado<>$2 ORDER BY hp.id_planta,hp.fecha_siembra`,[garden,HARVEST()])).rows
   const cropTasks=(await db.query(`SELECT codigo_actividad AS code,id_planta::text AS "plantaId",
     fecha_siembra::text AS "fechaSiembra" FROM tareas_huerto WHERE id_huerto=$1
-    AND codigo_actividad IN ('senaletica','cosecha')`,[garden])).rows
+      AND codigo_actividad IN ('senaletica','cosecha')`,[garden])).rows
   const cropTaskKeys=new Set(cropTasks.map(t=>`${t.code}:${cropKey(t)}`))
   const fertilizers=(await db.query(`SELECT DISTINCT ON (id_planta,fecha_siembra)
-    id_planta::text AS "plantaId",fecha_siembra::text AS "fechaSiembra",completada_en AS completed
+      id_planta::text AS "plantaId",fecha_siembra::text AS "fechaSiembra",completada_en AS completed
     FROM tareas_huerto WHERE id_huerto=$1 AND codigo_actividad='abono_organico'
     ORDER BY id_planta,fecha_siembra,completada_en DESC NULLS FIRST,id_tarea DESC`,[garden])).rows
   const fertilizerByCrop=new Map(fertilizers.map(t=>[cropKey(t),t]))
@@ -103,31 +116,44 @@ export async function synchronize(db,user,garden,env) {
     if(!cropTaskKeys.has(`cosecha:${cropKey(crop)}`))
       await createTask(db,garden,'cosecha',`cosecha:${cropKey(crop)}`,{...crop,
         programadaPara:days?new Date(new Date(crop.fechaSiembra).getTime()+days*DAY):null})
-    const fertilizer=fertilizerByCrop.get(cropKey(crop))
-    if(!(fertilizer&&!fertilizer.completed)
-      &&(ignoreTemporalRestrictions(env)||(env.zonaHoraria
-        &&daysBetween(fertilizer?.completed||crop.fechaSiembra,env.ahora,env.zonaHoraria)>=20)))
+    if(fertilizerDue(fertilizerByCrop.get(cropKey(crop)),crop,env))
       await fertilizerTask(db,garden,crop,env)
   }
-  if(env.zonaHoraria||ignoreTemporalRestrictions(env)) {
-    const cleaning=(await db.query(`SELECT max(completada_en) AS ultima,
-      bool_or(completada_en IS NULL) AS pendiente FROM tareas_huerto
-      WHERE id_huerto=$1 AND codigo_actividad='limpieza_huerto'`,[garden])).rows[0]
-    const created=(await db.query(`SELECT COALESCE(to_jsonb(h)->>'creado_en',to_jsonb(h)->>'created_at',
-      to_jsonb(g)->>'created_at') AS fecha FROM huerto h JOIN gremio g USING(id_gremio) WHERE h.id_huerto=$1`,[garden])).rows[0]?.fecha
-    const since=cleaning.ultima||created
-    if(since&&!cleaning.pendiente&&(ignoreTemporalRestrictions(env)||daysBetween(since,env.ahora,env.zonaHoraria)>=7)) {
-      await createTask(db,garden,'limpieza_huerto',`limpieza_periodica:${new Date(since).toISOString()}`,
-        {modalidad:'grupal',programadaPara:env.ahora})
-    }
+}
+
+// Jornada de limpieza grupal cada 7 días desde la última o desde la creación del huerto.
+async function synchronizeCleaningTask(db,garden,env) {
+  const cleaning=(await db.query(`SELECT max(completada_en) AS ultima,
+    bool_or(completada_en IS NULL) AS pendiente FROM tareas_huerto
+    WHERE id_huerto=$1 AND codigo_actividad='limpieza_huerto'`,[garden])).rows[0]
+  const created=(await db.query(`SELECT COALESCE(to_jsonb(h)->>'creado_en',to_jsonb(h)->>'created_at',
+    to_jsonb(g)->>'created_at') AS fecha FROM huerto h JOIN gremio g USING(id_gremio) WHERE h.id_huerto=$1`,[garden])).rows[0]?.fecha
+  const since=cleaning.ultima||created
+  if(since&&!cleaning.pendiente&&(ignoreTemporalRestrictions(env)||daysBetween(since,env.ahora,env.zonaHoraria)>=7)) {
+    await createTask(db,garden,'limpieza_huerto',`limpieza_periodica:${new Date(since).toISOString()}`,
+      {modalidad:'grupal',programadaPara:env.ahora})
   }
+}
+
+// Ritual opcional del día 15; se anuncia desde el 14.
+async function synchronizeRitualTask(db,garden,env) {
+  const date=localDate(env.ahora,env.zonaHoraria||'UTC')
+  if(!ignoreTemporalRestrictions(env)&&!['14','15'].includes(date.slice(-2))) return
+  const keyDate=`${date.slice(0,8)}15`
+  await createTask(db,garden,'ritual_agradecimiento',`ritual:${keyDate}`,
+    {modalidad:'grupal',programadaPara:ignoreTemporalRestrictions(env)?env.ahora:new Date(new Date(env.ahora).getTime()+(15-Number(date.slice(-2)))*DAY)})
+}
+
+export async function synchronize(db,user,garden,env) {
+  await member(db,user,garden)
+  await synchronizeSections(db,garden)
+  if(env.zonaHoraria) await db.query(`INSERT INTO checklist_configuracion(id_huerto,zona_horaria)
+    VALUES($1,$2) ON CONFLICT DO NOTHING`,[garden,env.zonaHoraria])
+  await synchronizeCycleTasks(db,garden,env)
+  await synchronizeCropTasks(db,garden,env)
   if(env.zonaHoraria||ignoreTemporalRestrictions(env)) {
-    const date=localDate(env.ahora,env.zonaHoraria||'UTC')
-    if(ignoreTemporalRestrictions(env)||['14','15'].includes(date.slice(-2))) {
-      const keyDate=ignoreTemporalRestrictions(env)?`${date.slice(0,8)}15`:date.slice(0,8)+'15'
-      await createTask(db,garden,'ritual_agradecimiento',`ritual:${keyDate}`,
-        {modalidad:'grupal',programadaPara:ignoreTemporalRestrictions(env)?env.ahora:new Date(new Date(env.ahora).getTime()+(15-Number(date.slice(-2)))*DAY)})
-    }
+    await synchronizeCleaningTask(db,garden,env)
+    await synchronizeRitualTask(db,garden,env)
   }
 }
 
@@ -175,7 +201,7 @@ export async function panel(db,user,garden,env) {
         crecienteOLlena:lunarWindow(env.ahora,env.zonaHoraria,[1,2]),menguante:lunarWindow(env.ahora,env.zonaHoraria,[3])}:null}}
 }
 
-export async function createZone(db,user,garden,body,env) {
+export async function createZone(db,user,garden,body) {
   await member(db,user,garden)
   const zona=Number(body?.zona),parcela=Number(body?.parcela)
   const layout=await gardenLayout(db,garden)
@@ -209,6 +235,31 @@ export async function startCycle(db,user,garden,body,env) {
     return {cicloId:cycle.id,zonaId:body.zonaId}
   })
 }
+// Ciclo de la zona para un cultivo: conserva el ya asignado, reutiliza el último ciclo sin tareas o crea uno.
+async function cropCycleInZone(db,garden,zonaId,cycleId) {
+  if(cycleId) {
+    const assigned=(await db.query('SELECT id_zona::text AS id FROM ciclos_zona WHERE id_ciclo=$1',[cycleId])).rows[0]
+    if(assigned.id!==zonaId)throw httpError(409,'El cultivo ya pertenece a otra zona; no se puede mover para liberar su ciclo.')
+    return cycleId
+  }
+  const last=(await db.query('SELECT id_ciclo FROM ciclos_zona WHERE id_zona=$1 ORDER BY id_ciclo DESC LIMIT 1',[zonaId])).rows[0]
+  if(!last) return (await db.query('INSERT INTO ciclos_zona(id_zona,id_huerto) VALUES($1,$2) RETURNING id_ciclo',[zonaId,garden])).rows[0].id_ciclo
+  const tasks=(await db.query('SELECT 1 FROM tareas_huerto WHERE id_ciclo=$1 LIMIT 1',[last.id_ciclo])).rows
+  if(tasks.length)throw httpError(409,'Asigna cultivos anteriores a una zona sin una jornada de preparación ya iniciada.')
+  return last.id_ciclo
+}
+// Vincula el cultivo a una sección: debe coincidir con su ubicación física y queda en un ciclo de esa zona.
+async function assignCropSection(db,garden,zonaId,crop,raw,cycleId) {
+  validId(zonaId,'zona')
+  const section=await mappedSection(db,garden,zonaId)
+  if(raw.zona!=null&&(Number(raw.zona)!==section.zona_mapa||Number(raw.parcela)!==section.parcela_mapa)) throw httpError(409,'La sección no coincide con la ubicación física del cultivo.')
+  const zone=(await db.query('SELECT id_zona FROM zonas_huerto WHERE id_zona=$1 AND id_huerto=$2 FOR UPDATE',[zonaId,garden])).rows[0]
+  if(!zone)throw httpError(404,'Zona no encontrada en este huerto.')
+  const assigned=await cropCycleInZone(db,garden,zonaId,cycleId)
+  if(raw.zona==null) await db.query(`UPDATE huerto_planta SET zona=$4,parcela=$5
+    WHERE id_huerto=$1 AND id_planta=$2 AND fecha_siembra=$3`,[garden,crop.plantaId,crop.fechaSiembra,section.zona_mapa,section.parcela_mapa])
+  return assigned
+}
 export async function configureCrop(db,user,garden,body) {
   await member(db,user,garden)
   const crop=cropInput(body)
@@ -218,29 +269,9 @@ export async function configureCrop(db,user,garden,body) {
   const existing=(await db.query('SELECT parte_cosecha,id_ciclo FROM cultivos_checklist WHERE id_huerto=$1 AND id_planta=$2 AND fecha_siembra=$3',
     [garden,crop.plantaId,crop.fechaSiembra])).rows[0]
   if(existing?.parte_cosecha&&existing.parte_cosecha!==body.parteCosecha) throw httpError(409,'La parte de cosecha de este ciclo ya fue registrada.')
-  let cycleId=existing?.id_ciclo || null
-  if(body.zonaId!==undefined) {
-    validId(body.zonaId,'zona')
-    const section=await mappedSection(db,garden,body.zonaId)
-    if(raw.zona!=null&&(Number(raw.zona)!==section.zona_mapa||Number(raw.parcela)!==section.parcela_mapa)) throw httpError(409,'La sección no coincide con la ubicación física del cultivo.')
-    const zone=(await db.query('SELECT id_zona FROM zonas_huerto WHERE id_zona=$1 AND id_huerto=$2 FOR UPDATE',[body.zonaId,garden])).rows[0]
-    if(!zone)throw httpError(404,'Zona no encontrada en este huerto.')
-    if(cycleId) {
-      const assigned=(await db.query('SELECT id_zona::text AS id FROM ciclos_zona WHERE id_ciclo=$1',[cycleId])).rows[0]
-      if(assigned.id!==body.zonaId)throw httpError(409,'El cultivo ya pertenece a otra zona; no se puede mover para liberar su ciclo.')
-    } else {
-      const last=(await db.query('SELECT id_ciclo FROM ciclos_zona WHERE id_zona=$1 ORDER BY id_ciclo DESC LIMIT 1',[body.zonaId])).rows[0]
-      if(last) {
-        const tasks=(await db.query('SELECT 1 FROM tareas_huerto WHERE id_ciclo=$1 LIMIT 1',[last.id_ciclo])).rows
-        if(tasks.length)throw httpError(409,'Asigna cultivos anteriores a una zona sin una jornada de preparación ya iniciada.')
-        cycleId=last.id_ciclo
-      } else {
-        cycleId=(await db.query('INSERT INTO ciclos_zona(id_zona,id_huerto) VALUES($1,$2) RETURNING id_ciclo',[body.zonaId,garden])).rows[0].id_ciclo
-      }
-    }
-    if(raw.zona==null) await db.query(`UPDATE huerto_planta SET zona=$4,parcela=$5
-      WHERE id_huerto=$1 AND id_planta=$2 AND fecha_siembra=$3`,[garden,crop.plantaId,crop.fechaSiembra,section.zona_mapa,section.parcela_mapa])
-  }
+  const cycleId=body.zonaId===undefined
+    ? existing?.id_ciclo || null
+    : await assignCropSection(db,garden,body.zonaId,crop,raw,existing?.id_ciclo || null)
   const configured=await db.query(`INSERT INTO cultivos_checklist(id_huerto,id_planta,fecha_siembra,parte_cosecha,id_ciclo) VALUES($1,$2,$3,$4,$5)
     ON CONFLICT(id_huerto,id_planta,fecha_siembra) DO UPDATE SET parte_cosecha=EXCLUDED.parte_cosecha
       ,id_ciclo=COALESCE(cultivos_checklist.id_ciclo,EXCLUDED.id_ciclo)

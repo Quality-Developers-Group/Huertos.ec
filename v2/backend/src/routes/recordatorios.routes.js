@@ -17,7 +17,7 @@ export function createRecordatoriosRouter(db = { query }, runTransaction = trans
     await synchronize(client,user,garden,env)
     return panel(client,user,garden,env)
   }))
-  router.post('/huerto/:huertoId/zonas', workflow((client,user,garden,req,env)=>createZone(client,user,garden,req.body,env)))
+  router.post('/huerto/:huertoId/zonas', workflow((client,user,garden,req)=>createZone(client,user,garden,req.body)))
   router.post('/huerto/:huertoId/ciclos', workflow((client,user,garden,req,env)=>startCycle(client,user,garden,req.body,env)))
   router.put('/huerto/:huertoId/cultivos/configuracion', workflow((client,user,garden,req)=>configureCrop(client,user,garden,req.body)))
   router.post('/huerto/:huertoId/cultivos/finalizar', workflow((client,user,garden,req,env)=>finalizeCrop(client,user,garden,req.body,env)))

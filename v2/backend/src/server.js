@@ -6,6 +6,7 @@ import { checkDbConnection, query, transaction } from './config/db.js'
 import { createSessionStore, sessionMiddleware } from './config/sessions.js'
 import authRoutes from './routes/auth.routes.js'
 import gremiosRoutes from './routes/gremios.routes.js'
+import { createMapaRouter } from './routes/mapa.routes.js'
 import huertosRoutes from './routes/huertos.routes.js'
 import plantasRoutes from './routes/plantas.routes.js'
 import perfilRoutes from './routes/perfil.routes.js'
@@ -13,8 +14,10 @@ import recordatoriosRoutes from './routes/recordatorios.routes.js'
 import { createMspRouter } from './routes/msp.routes.js'
 import { createEvidenciasRouter, createEvidenciasMspRouter } from './routes/evidencias.routes.js'
 import { createSupabaseStorage } from './data/evidenciaStorage.js'
+import { bodyErrorHandler, securityHeaders } from './config/security.js'
 
 const app = express()
+app.disable('x-powered-by')
 const PORT = process.env.PORT || 3001
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173'
 
@@ -34,9 +37,11 @@ app.locals.sessionStore = sessionStore
 app.set('trust proxy', 1)
 
 // Middlewares globales (las sesiones deben ir antes de las rutas)
+app.use(securityHeaders())
 app.use(cors({ origin: FRONTEND_URL, credentials: true }))
 app.use(express.json())
-app.use(morgan('dev'))
+// En producción, formato estándar de registro de accesos; en desarrollo, el formato breve con colores.
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 app.use(sessionMiddleware(sessionStore))
 
 // Estado de la API
@@ -52,6 +57,7 @@ app.get('/api/health', (req, res) => {
 // Rutas de la API
 app.use('/api/auth', authRoutes)
 app.use('/api/gremios', gremiosRoutes)
+app.use('/api/mapa', createMapaRouter({ query }))
 const evidenceStorage = createSupabaseStorage()
 app.use('/api/huertos/:id/evidencias', createEvidenciasRouter({ db: { query }, storage: evidenceStorage }))
 app.use('/api/huertos', huertosRoutes)
@@ -59,12 +65,15 @@ app.use('/api/plantas', plantasRoutes)
 app.use('/api/perfil', perfilRoutes)
 app.use('/api/recordatorios', recordatoriosRoutes)
 app.use('/api/msp/evidencias', createEvidenciasMspRouter({ db: { query }, transaction, storage: evidenceStorage }))
-app.use('/api/msp', createMspRouter({ db: { query } }))
+app.use('/api/msp', createMspRouter({ db: { query }, transaction }))
 
 // Manejo de rutas inexistentes
 app.use((req, res) => {
   res.status(404).json({ error: `Ruta ${req.method} ${req.url} no encontrada.` })
 })
+
+// Errores del cuerpo de la petición (JSON inválido o demasiado grande)
+app.use(bodyErrorHandler)
 
 // Manejo de errores global
 app.use((err, req, res, next) => {

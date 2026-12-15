@@ -5,6 +5,18 @@ import { requestOnce } from './checklistRequests.js'
 import { mappedSection } from './sections.js'
 import { assertAvailable, taskDetails } from './checklistRules.js'
 
+// Fecha y hora con segundos (y fracción opcional), seguida de la zona horaria (Z, ±hh, ±hhmm o ±hh:mm).
+const DATE_TIME=/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?/
+const TIME_ZONE=/^(?:Z|[+-]\d{2}(?::?\d{2})?)$/
+function isTimestampWithZone(value) {
+  const dateTime=DATE_TIME.exec(value)
+  return Boolean(dateTime)&&TIME_ZONE.test(value.slice(dateTime[0].length))
+}
+const byCrop=(a,b)=>{
+  if (a.plantaId === b.plantaId) return a.fechaSiembra.localeCompare(b.fechaSiembra)
+  return BigInt(a.plantaId) < BigInt(b.plantaId) ? -1 : 1
+}
+
 export function wateringInput(body) {
   if (!body || typeof body.claveSolicitud !== 'string'
     || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.claveSolicitud)) {
@@ -16,13 +28,12 @@ export function wateringInput(body) {
   const cultivos = body.cultivos.map(crop => {
     validId(crop?.plantaId, 'planta')
     if (typeof crop.fechaSiembra !== 'string'
-      || !/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}(?::?\d{2})?)$/.test(crop.fechaSiembra)
+      || !isTimestampWithZone(crop.fechaSiembra)
       || !Number.isFinite(Date.parse(crop.fechaSiembra))) {
       throw httpError(400, 'Envía la fechaSiembra exacta del cultivo con su zona horaria.')
     }
     return { plantaId: crop.plantaId, fechaSiembra: crop.fechaSiembra }
-  }).sort((a, b) => a.plantaId === b.plantaId ? a.fechaSiembra.localeCompare(b.fechaSiembra)
-    : BigInt(a.plantaId) < BigInt(b.plantaId) ? -1 : 1)
+  }).sort(byCrop)
   return { claveSolicitud: body.claveSolicitud.toLowerCase(), cultivos }
 }
 

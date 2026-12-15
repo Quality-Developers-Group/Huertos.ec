@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button/Button'
 import { BandejaEvidencias } from '../components/Evidencias/Evidencias'
+import FichaHuerto from '../components/FichaHuerto/FichaHuerto'
 import { SaberesMinisterio } from '../components/SaberesAncestrales/SaberesAncestrales'
 import { clearSession, goToLogin } from '../authSession'
 import styles from './css/Ministerio.module.css'
@@ -55,6 +56,7 @@ function Ministerio() {
     <div className="pagina">
       <header className={styles.barra}>
         <h1 className={styles.titulo}>Panel de Supervisión MSP (Solo lectura)</h1>
+        <Button onClick={() => navigate('/mapa')}>Mapa nacional</Button>
         <Button onClick={salir}>Cerrar sesión</Button>
       </header>
 
@@ -91,6 +93,8 @@ function Ministerio() {
                   <h2>{gremio.nombre}</h2>
                   <p>{gremio.puntos} puntos · {Number(gremio.areaTotal)} m² · Lat {gremio.latitud}, Lng {gremio.longitud}</p>
                 </section>
+
+                {gremio.huertoId && <FichaHuerto huertoId={gremio.huertoId} />}
 
                 <section className={styles.bloque}>
                   <h3>Miembros</h3>
