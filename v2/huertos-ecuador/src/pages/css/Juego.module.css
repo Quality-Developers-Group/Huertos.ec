@@ -172,6 +172,11 @@
   gap: 8px;
 }
 
+@media (max-height: 550px) {
+  .lateral { gap: 12px; }
+  .principales { min-height: 0; overflow-y: auto; padding: 4px; }
+}
+
 .herramientas {
   display: flex;
   justify-content: flex-end;
@@ -202,5 +207,6 @@
   .principales > * > span:not([role="tooltip"]),
   .herramientas > * > span:not([role="tooltip"]) { font-size: 6px; }
   .zonas { gap: 8px; padding: 6px 10px; font-size: 9px; }
+  .pantalla:has(.lateral) .zonas { left: 12px; transform: none; }
   .avisoSiembra { top: 80px; left: 12px; right: 12px; }
 }

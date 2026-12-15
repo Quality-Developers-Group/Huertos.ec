@@ -89,6 +89,22 @@ Vite redirige `/api/*` al backend, así que en desarrollo no hay problemas de CO
 
 `pnpm dev:prueba` (en `backend`) arranca el backend sin las restricciones de fechas, hora y fase lunar del checklist, para probar actividades a mano. No funciona con `NODE_ENV=production`.
 
+## Mapa nacional y visitas (HU-021)
+
+Entra en `/mapa` desde **Mapa** en el juego o **Mapa nacional** en el panel MSP. Pulsa un pin o elige un gremio en el selector. Si varios comparten el punto, **Siguiente** recorre sus fichas. La tarjeta muestra coordenadas aproximadas y conserva la altitud sin registro cuando falta el dato.
+
+| Consulta con sesión | Información disponible |
+|---|---|
+| `GET /api/mapa/gremios` | Coordenadas, nombre, altitud, puntos, total de miembros y cultivos activos. |
+| `GET /api/mapa/gremios/:id/miembros` | Alias, rol, rango y estado de conexión de los miembros del gremio, ordenados por puntos. |
+| `GET /api/mapa/gremios/:id/huertos` | Diseños, zonas, parcelas y cultivos de los huertos del gremio seleccionado. |
+
+La ficha del mapa muestra únicamente **Miembros**. El botón lateral **Gremio** abre la misma ficha sobre el huerto visitado. Al cerrarla se conserva la zona actual. Las flechas permiten recorrer las zonas y **Regresar** vuelve al mapa. Si hay cultivos antiguos sin parcela, se pueden consultar desde **Sin parcela**.
+
+La visita conserva el gremio activo y excluye anuncios internos, nombres civiles, códigos de invitación y herramientas del jugador. El servidor comprueba que el perfil MSP siga activo y registra sus consultas en la auditoría.
+
+La vista reutiliza OpenStreetMap y los archivos públicos `iconos/ecuador.png` e `iconos/ubicacion.png` de `huertos-assets`. Requiere las migraciones existentes hasta la 016. Si fallan los mosaicos, los pines y el selector siguen operativos mientras se reintenta la carga.
+
 ## Base de datos
 
 ### Archivos SQL

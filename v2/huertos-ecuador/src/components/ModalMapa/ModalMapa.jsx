@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from 'react-leaflet'
+import { MapContainer, Marker, useMap, useMapEvents } from 'react-leaflet'
+import CapaOpenStreetMap from '../MapaMiniatura/CapaOpenStreetMap'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import iconUrl from 'leaflet/dist/images/marker-icon.png'
@@ -197,10 +198,7 @@ function ModalMapa({ inicial, onConfirmar, onCerrar }) {
             zoom={posicion ? 15 : 12}
             style={{ height: '100%', width: '100%' }}
           >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+            <CapaOpenStreetMap />
             <AlHacerClic onElegir={handleElegirPunto} />
             <VolarA posicion={posicion} />
             {posicion && <Marker position={[posicion.lat, posicion.lng]} icon={icono} />}

@@ -8,7 +8,11 @@ const formatoFecha = new Intl.DateTimeFormat('es-EC', { dateStyle: 'long', timeS
 // Información de la planta sembrada en una parcela (los datos vienen de la tabla planta).
 function ModalInfoCultivo({ cultivo, zona, parcela, ahora, enviando, onCosechar, onCerrar, disponibilidadCosecha }) {
   useEffect(() => {
-    const handler = (e) => { if (e.key === 'Escape') onCerrar() }
+    const handler = (e) => {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      onCerrar()
+    }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
   }, [onCerrar])
@@ -38,7 +42,7 @@ function ModalInfoCultivo({ cultivo, zona, parcela, ahora, enviando, onCosechar,
         {imagen && <img className={styles.imagen} src={imagen} onError={usarRespaldo} alt={`${planta?.nombre}, fase ${fase + 1}`} />}
 
         <dl className={styles.datos}>
-          <dt>Ubicación</dt><dd>Zona {zona} · Parcela {parcela}</dd>
+          <dt>Ubicación</dt><dd>{zona && parcela ? `Zona ${zona} · Parcela ${parcela}` : 'Sin parcela asignada'}</dd>
           <dt>Sembrada</dt><dd>{formatoFecha.format(sembrado)}</dd>
           <dt>Cantidad</dt><dd>{cultivo.cantidad} {cultivo.cantidad === 1 ? 'planta' : 'plantas'}</dd>
           {planta?.ciclo && (<><dt>Ciclo</dt><dd>{planta.ciclo}</dd></>)}
@@ -50,13 +54,14 @@ function ModalInfoCultivo({ cultivo, zona, parcela, ahora, enviando, onCosechar,
           <span style={{ width: `${progreso}%` }} />
         </div>
         <p className={styles.aviso}>
-          {lista ? 'Fase visual de cosecha alcanzada. Revisa los requisitos de la actividad.' : `Faltan ${diasFaltan} ${unidad} para la fase visual de cosecha.`}
+          {lista ? 'Fase visual de cosecha alcanzada.' : `Faltan ${diasFaltan} ${unidad} para la fase visual de cosecha.`}
+          {lista && onCosechar && ' Revisa los requisitos de la actividad.'}
         </p>
         {disponibilidadCosecha?.motivos?.map(m=><p key={m}>{m}</p>)}
 
-        <button className={styles.cosechar} type="button" disabled={enviando} onClick={() => onCosechar(cultivo)}>
+        {onCosechar && <button className={styles.cosechar} type="button" disabled={enviando} onClick={() => onCosechar(cultivo)}>
           {enviando ? 'Guardando…' : 'Activar herramienta Cosechar'}
-        </button>
+        </button>}
       </section>
     </div>
   )

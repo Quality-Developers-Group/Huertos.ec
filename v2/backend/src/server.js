@@ -6,6 +6,7 @@ import { checkDbConnection, query, transaction } from './config/db.js'
 import { createSessionStore, sessionMiddleware } from './config/sessions.js'
 import authRoutes from './routes/auth.routes.js'
 import gremiosRoutes from './routes/gremios.routes.js'
+import { createMapaRouter } from './routes/mapa.routes.js'
 import huertosRoutes from './routes/huertos.routes.js'
 import plantasRoutes from './routes/plantas.routes.js'
 import perfilRoutes from './routes/perfil.routes.js'
@@ -15,6 +16,7 @@ import { createEvidenciasRouter, createEvidenciasMspRouter } from './routes/evid
 import { createSupabaseStorage } from './data/evidenciaStorage.js'
 
 const app = express()
+app.disable('x-powered-by')
 const PORT = process.env.PORT || 3001
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173'
 
@@ -52,6 +54,7 @@ app.get('/api/health', (req, res) => {
 // Rutas de la API
 app.use('/api/auth', authRoutes)
 app.use('/api/gremios', gremiosRoutes)
+app.use('/api/mapa', createMapaRouter({ query }))
 const evidenceStorage = createSupabaseStorage()
 app.use('/api/huertos/:id/evidencias', createEvidenciasRouter({ db: { query }, storage: evidenceStorage }))
 app.use('/api/huertos', huertosRoutes)
