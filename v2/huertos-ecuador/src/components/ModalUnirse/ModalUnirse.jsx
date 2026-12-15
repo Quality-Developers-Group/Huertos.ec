@@ -82,13 +82,14 @@ function ModalUnirse({ onCerrar }) {
   function enviar(e) {
     e.preventDefault()
     if (codigo.length === 6) {
-      unirse(codigo)
+      void unirse(codigo)
     }
   }
 
   return (
     <div
       className={styles.overlay}
+      role="presentation"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onCerrar()
       }}
@@ -162,7 +163,7 @@ function ModalUnirse({ onCerrar }) {
               <Scanner
                 onScan={(resultados) => {
                   if (resultados?.[0]?.rawValue) {
-                    unirse(resultados[0].rawValue)
+                    void unirse(resultados[0].rawValue)
                   }
                 }}
                 onError={(err) => console.error('[Scanner error]', err)}

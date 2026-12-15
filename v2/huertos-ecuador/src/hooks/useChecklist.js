@@ -24,7 +24,7 @@ export function useChecklist(huertoId) {
         if (!controller.signal.aborted) setSnapshot({ huertoId, revision, panel: null, error: error.message })
       }
     }
-    load()
+    void load()
     return () => controller.abort()
   }, [huertoId, revision])
 

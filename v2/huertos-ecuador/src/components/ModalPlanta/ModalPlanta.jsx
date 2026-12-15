@@ -147,6 +147,7 @@ function ModalPlanta({ planta, onCerrar }) {
   return (
     <div
       className={styles.overlay}
+      role="presentation"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar() }}
     >
       <div className={styles.ventana} role="dialog" aria-modal="true" aria-labelledby={`${id}-titulo`}>

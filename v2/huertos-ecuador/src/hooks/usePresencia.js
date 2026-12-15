@@ -30,7 +30,7 @@ export function usePresencia() {
         programar()
       }
     }
-    loadPresenceConfig().then((config) => { intervalMs = config.updateIntervalMs; if (!stopped) actualizar() })
+    loadPresenceConfig().then((config) => { intervalMs = config.updateIntervalMs; if (!stopped) void actualizar() })
       .catch(() => { nextUpdateAt = Date.now() + intervalMs; programar() })
     document.addEventListener('visibilitychange', actualizar)
     return () => {

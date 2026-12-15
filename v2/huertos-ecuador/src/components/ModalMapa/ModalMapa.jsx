@@ -79,7 +79,7 @@ function ModalMapa({ inicial, onConfirmar, onCerrar }) {
 
   function handleElegirPunto(coords) {
     setPosicion(coords)
-    consultarGeocodificacionInversa(coords.lat, coords.lng)
+    void consultarGeocodificacionInversa(coords.lat, coords.lng)
   }
 
   // Geocodificación directa: buscar texto y obtener coordenadas en JSON
@@ -113,8 +113,8 @@ function ModalMapa({ inicial, onConfirmar, onCerrar }) {
   }
 
   function seleccionarResultado(item) {
-    const lat = parseFloat(item.lat)
-    const lng = parseFloat(item.lon)
+    const lat = Number.parseFloat(item.lat)
+    const lng = Number.parseFloat(item.lon)
     const pos = { lat, lng }
     setPosicion(pos)
     setDireccion(item.display_name?.split(',').slice(0, 3).join(',') || item.display_name)
@@ -149,6 +149,7 @@ function ModalMapa({ inicial, onConfirmar, onCerrar }) {
   return (
     <div
       className={styles.overlay}
+      role="presentation"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onCerrar()
       }}

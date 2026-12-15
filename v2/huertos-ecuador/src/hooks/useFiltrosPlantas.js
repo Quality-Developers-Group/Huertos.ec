@@ -30,7 +30,7 @@ export function useFiltrosPlantas(plantas, ubicacion, altitudRegistrada) {
       }
     }
 
-    cargarElevacion()
+    void cargarElevacion()
     return () => controller.abort()
   }, [lat, lng, consultarAltitud])
 

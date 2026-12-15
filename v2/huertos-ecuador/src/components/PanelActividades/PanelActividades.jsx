@@ -118,7 +118,7 @@ export default function PanelActividades({checklist,huertoId,ejecutar,conClave,o
       {actividad==='abono_organico'&&<label>Cultivo<select value={cultivoId} disabled={ocupado} required onChange={e=>setCultivoId(e.target.value)}>
         <option value="">Selecciona el cultivo</option>{crops.map(c=><option key={`${c.plantaId}:${c.fechaSiembra}`} value={`${c.plantaId}:${c.fechaSiembra}`}>{nombres[`${c.plantaId}:${c.fechaSiembra}`]||'Cultivo'} · {sections.find(s=>s.id===c.zonaId)?.nombre||'Sin sección'} · Siembra: {new Date(c.fechaSiembra).toLocaleDateString('es-EC')}</option>)}</select></label>}
       <label>Fecha y hora ({Intl.DateTimeFormat().resolvedOptions().timeZone})<input type="datetime-local" required disabled={ocupado} value={fecha} onChange={e=>setFecha(e.target.value)}/></label>
-      <button disabled={ocupado||(actividad==='riego'&&!section)||(actividad==='abono_organico'&&!selectedCrop)}>Programar</button>
+      <button type="submit" disabled={ocupado||(actividad==='riego'&&!section)||(actividad==='abono_organico'&&!selectedCrop)}>Programar</button>
     </form></details>
     <details><summary>Configurar cultivos existentes</summary>{crops.map(c=><ConfigurarCultivo key={`${c.plantaId}:${c.fechaSiembra}`} cultivo={c} checklist={checklist} ejecutar={ejecutar} ocupado={ocupado} sections={sections} nombre={nombres[`${c.plantaId}:${c.fechaSiembra}`]}/>)}</details>
     <h3>Tareas</h3><label><input type="checkbox" checked={historial} onChange={e=>setHistorial(e.target.checked)}/>Mostrar también las completadas</label>

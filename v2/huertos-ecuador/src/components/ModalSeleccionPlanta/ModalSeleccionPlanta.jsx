@@ -23,6 +23,7 @@ function ModalSeleccionPlanta({ onSeleccionar, onCerrar, ubicacion, altitudMsnm 
   return (
     <div
       className={styles.overlay}
+      role="presentation"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onCerrar()
       }}
@@ -47,7 +48,7 @@ function ModalSeleccionPlanta({ onSeleccionar, onCerrar, ubicacion, altitudMsnm 
           Selecciona una Planta
         </h2>
 
-        <FiltrosPlantas estado={estadoFiltros} autoFocus />
+        <FiltrosPlantas estado={estadoFiltros} />
 
         {cargando && <p className={styles.estado} role="status">Cargando plantas…</p>}
         {error && <p className={styles.estado} role="alert">{error}</p>}
