@@ -1,4 +1,5 @@
-import { MapContainer, TileLayer, Marker } from 'react-leaflet'
+import { MapContainer, Marker } from 'react-leaflet'
+import CapaOpenStreetMap from './CapaOpenStreetMap'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import iconUrl from 'leaflet/dist/images/marker-icon.png'
@@ -32,7 +33,7 @@ function MapaMiniatura({ posicion }) {
       keyboard={false}
       attributionControl={false}
     >
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      <CapaOpenStreetMap />
       <Marker position={centro} icon={icono} interactive={false} />
     </MapContainer>
   )

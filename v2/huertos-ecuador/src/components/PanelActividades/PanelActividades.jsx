@@ -91,7 +91,9 @@ export default function PanelActividades({checklist,huertoId,ejecutar,conClave,o
       {huertoId&&<button aria-pressed={vista==='saberes'} onClick={()=>setVista('saberes')}>Saberes ancestrales</button>}
       {huertoId&&<button aria-pressed={vista==='fotos'} onClick={()=>setVista('fotos')}>Fotos</button>}
     </nav>
-    {vista==='fotos' ? <EvidenciasHuerto key={huertoId} huertoId={huertoId} /> : vista==='saberes' ? <SaberesHuerto key={huertoId} huertoId={huertoId} /> : <>
+    {vista==='fotos' && <EvidenciasHuerto key={huertoId} huertoId={huertoId} />}
+    {vista==='saberes' && <SaberesHuerto key={huertoId} huertoId={huertoId} />}
+    {vista!=='fotos' && vista!=='saberes' && <>
     <label>Sección del huerto<select value={seccionId} onChange={e=>setSeccionId(e.target.value)} disabled={ocupado}>
       <option value="">Todas las secciones</option>{sections.map(s=><option key={s.id} value={s.id}>{s.nombre} · {ocupadas.has(s.id)?'con plantas':'vacía'}</option>)}</select></label>
     {vista==='recordatorios'?<>
