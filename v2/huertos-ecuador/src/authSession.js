@@ -1,5 +1,11 @@
 export function clearSession() {
   for (const key of ['usuario_actual', 'gremio_activo', 'huerto_activo_id']) localStorage.removeItem(key)
+  if (typeof sessionStorage !== 'undefined') {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const key = sessionStorage.key(i)
+      if (key?.startsWith('huerto_cache_')) sessionStorage.removeItem(key)
+    }
+  }
 }
 
 // HUC-002 (SonarCloud): lo que llega del servidor o del navegador se valida antes de guardarlo

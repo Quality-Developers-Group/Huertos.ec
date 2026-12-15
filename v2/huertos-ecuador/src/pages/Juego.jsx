@@ -261,7 +261,7 @@ function Juego() {
     : 'Altitud del huerto sin registrar.'
 
   return (
-    <div className={`${styles.pantalla} ${mostrarCursor?styles.modoHerramienta:''}`}
+    <main className={`${styles.pantalla} ${mostrarCursor?styles.modoHerramienta:''}`}
       style={{ '--fondo': `url(/huertos/${tipo}.png)` }}
       onPointerMove={moverCursor} onPointerLeave={ocultarCursor}>
       {mensajeAccion && <p className={styles.avisoSiembra} role="status">{mensajeAccion}</p>}
@@ -393,7 +393,7 @@ function Juego() {
         onCerrar={()=>setCultivoParaCosecha(null)}/>}
 
       <PanelAjustes abierto={ajustesAbierto} onCerrar={() => setAjustesAbierto(false)} />
-    </div>
+    </main>
   )
 }
 

@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 
 const apiProxy = {
   '/api': {
@@ -10,7 +11,18 @@ const apiProxy = {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    ViteImageOptimizer({
+      includePublic: true,
+      logStats: true,
+      png: {
+        quality: 80,
+        palette: true,
+        compressionLevel: 9,
+      },
+    }),
+  ],
   server: { proxy: apiProxy },
   preview: { proxy: apiProxy },
 })

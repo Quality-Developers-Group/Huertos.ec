@@ -15,7 +15,14 @@ export default function EscenarioHuerto({ tipo, cultivos, zonas, zonaActual, set
   return (
     <>
       <div className={styles.escenario}
-        style={{ '--relacion': fondo.relacion, backgroundImage: `url(/huertos/${tipo}.png)` }}>
+        style={{ '--relacion': fondo.relacion }}>
+        <img
+          className={styles.escenarioFondo}
+          src={`/huertos/${tipo}.png`}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+        />
         {habilitadas.map((rect, i) => (
           <Parcela
             key={`${zonaActual}-${i}`}
