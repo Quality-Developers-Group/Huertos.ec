@@ -22,10 +22,12 @@ export function loginLimiter({ limit = 10, windowMs = 15 * MINUTE } = {}) {
   })
 }
 
-// Registro: limita la creación masiva de cuentas desde una misma IP.
+// Registro: limita la creación masiva de cuentas desde una misma IP. Solo cuentan las cuentas creadas:
+// un usuario repetido o un dato inválido no gasta intentos.
 export function registrationLimiter({ limit = 20, windowMs = 60 * MINUTE } = {}) {
   return rateLimit({
     windowMs, limit,
+    skipFailedRequests: true,
     standardHeaders: 'draft-8', legacyHeaders: false,
     handler: tooMany('Se crearon demasiadas cuentas desde esta conexión. Intenta más tarde.'),
   })

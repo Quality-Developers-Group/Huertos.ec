@@ -9,7 +9,7 @@ El [#71](https://github.com/Quality-Developers-Group/Huertos.ec/issues/71) es un
 | HUC-004, [#95](https://github.com/Quality-Developers-Group/Huertos.ec/issues/95), QA-C004 | Mantenibilidad: complejidad cognitiva ≤ 15 por función y cero hallazgos del perfil SonarJS. Duplicación ≤ 3 % y cero defectos críticos en SonarCloud. |
 | HUC-002, [#93](https://github.com/Quality-Developers-Group/Huertos.ec/issues/93), QA-C002 | Seguridad: sesiones, acceso por rol, protección contra abuso y registros de auditoría. |
 | Checklist del huerto: avisos, actividades, riego y siembra | Avisos, disponibilidad de actividades, generación de tareas, riego y siembra devuelven los mismos resultados y mensajes que antes. |
-| HU-001, QA-R001–QA-R006 | Login, credenciales inválidas y sesión. El límite de intentos no debe afectar a los inicios de sesión correctos. |
+| HU-001, QA-R001–QA-R006 | Login, registro y sesión. Los límites de intentos no deben afectar a los inicios de sesión correctos ni a los registros con datos corregidos. |
 
 ## Resultados de desarrollo
 
@@ -36,18 +36,18 @@ Para que no vuelvan a aparecer, el backend tiene ahora su propio `pnpm lint` (`e
 | Contraseñas | Correcto | bcrypt y un hash señuelo para usuarios inexistentes, de modo que el tiempo de respuesta no revela si el usuario existe. |
 | Sesiones | Correcto | Guardadas en PostgreSQL, se regeneran al iniciar sesión, cookie `httpOnly` y `secure` en producción. `SESSION_SECRET` es obligatorio en producción. |
 | Acceso por rol | Correcto | Las rutas MSP comprueban el rol en la base en cada petición. Las cuentas del Ministerio no usan las rutas del juego. |
-| **Rutas privadas sin sesión** | **Prueba automática nueva** | `private-routes.test.js` lee las rutas de los routers y comprueba que las 36 privadas respondan 401 sin sesión y sin consultar la base. Una ruta nueva queda cubierta sola; si debe ser pública, hay que declararla en la prueba. Públicas por diseño: login, registro, logout, configuración de presencia y catálogo de plantas. |
+| **Rutas privadas sin sesión** | **Prueba automática nueva** | `private-routes.test.js` lee las rutas de los routers y comprueba que las 42 privadas respondan 401 sin sesión y sin consultar la base. Una ruta nueva en un router ya montado queda cubierta sola. Si `server.js` monta un router nuevo, la prueba falla hasta añadirlo. Una ruta pública hay que declararla en la prueba. Públicas por diseño: login, registro, logout, configuración de presencia y catálogo de plantas. |
 | Errores | Correcto | Los errores de base de datos responden con un mensaje genérico, sin detalles internos. |
 | Dependencias | Correcto | `pnpm audit --prod`: sin vulnerabilidades conocidas. |
 | **Fuerza bruta en login** | **Corregido** | Tras 10 intentos fallidos en 15 minutos por IP y usuario, responde 429. Los inicios de sesión correctos no cuentan y otros usuarios de la misma red no se bloquean. |
-| **Creación masiva de cuentas** | **Corregido** | Máximo 20 registros por hora desde una misma IP. |
+| **Creación masiva de cuentas** | **Corregido** | Máximo 20 cuentas creadas por hora desde una misma IP. Los intentos fallidos, como un usuario repetido, no cuentan. |
 | **Cabeceras de seguridad** | **Corregido** | `helmet`: `nosniff`, HSTS, `frame-ancestors`, CSP restrictiva y sin `X-Powered-By`. |
 | **JSON mal formado** | **Corregido** | Respondía 500. Ahora responde 400, o 413 si el cuerpo es demasiado grande. |
 | Registro de accesos | Ajustado | En producción usa el formato estándar `combined`; en desarrollo, el formato breve. |
 
 ## Verificación
 
-- **Pruebas del backend:** 94 de 94 con PostgreSQL 16 local, incluidas las de integración y las de la ficha física. Entre ellas hay 8 nuevas de este refactor, en `security.test.js`, `watering.test.js` y `private-routes.test.js`, para cabeceras, límites, JSON inválido, ReDoS, formatos de fecha y rutas privadas.
+- **Pruebas del backend:** 101 de 101 con PostgreSQL 16 local, incluidas las de integración, la ficha física y el mapa. Entre ellas hay 9 nuevas de este refactor, en `security.test.js`, `watering.test.js` y `private-routes.test.js`, para cabeceras, límites, JSON inválido, ReDoS, formatos de fecha y rutas privadas.
 - **Lint:** `pnpm lint` en `v2/backend`, 0 errores y 0 avisos.
 - **Equivalencia:** el código original y el refactorizado se ejecutaron con las mismas 5000 entradas aleatorias. La base de datos se simuló y se registró cada consulta. Resultado: **0 diferencias** en resultados, errores y secuencia de consultas (78 571 consultas comparadas en la sincronización). Se recorrieron los 15 tipos de aviso, los 4 estados de disponibilidad y todos los errores de configuración de cultivos. La validación de la ficha se comparó aparte con 20 000 entradas aleatorias, también con 0 diferencias en valores, errores y su orden.
 - **Servidor real contra Supabase:**
@@ -63,6 +63,8 @@ Para que no vuelvan a aparecer, el backend tiene ahora su propio `pnpm lint` (`e
 - **Despliegue ([#72](https://github.com/Quality-Developers-Group/Huertos.ec/issues/72)):**
   - configurar `NODE_ENV=production`, `SESSION_SECRET` y `FRONTEND_URL`;
   - si el frontend y la API quedan en dominios distintos, la cookie necesitará `SameSite=None`, porque con `lax` el navegador no la envía en peticiones entre sitios;
-  - el límite de intentos guarda sus contadores en memoria, lo cual sirve con una sola instancia; con varias instancias haría falta un almacén compartido.
+  - los límites de 10 intentos fallidos cada 15 minutos y 20 cuentas por hora son una propuesta de este refactor; ninguna historia fija esos valores, así que el equipo puede ajustarlos;
+  - los límites guardan sus contadores en memoria, lo cual sirve con una sola instancia; con varias instancias haría falta un almacén compartido;
+  - los límites usan la IP que entrega `trust proxy`, configurado para un solo proxy, como el de Render; si la plataforma tiene otro número de proxies, hay que ajustarlo o un cliente podría falsear su IP con `X-Forwarded-For`.
 - **Auditoría de acciones:** HUC-002 pide un registro inmutable de toda operación crítica en `auditoria_acciones`. Hoy existe `auditoria_ministerio`, que es inmutable y guarda usuario, rol, cargo, acción, entidad y fecha, pero solo cubre las acciones del Ministerio. Falta confirmar con Emilio si el criterio se refiere a esa tabla o si también deben auditarse acciones de los jugadores.
-- **QA:** repetir QA-R001 a QA-R006 (login) y los casos del checklist sobre la versión integrada, y registrar el resultado en Qase.
+- **QA:** repetir QA-R001 a QA-R006 (login y registro) y los casos del checklist sobre la versión integrada, y registrar el resultado en Qase.

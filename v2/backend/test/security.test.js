@@ -48,11 +48,14 @@ test('el login bloquea con 429 tras los intentos fallidos, solo para esa IP y es
   })
 })
 
-test('el registro limita la creación masiva de cuentas por IP', async () => {
+test('el registro limita la creación masiva de cuentas por IP, sin contar los intentos fallidos', async () => {
   const app = express()
   app.use(express.json())
-  app.post('/registro', registrationLimiter({ limit: 2, windowMs: 60_000 }), (req, res) => res.status(201).json({ ok: true }))
+  // El usuario "repetido" responde 409, como un nombre de usuario ya en uso.
+  app.post('/registro', registrationLimiter({ limit: 2, windowMs: 60_000 }), (req, res) =>
+    req.body.usuario === 'repetido' ? res.status(409).json({ error: 'En uso.' }) : res.status(201).json({ ok: true }))
   await serve(app, async (base) => {
+    for (let i = 0; i < 5; i++) assert.equal((await post(`${base}/registro`, { usuario: 'repetido' })).status, 409)
     assert.equal((await post(`${base}/registro`, { usuario: 'a' })).status, 201)
     assert.equal((await post(`${base}/registro`, { usuario: 'b' })).status, 201)
     const res = await post(`${base}/registro`, { usuario: 'c' })

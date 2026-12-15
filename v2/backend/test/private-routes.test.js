@@ -1,8 +1,10 @@
 // M3-02 (#71), HUC-002: todas las rutas privadas de la API rechazan con 401 las peticiones sin sesión,
-// antes de consultar la base de datos. La lista de rutas se lee de los routers, así que una ruta nueva
-// queda cubierta sin tocar esta prueba; si debe ser pública, hay que añadirla a PUBLIC_ROUTES.
+// antes de consultar la base de datos. Las rutas se leen de los routers: una ruta nueva en un router ya
+// montado queda cubierta sola. Un router nuevo en server.js hace fallar la prueba hasta añadirlo a MOUNTS.
+// Si una ruta debe ser pública, hay que añadirla a PUBLIC_ROUTES.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 
 // Una base inalcanzable: si una ruta consulta datos sin sesión, la prueba falla en vez de tocar una base real.
 process.env.DATABASE_URL = 'postgres://sin:acceso@127.0.0.1:1/ninguna'
@@ -17,6 +19,7 @@ const { default: plantasRoutes } = await import('../src/routes/plantas.routes.js
 const { default: perfilRoutes } = await import('../src/routes/perfil.routes.js')
 const { default: recordatoriosRoutes } = await import('../src/routes/recordatorios.routes.js')
 const { createMspRouter } = await import('../src/routes/msp.routes.js')
+const { createMapaRouter } = await import('../src/routes/mapa.routes.js')
 const { createEvidenciasRouter, createEvidenciasMspRouter } = await import('../src/routes/evidencias.routes.js')
 
 const queries = []
@@ -28,13 +31,14 @@ const storage = {}
 const MOUNTS = [
   ['/api/auth', authRoutes],
   ['/api/gremios', gremiosRoutes],
+  ['/api/mapa', createMapaRouter(db)],
   ['/api/huertos/:id/evidencias', createEvidenciasRouter({ db, storage })],
   ['/api/huertos', huertosRoutes],
   ['/api/plantas', plantasRoutes],
   ['/api/perfil', perfilRoutes],
   ['/api/recordatorios', recordatoriosRoutes],
   ['/api/msp/evidencias', createEvidenciasMspRouter({ db, transaction, storage })],
-  ['/api/msp', createMspRouter({ db })],
+  ['/api/msp', createMspRouter({ db, transaction })],
 ]
 
 // Públicas por diseño: configuración de presencia, acceso, registro, cierre de sesión y catálogo de plantas.
@@ -70,7 +74,7 @@ test('todas las rutas privadas responden 401 sin sesión y sin consultar la base
 
   const routes = declaredRoutes()
   const privateRoutes = routes.filter(({ method, path }) => !PUBLIC_ROUTES.has(`${method} ${path}`))
-  assert.ok(privateRoutes.length >= 36, `Se esperaban al menos 36 rutas privadas y hay ${privateRoutes.length}.`)
+  assert.ok(privateRoutes.length >= 42, `Se esperaban al menos 42 rutas privadas y hay ${privateRoutes.length}.`)
 
   const server = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)) })
   const base = `http://127.0.0.1:${server.address().port}`
@@ -96,4 +100,11 @@ test('todas las rutas privadas responden 401 sin sesión y sin consultar la base
 test('las rutas públicas declaradas existen en los routers', () => {
   const declared = new Set(declaredRoutes().map(({ method, path }) => `${method} ${path}`))
   for (const route of PUBLIC_ROUTES) assert.ok(declared.has(route), `${route} ya no existe; quítala de PUBLIC_ROUTES.`)
+})
+
+test('la prueba monta los mismos routers que src/server.js', () => {
+  const server = readFileSync(new URL('../src/server.js', import.meta.url), 'utf8')
+  const mounted = [...server.matchAll(/app\.use\(\s*'(\/api[^']*)'/g)].map((m) => m[1])
+  assert.deepEqual(MOUNTS.map(([prefix]) => prefix), mounted,
+    'server.js monta un router que esta prueba no revisa: añádelo a MOUNTS en el mismo orden.')
 })
