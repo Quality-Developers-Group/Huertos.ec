@@ -58,7 +58,7 @@ Para que no vuelvan a aparecer, el backend tiene ahora su propio `pnpm lint` (`e
 
 ## Cierre y pendientes
 
-- **SonarCloud:** el análisis oficial depende del [#46](https://github.com/Quality-Developers-Group/Huertos.ec/issues/46). Cuando esté vinculado, registrar el Quality Gate, la duplicación y los defectos críticos del commit probado.
+- **SonarCloud:** conectado en modo de análisis automático. La línea base, las correcciones y los resultados están en [Análisis de SonarCloud](sonarcloud.md) ([#46](https://github.com/Quality-Developers-Group/Huertos.ec/issues/46)).
 - **Fotos de evidencia:** el bucket `huertos-assets` de Supabase es público y lo comparten los íconos del juego. La app entrega las fotos con URL firmadas, pero quien conozca la ruta de una foto podría abrirla sin firma. Se recomienda mover las evidencias a un bucket privado propio. Es una decisión del equipo, porque cambia la configuración de Supabase.
 - **Despliegue ([#72](https://github.com/Quality-Developers-Group/Huertos.ec/issues/72)):**
   - configurar `NODE_ENV=production`, `SESSION_SECRET` y `FRONTEND_URL`;
