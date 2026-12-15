@@ -59,7 +59,7 @@ app.use('/api/plantas', plantasRoutes)
 app.use('/api/perfil', perfilRoutes)
 app.use('/api/recordatorios', recordatoriosRoutes)
 app.use('/api/msp/evidencias', createEvidenciasMspRouter({ db: { query }, transaction, storage: evidenceStorage }))
-app.use('/api/msp', createMspRouter({ db: { query } }))
+app.use('/api/msp', createMspRouter({ db: { query }, transaction }))
 
 // Manejo de rutas inexistentes
 app.use((req, res) => {
