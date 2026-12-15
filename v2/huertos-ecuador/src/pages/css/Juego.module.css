@@ -2,6 +2,7 @@
   position: relative;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background-color: #2f5d34;
 }
@@ -57,7 +58,7 @@
 
 .avisoSiembra {
   position: absolute;
-  top: 120px;
+  top: 220px;
   left: 24px;
   right: 24px;
   z-index: 11;
@@ -78,6 +79,7 @@
   z-index: 10;
   display: flex;
   align-items: center;
+  max-width: calc(100% - 140px);
   padding: 0;
   border: 0;
   background: none;
@@ -128,29 +130,16 @@
 .nombre { font-weight: 400; }
 .medalla { width: 24px; height: 24px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
 
-/* ===== Clima y luna ===== */
+/* ===== Clima, luna y altitud ===== */
 .estados {
   position: absolute;
-  top: 14px;
-  right: 350px;      /* deja espacio libre junto a la columna de botones */
+  top: 110px;
+  left: 14px;
   z-index: 10;
   display: flex;
-  gap: 55px;
-}
-
-.altitudHuerto {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  width: max-content;
-  max-width: 230px;
-  padding: 5px 8px;
-  border: 1px solid #87613d;
-  border-radius: 4px;
-  background: #fff9e8;
-  color: #304a35;
-  font-size: 10px;
-  line-height: 1.5;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
 }
 
 /* ===== Botones laterales ===== */
@@ -163,6 +152,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  pointer-events: none;
+}
+
+.principales,
+.herramientas {
+  pointer-events: auto;
 }
 
 .principales {
@@ -184,23 +179,137 @@
   width: 64px;
 }
 
-@media (max-width: 720px) {
-  .avatar { width: 60px; height: 60px; font-size: 28px; }
-  .placa { padding: 6px 10px 6px 22px; font-size: 9px; }
-  .estados { top: auto; right: 14px; bottom: 100px; flex-direction: column; align-items: flex-end; gap: 8px; }
-  .altitudHuerto { position: static; max-width: 190px; font-size: 9px; text-align: right; }
+@media (max-width: 1024px) and (min-width: 769px) {
+  .avatar { width: 82px; height: 82px; font-size: 38px; }
+  .placa { padding: 8px 14px 8px 26px; font-size: 12px; }
+  .estados {
+    top: 108px;
+    gap: 16px;
+    --icono-estado-size: 76px;
+    --icono-estado-emoji: 36px;
+    --icono-estado-label-size: 9px;
+  }
+  .principales,
+  .herramientas {
+    --boton-lateral-size: 72px;
+    --boton-lateral-icono: 58px;
+    --boton-lateral-emoji: 30px;
+    --boton-lateral-label-size: 9px;
+  }
+  .principales > *,
+  .herramientas > * {
+    width: 72px;
+  }
 }
 
-@media (max-width: 480px) {
-  .avatar { width: 48px; height: 48px; font-size: 22px; }
-  .placa { display: none; }           /* ocupa demasiado en 360px; solo se muestra el avatar */
-  .lateral { right: 14px; }
-  .estados { right: 12px; bottom: 96px; gap: 6px; }
-  .altitudHuerto { font-size: 8px; max-width: 185px; }
-  .principales > *, .herramientas > * { width: 52px; }
-  .principales > * button, .herramientas > * button { width: 52px; height: 52px; --tamano-icono: 40px; }
-  .principales > * > span:not([role="tooltip"]),
-  .herramientas > * > span:not([role="tooltip"]) { font-size: 6px; }
-  .zonas { gap: 8px; padding: 6px 10px; font-size: 9px; }
-  .avisoSiembra { top: 80px; left: 12px; right: 12px; }
+@media (max-width: 768px) {
+  .jugador {
+    top: 10px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-width: 3px;
+    font-size: 22px;
+  }
+
+  .placa {
+    gap: 6px;
+    min-width: 0;
+    margin-left: -12px;
+    padding: 5px 10px 5px 18px;
+    border-width: 3px;
+    font-size: 9px;
+  }
+
+  .nombre {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .medalla {
+    width: 18px;
+    height: 18px;
+  }
+
+  .lateral {
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .principales {
+    position: absolute;
+    top: 68px;
+    left: 12px;
+    right: 12px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    --boton-lateral-size: 46px;
+    --boton-lateral-icono: 34px;
+    --boton-lateral-border: 3px;
+    --boton-lateral-emoji: 20px;
+    --boton-lateral-label-size: 7px;
+  }
+
+  .principales > * {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .estados {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 86px;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 6px;
+    --icono-estado-size: 42px;
+    --icono-estado-border: 3px;
+    --icono-estado-emoji: 20px;
+    --icono-estado-label-size: 6px;
+  }
+
+  .herramientas {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    gap: 10px;
+    --boton-lateral-size: 48px;
+    --boton-lateral-icono: 34px;
+    --boton-lateral-border: 3px;
+    --boton-lateral-emoji: 20px;
+    --boton-lateral-label-size: 7px;
+    --boton-lateral-badge: 20px;
+  }
+
+  .herramientas > * {
+    width: auto;
+  }
+
+  .zonas {
+    bottom: 14px;
+    left: 12px;
+    transform: none;
+    padding: 6px 10px;
+    gap: 8px;
+    font-size: 8px;
+  }
+
+  .avisoSiembra {
+    top: 140px;
+    left: 12px;
+    right: 12px;
+    max-width: calc(100% - 24px);
+    padding: 8px 10px;
+    font-size: 9px;
+  }
 }
