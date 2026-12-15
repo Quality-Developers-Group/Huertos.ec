@@ -44,7 +44,8 @@ export async function readGuildDetail(db, gremioId) {
     LEFT JOIN usuario_general ug ON ug.id_usuario=t.completada_por
     WHERE h.id_gremio=$1 AND t.completada_en IS NOT NULL
     ORDER BY t.completada_en DESC LIMIT 50`, [gremioId])
-  return { ...guild, miembros: miembros.rows, cultivos: cultivos.rows, actividades: actividades.rows }
+  const huerto = (await db.query('SELECT id_huerto::text AS id FROM huerto WHERE id_gremio=$1 ORDER BY id_huerto LIMIT 1', [gremioId])).rows[0]
+  return { ...guild, huertoId: huerto?.id || null, miembros: miembros.rows, cultivos: cultivos.rows, actividades: actividades.rows }
 }
 
 // Alta administrativa: no existe ninguna ruta HTTP que cree cuentas del Ministerio.
