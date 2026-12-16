@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button/Button'
-import { BandejaEvidencias } from '../components/Evidencias/Evidencias'
+// HU-014/015 (Backlog V3): ocultado temporalmente para la entrega V2
+// import { BandejaEvidencias } from '../components/Evidencias/Evidencias'
 import FichaHuerto from '../components/FichaHuerto/FichaHuerto'
 import { SaberesMinisterio } from '../components/SaberesAncestrales/SaberesAncestrales'
 import { clearSession, goToLogin } from '../authSession'
@@ -77,7 +78,8 @@ function Ministerio() {
           </section>
         )}
 
-        {!seleccionado && <BandejaEvidencias />}
+        {/* HU-014/015 (Backlog V3): ocultado temporalmente para la entrega V2
+        {!seleccionado && <BandejaEvidencias />} */}
 
         {seleccionado && (
           <>
