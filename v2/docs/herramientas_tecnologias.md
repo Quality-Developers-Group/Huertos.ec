@@ -86,6 +86,6 @@ ChatGPT y Codex se usaron como apoyo para preparar la configuración de gestión
 | Selenium WebDriver y Python | Jorge: flujos de interfaz y regresión | Script `qa54/selenium/test_smoke.py`; cuatro comprobaciones en Chrome documentadas. La implementación utiliza WebDriver, no una grabación de Selenium IDE |
 | Apache JMeter | Jorge: latencia p95 bajo carga ligera | JMX versionado y comprobación inicial de dos muestras documentada. Medición p95 bajo carga pendiente en #74 |
 | PageSpeed Insights | Jorge: medir; Karen: corregir hallazgos (#73) | Medición pendiente sobre el despliegue V2 (#72) |
-| SortSite | Jorge: medir; Karen: corregir hallazgos (#73) | Informe pendiente sobre el despliegue V2 |
+| SortSite (reemplazado en V2) | — | Reemplazado en V2 por **PageSpeed Insights / Lighthouse** (móvil y escritorio por página) junto con verificación directa de enlaces y adaptabilidad responsiva (#73) |
 
 La evidencia de preparación está en [QA #54](qa54/validacion_preparacion.md). Sus resultados corresponden a la versión identificada allí; no acreditan la regresión completa del main actual. Las versiones de las bibliotecas se consultan en los manifiestos y lockfiles de `v2/backend/` y `v2/huertos-ecuador/`.

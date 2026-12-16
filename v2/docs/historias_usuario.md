@@ -62,6 +62,8 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
   </tbody>
 </table>
 
+> **Nota (alcance V2 — recuperación de contraseña):** En esta versión todavía no se encuentra disponible la funcionalidad de recuperación de contraseña, ya que implementarla de forma segura requiere configurar un servicio de correo electrónico y un servidor SMTP, además de los flujos adicionales de emisión de tokens temporales de un solo uso, verificación por correo y restablecimiento seguro de credenciales (se contempla para una versión futura).
+
 ### HU-002: Creación y ubicación real del gremio
 
 <table class="hu-table">
@@ -1026,7 +1028,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
       <td colspan="3">
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
-          <li><strong>Facilidad de operación y protección contra errores:</strong> El 100 % de los formularios muestra mensajes claros en español con roles ARIA, valida entradas antes de guardar, incluye consentimientos obligatorios en registro y presenta fuentes de información visibles de MSP y Open-Meteo sin enlaces rotos en SortSite. [Facilidad de operación / Protección contra errores de usuario]</li>
+          <li><strong>Facilidad de operación y protección contra errores:</strong> El 100 % de los formularios muestra mensajes claros en español con roles ARIA, valida entradas antes de guardar, incluye consentimientos obligatorios en registro y presenta fuentes de información visibles de MSP y Open-Meteo sin enlaces rotos (verificados mediante pruebas funcionales y auditoría PageSpeed / Lighthouse). [Facilidad de operación / Protección contra errores de usuario]</li>
           <li><strong>Involucramiento del usuario:</strong> La interfaz integra mecánicas activas de gamificación con puntos, ascensos de rango, rankings de gremios, mapa nacional de huertos y seguimiento visual de saberes ancestrales. [Involucramiento del usuario]</li>
           <li><strong>Inclusividad verificada:</strong> El reporte de PageSpeed Insights alcanza un puntaje de <em>Accessibility</em> ≥ 85 en escritorio y móvil, verificando contraste, etiquetas de formulario, textos alternativos y lenguaje comprensible. [Inclusividad]</li>
           <li><strong>Adaptabilidad y escalabilidad:</strong> Todos los flujos principales funcionan sin desbordamiento horizontal en computador, laptop, tableta y celular y en Chrome, Edge y Firefox, mientras el backend sin estado en memoria y PostgreSQL sostienen de 10 a 25 usuarios concurrentes en JMeter con 0 % de errores 5xx. [Adaptabilidad / Escalabilidad]</li>
