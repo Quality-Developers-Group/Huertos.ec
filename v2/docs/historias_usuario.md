@@ -639,7 +639,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
   </tbody>
 </table>
 
-### HU-015: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio para entregar puntos por una tarea
+### HU-015: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio
 
 <table class="hu-table">
   <tbody>
@@ -648,7 +648,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Nro:</strong> HU-015</p>
       </td>
       <td class="hu-col-titulo">
-        <p><strong>Título: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio para entregar puntos por una tarea</strong></p>
+        <p><strong>Título: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio</strong></p>
       </td>
       <td class="hu-col-meta">
         <p><strong>Prioridad:</strong> Media <em>(Punto de control: 10 dic)</em></p>
@@ -658,15 +658,15 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
     <tr>
       <td colspan="3">
         <p><strong>Historia de usuario:</strong></p>
-        <p><strong>Como </strong>personal del Ministerio de Salud Pública <strong>quiero </strong>revisar las fotos de respaldo enviadas por los gremios y aprobar o rechazar la actividad realizada, <strong>para </strong>validar el trabajo real en el huerto, acreditar los puntos correspondientes a dicha tarea una vez aprobada la evidencia (sin otorgar puntos adicionales por la carga de fotos) y dar retroalimentación cuando falte corregir algo.</p>
+        <p><strong>Como </strong>personal del Ministerio de Salud Pública <strong>quiero </strong>revisar las fotos de respaldo enviadas por los gremios y aprobar o rechazar la evidencia, <strong>para </strong>validar el trabajo real en el huerto, registrar la decisión en auditoría (sin acreditar puntos adicionales al aprobar la foto) y dar retroalimentación cuando falte corregir algo.</p>
       </td>
     </tr>
     <tr>
       <td colspan="3">
         <p><strong>Sabré que he terminado cuando se cumplan todos los criterios de aceptación a continuación:</strong></p>
         <ul>
-          <li><strong>Acreditar la recompensa una vez aprobada la foto: Dada </strong>una entrega fotográfica de una tarea en estado 'Pendiente de revisión', <strong>cuando </strong>el supervisor MSP revisa la evidencia y aprueba la actividad <strong>entonces </strong>el sistema marca la entrega como aprobada y acredita a los participantes correspondientes los puntos propios de esa tarea (sin sumar puntos extra por subir la foto). [ESCENARIO IDEAL]</li>
-          <li><strong>Rechazar fotos que no cumplen con la actividad: Dada </strong>una evidencia borrosa o que no corresponde a la actividad, <strong>cuando </strong>el supervisor MSP selecciona rechazar y escribe el motivo obligatorio <strong>entonces </strong>el sistema no acredita los puntos de la tarea y muestra el comentario al gremio para que vuelva a subir la evidencia. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
+          <li><strong>Aprobar evidencia fotográfica: Dada </strong>una entrega fotográfica de una tarea en estado 'Pendiente de revisión', <strong>cuando </strong>el supervisor MSP revisa la evidencia y aprueba la foto <strong>entonces </strong>al aprobar la foto, el sistema cambia el estado de la evidencia a Aprobada y registra la decisión en auditoría (sin acreditar puntos adicionales). [ESCENARIO IDEAL]</li>
+          <li><strong>Rechazar fotos que no cumplen con la actividad: Dada </strong>una evidencia borrosa o que no corresponde a la actividad, <strong>cuando </strong>el supervisor MSP selecciona rechazar y escribe el motivo obligatorio <strong>entonces </strong>el sistema marca la evidencia como Rechazada, registra la decisión en auditoría y muestra el comentario al gremio para que vuelva a subir la evidencia. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
           <li><strong>No repudio e idempotencia de decisiones MSP:</strong> Toda aprobación o rechazo se ejecuta en transacción atómica impidiendo aprobar dos veces la misma entrega (HTTP 409) y registra un evento inmutable en <code>auditoria_acciones</code> (supervisor MSP, decisión, motivo y fecha/hora UTC). [CALIDAD - ISO 25010: Seguridad / Integridad y No repudio]</li>
           <li><strong>Carga optimizada de evidencias:</strong> La bandeja de revisión carga miniaturas con <code>loading="lazy"</code> y la acción de aprobar/rechazar responde en ≤ 1,5 s (p95). [CALIDAD - ISO 25010: Eficiencia de desempeño / Comportamiento temporal]</li>
         </ul>
@@ -677,7 +677,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Tareas de implementación:</strong></p>
         <ul>
           <li>Diseñar la bandeja de revisión fotográfica del MSP con botones de aprobar y rechazar con comentario (3 horas).</li>
-          <li>Codificar la resolución transaccional de entregas, acreditación de puntos y registro en <code>auditoria_acciones</code> (4 horas).</li>
+          <li>Codificar la resolución transaccional de entregas (estado Aprobada/Rechazada) y registro en <code>auditoria_acciones</code> (4 horas).</li>
           <li>Validar motivo obligatorio al rechazar y bloqueo contra doble aprobación (1 hora).</li>
           <li>Probar aprobación, rechazo con motivo y control de acceso MSP (2 horas).</li>
         </ul>

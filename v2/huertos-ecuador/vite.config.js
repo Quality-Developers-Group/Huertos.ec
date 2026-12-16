@@ -14,6 +14,7 @@ export default defineConfig({
   plugins: [
     react(),
     ViteImageOptimizer({
+      test: /\.png$/i,
       includePublic: true,
       logStats: true,
       png: {

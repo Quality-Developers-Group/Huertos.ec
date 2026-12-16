@@ -29,5 +29,7 @@ export const BASE = `CREATE SCHEMA huertos;
   INSERT INTO subcerca_seguridad VALUES (1,1,'Higuerilla'),(2,2,'Caña guadua');
   INSERT INTO tipo_suelo VALUES (1,'Franco'),(2,'Arcilloso');
   INSERT INTO tipo_riego VALUES (1,'Goteo'),(2,'Manual');
-  INSERT INTO tipo_abono VALUES (1,'Compost'),(2,'Verde');`
+  INSERT INTO tipo_abono VALUES (1,'Compost'),(2,'Verde');
+  ALTER TABLE huerto ADD COLUMN "id_diseño" bigint, ADD COLUMN "id_subdiseño" bigint;
+  ALTER TABLE "subdiseño_huerto" ADD COLUMN imagen text;`
 
