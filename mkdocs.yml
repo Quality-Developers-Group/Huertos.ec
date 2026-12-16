@@ -54,6 +54,7 @@ nav:
   - Herramientas y Tecnologías: herramientas_tecnologias.md
   - Casos de Prueba con Resultados: casos_prueba.md
   - Pruebas PageSpeed / Lighthouse: pruebas_pagespeed.md
+  - Evaluación de Calidad en Uso: calidad_en_uso.md
   - Preparación QA:
       - Guía de la issue 54: qa54/README.md
       - Catálogo de casos: qa54/catalogo.md
