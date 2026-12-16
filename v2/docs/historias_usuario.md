@@ -62,6 +62,8 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
   </tbody>
 </table>
 
+> **Nota (alcance V2 — recuperación de contraseña):** En esta versión todavía no se encuentra disponible la funcionalidad de recuperación de contraseña, ya que implementarla de forma segura requiere configurar un servicio de correo electrónico y un servidor SMTP, además de los flujos adicionales de emisión de tokens temporales de un solo uso, verificación por correo y restablecimiento seguro de credenciales (se contempla para una versión futura).
+
 ### HU-002: Creación y ubicación real del gremio
 
 <table class="hu-table">
@@ -592,100 +594,6 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
   </tbody>
 </table>
 
-### HU-014: Subir fotos de respaldo al realizar actividades del huerto
-
-<table class="hu-table">
-  <tbody>
-    <tr>
-      <td class="hu-col-nro">
-        <p><strong>Nro:</strong> HU-014</p>
-      </td>
-      <td class="hu-col-titulo">
-        <p><strong>Título: Subir fotos de respaldo al realizar actividades del huerto</strong></p>
-      </td>
-      <td class="hu-col-meta">
-        <p><strong>Prioridad:</strong> Media <em>(Punto de control: 10 dic)</em></p>
-        <p><strong>Estimación:</strong> 10 horas</p>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="3">
-        <p><strong>Historia de usuario:</strong></p>
-        <p><strong>Como </strong>jugador <strong>quiero </strong>subir fotos de respaldo en las actividades del huerto (como preparar la tierra, sembrar, colocar señalética o cosechar), <strong>para </strong>demostrar el trabajo realizado en el huerto real y enviarlo a revisión del Ministerio.</p>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="3">
-        <p><strong>Sabré que he terminado cuando se cumplan todos los criterios de aceptación a continuación:</strong></p>
-        <ul>
-          <li><strong>Subida completa de evidencia fotográfica: Dada </strong>una actividad del huerto habilitada para evidencia, <strong>cuando </strong>el jugador adjunta la(s) fotografía(s) requeridas y confirma el envío <strong>entonces </strong>el sistema almacena las imágenes en Supabase Storage, registra la referencia en la base de datos y deja la entrega en estado 'Pendiente de revisión' para el MSP. [ESCENARIO IDEAL]</li>
-          <li><strong>Archivo inválido o evidencia incompleta: Dada </strong>una entrega sin imagen o con un archivo que no es imagen válida o supera el tamaño permitido, <strong>cuando </strong>el jugador intenta enviarla <strong>entonces </strong>el sistema bloquea el envío e informa claramente el formato y peso permitidos. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
-          <li><strong>Validación de archivos en servidor:</strong> El backend verifica tipo MIME permitido (<code>image/jpeg</code>, <code>image/png</code>, <code>image/webp</code>), tamaño máximo de 5 MB por archivo y pertenencia al gremio antes de subir a Supabase Storage. [CALIDAD - ISO 25010: Seguridad / Integridad]</li>
-          <li><strong>Previsualización y retroalimentación de carga:</strong> La interfaz muestra vista previa de la foto seleccionada, indicador de progreso durante la subida y mensaje claro de confirmación o error sin perder el contexto. [CALIDAD - ISO 25010: Capacidad de interacción / Protección frente a errores]</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="3">
-        <p><strong>Tareas de implementación:</strong></p>
-        <ul>
-          <li>Diseñar el componente para seleccionar, previsualizar y enviar fotos de respaldo de actividades (3 horas).</li>
-          <li>Codificar la carga validada a Supabase Storage y su registro en base de datos (3 horas).</li>
-          <li>Incluir validaciones de formato MIME, peso máximo (5 MB) y membresía (2 horas).</li>
-          <li>Probar la subida exitosa y el rechazo de archivos inválidos o pesados (2 horas).</li>
-        </ul>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-### HU-015: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio
-
-<table class="hu-table">
-  <tbody>
-    <tr>
-      <td class="hu-col-nro">
-        <p><strong>Nro:</strong> HU-015</p>
-      </td>
-      <td class="hu-col-titulo">
-        <p><strong>Título: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio</strong></p>
-      </td>
-      <td class="hu-col-meta">
-        <p><strong>Prioridad:</strong> Media <em>(Punto de control: 10 dic)</em></p>
-        <p><strong>Estimación:</strong> 10 horas</p>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="3">
-        <p><strong>Historia de usuario:</strong></p>
-        <p><strong>Como </strong>personal del Ministerio de Salud Pública <strong>quiero </strong>revisar las fotos de respaldo enviadas por los gremios y aprobar o rechazar la evidencia, <strong>para </strong>validar el trabajo real en el huerto, registrar la decisión en auditoría (sin acreditar puntos adicionales al aprobar la foto) y dar retroalimentación cuando falte corregir algo.</p>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="3">
-        <p><strong>Sabré que he terminado cuando se cumplan todos los criterios de aceptación a continuación:</strong></p>
-        <ul>
-          <li><strong>Aprobar evidencia fotográfica: Dada </strong>una entrega fotográfica de una tarea en estado 'Pendiente de revisión', <strong>cuando </strong>el supervisor MSP revisa la evidencia y aprueba la foto <strong>entonces </strong>al aprobar la foto, el sistema cambia el estado de la evidencia a Aprobada y registra la decisión en auditoría (sin acreditar puntos adicionales). [ESCENARIO IDEAL]</li>
-          <li><strong>Rechazar fotos que no cumplen con la actividad: Dada </strong>una evidencia borrosa o que no corresponde a la actividad, <strong>cuando </strong>el supervisor MSP selecciona rechazar y escribe el motivo obligatorio <strong>entonces </strong>el sistema marca la evidencia como Rechazada, registra la decisión en auditoría y muestra el comentario al gremio para que vuelva a subir la evidencia. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
-          <li><strong>No repudio e idempotencia de decisiones MSP:</strong> Toda aprobación o rechazo se ejecuta en transacción atómica impidiendo aprobar dos veces la misma entrega (HTTP 409) y registra un evento inmutable en <code>auditoria_acciones</code> (supervisor MSP, decisión, motivo y fecha/hora UTC). [CALIDAD - ISO 25010: Seguridad / Integridad y No repudio]</li>
-          <li><strong>Carga optimizada de evidencias:</strong> La bandeja de revisión carga miniaturas con <code>loading="lazy"</code> y la acción de aprobar/rechazar responde en ≤ 1,5 s (p95). [CALIDAD - ISO 25010: Eficiencia de desempeño / Comportamiento temporal]</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="3">
-        <p><strong>Tareas de implementación:</strong></p>
-        <ul>
-          <li>Diseñar la bandeja de revisión fotográfica del MSP con botones de aprobar y rechazar con comentario (3 horas).</li>
-          <li>Codificar la resolución transaccional de entregas (estado Aprobada/Rechazada) y registro en <code>auditoria_acciones</code> (4 horas).</li>
-          <li>Validar motivo obligatorio al rechazar y bloqueo contra doble aprobación (1 hora).</li>
-          <li>Probar aprobación, rechazo con motivo y control de acceso MSP (2 horas).</li>
-        </ul>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
 ### HU-016: Consulta de usos medicinales, preparación y contraindicaciones de las plantas
 
 <table class="hu-table">
@@ -1026,7 +934,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
       <td colspan="3">
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
-          <li><strong>Facilidad de operación y protección contra errores:</strong> El 100 % de los formularios muestra mensajes claros en español con roles ARIA, valida entradas antes de guardar, incluye consentimientos obligatorios en registro y presenta fuentes de información visibles de MSP y Open-Meteo sin enlaces rotos en SortSite. [Facilidad de operación / Protección contra errores de usuario]</li>
+          <li><strong>Facilidad de operación y protección contra errores:</strong> El 100 % de los formularios muestra mensajes claros en español con roles ARIA, valida entradas antes de guardar, incluye consentimientos obligatorios en registro y presenta fuentes de información visibles de MSP y Open-Meteo sin enlaces rotos (verificados mediante pruebas funcionales y auditoría PageSpeed / Lighthouse). [Facilidad de operación / Protección contra errores de usuario]</li>
           <li><strong>Involucramiento del usuario:</strong> La interfaz integra mecánicas activas de gamificación con puntos, ascensos de rango, rankings de gremios, mapa nacional de huertos y seguimiento visual de saberes ancestrales. [Involucramiento del usuario]</li>
           <li><strong>Inclusividad verificada:</strong> El reporte de PageSpeed Insights alcanza un puntaje de <em>Accessibility</em> ≥ 85 en escritorio y móvil, verificando contraste, etiquetas de formulario, textos alternativos y lenguaje comprensible. [Inclusividad]</li>
           <li><strong>Adaptabilidad y escalabilidad:</strong> Todos los flujos principales funcionan sin desbordamiento horizontal en computador, laptop, tableta y celular y en Chrome, Edge y Firefox, mientras el backend sin estado en memoria y PostgreSQL sostienen de 10 a 25 usuarios concurrentes en JMeter con 0 % de errores 5xx. [Adaptabilidad / Escalabilidad]</li>
@@ -1098,7 +1006,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
         <p><strong>Criterios de aceptación verificables:</strong></p>
         <ul>
           <li><strong>Efectividad en prueba con usuarios reales (30 %):</strong> En una sesión guiada con 3 a 5 usuarios externos ejecutando 4 tareas clave (consultar uso medicinal y contraindicaciones, sembrar reaccionando a la alerta de altitud, usar el checklist de saberes ancestrales y supervisar un huerto como MSP), la tasa de tareas completadas sin asistencia es ≥ 85 % y las tareas con error son ≤ 15 %. [Efectividad]</li>
-          <li><strong>Satisfacción percibida (25 %):</strong> Al finalizar la sesión, el cuestionario de 10 ítems obtiene ≥ 80 % de respuestas satisfactorias sin quejas bloqueantes. [Satisfacción]</li>
+          <li><strong>Satisfacción percibida (25 %):</strong> Al finalizar la sesión, el cuestionario de satisfacción en Google Forms (5 ítems que cubren las dimensiones de ISO/IEC 25019) obtiene ≥ 80 % de respuestas satisfactorias sin quejas bloqueantes. [Satisfacción]</li>
           <li><strong>Libertad de riesgo en salud y seguridad (20 %):</strong> El 100 % de los participantes identifica correctamente las contraindicaciones de las plantas medicinales y el aviso de no sustitución médica con 0 incidentes de riesgo. [Libertad de riesgo]</li>
           <li><strong>Eficiencia en ejecución de tareas (15 %):</strong> El tiempo promedio de ejecución por tarea se mantiene cercano al tiempo de referencia de un usuario experto. [Eficiencia]</li>
           <li><strong>Cobertura de contexto (10 %):</strong> Las pruebas cubren al menos dos dispositivos reales (computador y celular o tableta) y ambos perfiles de usuario (jugador y supervisor MSP) con 0 contextos inaceptables. [Cobertura de contexto]</li>
@@ -1142,6 +1050,76 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
           <ul>
             <li><strong>Registro inicial por el Ministerio y actualización por el Maestro u Oficiales: Dada </strong>una comunidad donde el agente del Ministerio llena por primera vez el inventario de herramientas, semillas y abono, <strong>cuando </strong>más adelante el Maestro o un Oficial del gremio actualiza las cantidades disponibles <strong>entonces </strong>el sistema guarda el nuevo inventario indicando quién hizo el cambio y la fecha. [ESCENARIO IDEAL]</li>
             <li><strong>Intento de editar la bodega antes de la primera visita del Ministerio o con números negativos: Dada </strong>una bodega que todavía no ha sido inaugurada por el Ministerio o un intento de poner cantidades menores a cero, <strong>cuando </strong>un usuario intenta guardar cambios <strong>entonces </strong>el sistema rechaza el guardado y explica el motivo. [ESCENARIO EXCEPCIONAL O PROBLEMÁTICO]</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  ### HU-014: Subir fotos de respaldo al realizar actividades del huerto *(Backlog V3)*
+
+  <table class="hu-table">
+    <tbody>
+      <tr>
+        <td class="hu-col-nro">
+          <p><strong>Nro:</strong> HU-014</p>
+        </td>
+        <td class="hu-col-titulo">
+          <p><strong>Título: Subir fotos de respaldo al realizar actividades del huerto</strong></p>
+        </td>
+        <td class="hu-col-meta">
+          <p><strong>Prioridad:</strong> Media (Backlog V3 — diferida en M2-14)</p>
+          <p><strong>Estimación:</strong> 10 horas</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <p><strong>Historia de usuario:</strong></p>
+          <p><strong>Como </strong>jugador <strong>quiero </strong>subir fotos de respaldo en las actividades del huerto (como preparar la tierra, sembrar, colocar señalética o cosechar), <strong>para </strong>demostrar el trabajo realizado en el huerto real y enviarlo a revisión del Ministerio.</p>
+          <p><em>Nota de alcance V2:</em> Por decisión de recorte en <code>M2-14</code> (#69), la entrega fotográfica y su flujo completo quedan reservados para la Versión 3.</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <p><strong>Criterios de aceptación planificados para V3:</strong></p>
+          <ul>
+            <li><strong>Subida completa de evidencia fotográfica:</strong> El jugador adjunta la(s) fotografía(s) requeridas, se almacenan en Supabase Storage y la entrega queda en estado 'Pendiente de revisión' para el MSP. [ESCENARIO IDEAL]</li>
+            <li><strong>Validación de archivos en servidor:</strong> El backend verifica tipo MIME permitido (<code>image/jpeg</code>, <code>image/png</code>, <code>image/webp</code>), tamaño máximo de 5 MB y pertenencia al gremio antes de subir a Supabase Storage. [CALIDAD - ISO 25010: Seguridad / Integridad]</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  ### HU-015: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio *(Backlog V3)*
+
+  <table class="hu-table">
+    <tbody>
+      <tr>
+        <td class="hu-col-nro">
+          <p><strong>Nro:</strong> HU-015</p>
+        </td>
+        <td class="hu-col-titulo">
+          <p><strong>Título: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio</strong></p>
+        </td>
+        <td class="hu-col-meta">
+          <p><strong>Prioridad:</strong> Media (Backlog V3 — diferida en M2-14)</p>
+          <p><strong>Estimación:</strong> 10 horas</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <p><strong>Historia de usuario:</strong></p>
+          <p><strong>Como </strong>personal del Ministerio de Salud Pública <strong>quiero </strong>revisar las fotos de respaldo enviadas por los gremios y aprobar o rechazar la evidencia, <strong>para </strong>validar el trabajo real en el huerto, registrar la decisión en auditoría y dar retroalimentación cuando falte corregir algo.</p>
+          <p><em>Nota de alcance V2:</em> La sección <code>BandejaEvidencias</code> se oculta temporalmente en <code>Ministerio.jsx</code> durante la Versión 2 y el flujo completo de revisión fotográfica pasa a la Versión 3.</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <p><strong>Criterios de aceptación planificados para V3:</strong></p>
+          <ul>
+            <li><strong>Aprobar o rechazar evidencia fotográfica:</strong> El supervisor MSP cambia el estado de la entrega a Aprobada o Rechazada (con motivo obligatorio) y registra la decisión en <code>auditoria_acciones</code>. [ESCENARIO IDEAL]</li>
+            <li><strong>No repudio e idempotencia de decisiones MSP:</strong> Toda aprobación o rechazo se ejecuta en transacción atómica impidiendo aprobar dos veces la misma entrega (HTTP 409). [CALIDAD - ISO 25010: Seguridad / Integridad y No repudio]</li>
           </ul>
         </td>
       </tr>
