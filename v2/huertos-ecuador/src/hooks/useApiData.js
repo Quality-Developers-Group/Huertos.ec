@@ -23,7 +23,7 @@ export function useApiData(url) {
         if (!controller.signal.aborted) setCargando(false)
       }
     }
-    load()
+    void load()
     return () => controller.abort()
   }, [url, revision])
   return { data, cargando, error, recargar }

@@ -29,7 +29,7 @@ export function useGremio() {
     let refreshIntervalMs = 60 * 60 * 1000
     function programar() {
       timer = setTimeout(() => {
-        if (document.visibilityState === 'visible') cargar()
+        if (document.visibilityState === 'visible') void cargar()
         else programar()
       }, refreshIntervalMs)
     }
@@ -58,8 +58,8 @@ export function useGremio() {
     }
     loadPresenceConfig().then((config) => {
       refreshIntervalMs = config.refreshIntervalMs
-      if (!controlador.signal.aborted) cargar()
-    }).catch(() => { if (!controlador.signal.aborted) cargar() })
+      if (!controlador.signal.aborted) void cargar()
+    }).catch(() => { if (!controlador.signal.aborted) void cargar() })
     return () => { controlador.abort(); clearTimeout(timer) }
   }, [intento])
 

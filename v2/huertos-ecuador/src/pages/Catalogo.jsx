@@ -15,7 +15,7 @@ function Catalogo() {
   const estadoFiltros = useFiltrosPlantas(plantas, huerto?.ubicacion, huerto?.altitudMsnm)
   const { visibles, restablecer } = estadoFiltros
   const [plantaAbierta, setPlantaAbierta] = useState(null)
-  const tipos = useMemo(() => [...new Set(plantas.map((planta) => planta.tipo))].sort(), [plantas])
+  const tipos = useMemo(() => [...new Set(plantas.map((planta) => planta.tipo))].sort((a, b) => String(a).localeCompare(String(b), 'es')), [plantas])
 
   return (
     <div className={styles.box}>

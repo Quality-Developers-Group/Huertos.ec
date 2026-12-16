@@ -42,6 +42,7 @@ function ModalPerfil({ perfil, onGuardar, onCerrar }) {
   return (
     <div
       className={styles.overlay}
+      role="presentation"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar() }}
     >
       <section

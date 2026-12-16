@@ -39,7 +39,7 @@ function ModalInvitar({ gremioId, gremioNombre, onCerrar }) {
         }
       }
     }
-    if (gremioId) cargarInvitacion()
+    if (gremioId) void cargarInvitacion()
     return () => { vigente = false }
   }, [gremioId, intento])
 
@@ -61,6 +61,7 @@ function ModalInvitar({ gremioId, gremioNombre, onCerrar }) {
   return (
     <div
       className={styles.overlay}
+      role="presentation"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onCerrar()
       }}

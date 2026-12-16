@@ -23,7 +23,15 @@
   width: min(100vw, calc(100vh * var(--relacion)));
   aspect-ratio: var(--relacion);
   transform: translate(-50%, -50%);
-  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.escenarioFondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
   image-rendering: pixelated;
 }
 .modoHerramienta,.modoHerramienta * { cursor: none !important; }

@@ -225,7 +225,7 @@ function Registro() {
       </main>
 
       {modalAbierto && (
-        <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget) cerrarModal() }}>
+        <div className={styles.overlay} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) cerrarModal() }}>
           <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="registro-modal-titulo">
             <button className={styles.modalCerrar} type="button" onClick={cerrarModal} aria-label="Cerrar">×</button>
             <div className={styles.modalCheck} aria-hidden="true">✓</div>

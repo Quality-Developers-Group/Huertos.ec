@@ -110,7 +110,7 @@ export function useClima(ubicacion) {
       }
     }
 
-    cargar()
+    void cargar()
     const id = setInterval(cargar, 15 * 60_000) // refresca cada 15 min
     return () => {
       controlador.abort()

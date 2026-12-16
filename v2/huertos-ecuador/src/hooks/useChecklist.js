@@ -24,7 +24,14 @@ export function useChecklist(huertoId) {
         if (!controller.signal.aborted) setSnapshot({ huertoId, revision, panel: null, error: error.message })
       }
     }
-    load()
+    if (revision === 0) {
+      const startTimer = setTimeout(() => { void load() }, 400)
+      return () => {
+        clearTimeout(startTimer)
+        controller.abort()
+      }
+    }
+    void load()
     return () => controller.abort()
   }, [huertoId, revision])
 

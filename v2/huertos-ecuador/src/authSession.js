@@ -1,5 +1,11 @@
 export function clearSession() {
   for (const key of ['usuario_actual', 'gremio_activo', 'huerto_activo_id']) localStorage.removeItem(key)
+  if (typeof sessionStorage !== 'undefined') {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const key = sessionStorage.key(i)
+      if (key?.startsWith('huerto_cache_')) sessionStorage.removeItem(key)
+    }
+  }
 }
 
 // HUC-002 (SonarCloud): lo que llega del servidor o del navegador se valida antes de guardarlo
@@ -23,7 +29,7 @@ function soloCampos(origen, campos) {
 
 const CAMPOS_USUARIO = {
   id: idPositivo, usuario: texto, nombre: texto, rol: texto, cargo: texto, descripcion: texto, puntos: numero,
-  rango: texto, gremioId: idPositivo, gremioNombre: texto, rolGremio: texto, huertoId: idPositivo,
+  rango: texto, gremioId: idPositivo, gremioNombre: texto, rolGremio: texto, huertoId: idPositivo, huertoTipo: texto,
 }
 const CAMPOS_UBICACION = { lat: numero, lng: numero }
 const CAMPOS_GREMIO = { id: idPositivo, nombre: texto, areaTotal: numero, puntos: numero, direccion: texto }

@@ -40,7 +40,9 @@ const BASE = `CREATE SCHEMA huertos;
   CREATE TABLE tipo_riego(id_riego bigint PRIMARY KEY);
   CREATE TABLE tipo_abono(id_abono bigint PRIMARY KEY);
   CREATE TABLE "subdiseño_huerto"("id_diseño" bigint, "id_subdiseño" bigint, PRIMARY KEY("id_diseño","id_subdiseño"));
-  CREATE TABLE subcerca_seguridad(id_cerca bigint, id_subcerca bigint, PRIMARY KEY(id_cerca,id_subcerca));`
+  CREATE TABLE subcerca_seguridad(id_cerca bigint, id_subcerca bigint, PRIMARY KEY(id_cerca,id_subcerca));
+  ALTER TABLE huerto ADD COLUMN "id_diseño" bigint, ADD COLUMN "id_subdiseño" bigint;
+  ALTER TABLE "subdiseño_huerto" ADD COLUMN imagen text;`
 
 test('PostgreSQL HU-014/015: la foto se valida, se revisa una sola vez y queda auditada', { skip: !url }, async () => {
   const target = new URL(url)

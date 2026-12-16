@@ -1,7 +1,7 @@
 import { PISOS_ALTITUDINALES, REGIONES_ECUADOR } from '../../data/filtrosPlantas.js'
 import styles from './FiltrosPlantas.module.css'
 
-function FiltrosPlantas({ estado, tipos, autoFocus = false }) {
+function FiltrosPlantas({ estado, tipos }) {
   const { filtros, cambiar, tieneUbicacion, altitudHuerto, consultandoAltitud, altitudNoDisponible } = estado
 
   return (
@@ -9,7 +9,7 @@ function FiltrosPlantas({ estado, tipos, autoFocus = false }) {
       <div className={styles.campos}>
         <label>
           Buscar planta
-          <input type="search" value={filtros.busqueda} onChange={(e) => cambiar('busqueda', e.target.value)} autoFocus={autoFocus} />
+          <input type="search" value={filtros.busqueda} onChange={(e) => cambiar('busqueda', e.target.value)} />
         </label>
         {tipos && (
           <label>

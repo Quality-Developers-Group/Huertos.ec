@@ -70,7 +70,7 @@ function CrearGremio() {
       const cuerpo = {
         nombre: valores.nombre,
         descripcion: valores.descripcion,
-        area: parseFloat(valores.area),
+        area: Number.parseFloat(valores.area),
         suelo: valores.suelo,
         riego: valores.riego,
         lat: ubicacion.lat,

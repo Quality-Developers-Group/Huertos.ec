@@ -6,8 +6,8 @@ function IconoEstado({ id, src, emoji, etiqueta, descripcion }) {
   const idTooltip = `tooltip-${id}`
 
   return (
-    <div className={styles.contenedor} tabIndex={0} aria-describedby={idTooltip}>
-      <div className={styles.circulo}>
+    <button type="button" className={styles.contenedor} aria-describedby={idTooltip}>
+      <span className={styles.circulo}>
         {!src || srcFallido === src
           ? <span aria-hidden="true">{emoji}</span>
           : <img key={src} src={src} alt="" onError={() => setSrcFallido(src)} />}
@@ -15,9 +15,9 @@ function IconoEstado({ id, src, emoji, etiqueta, descripcion }) {
         <span id={idTooltip} role="tooltip" className={styles.tooltip}>
           {descripcion}
         </span>
-      </div>
+      </span>
       <span className={styles.etiqueta}>{etiqueta}</span>
-    </div>
+    </button>
   )
 }
 
