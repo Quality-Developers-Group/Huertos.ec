@@ -1,4 +1,4 @@
-// M1-10 (#53) y M2-09 (#64): migraciones 009-012, 017 y 018 (perfil MSP, ficha, auditoría, evidencias, sesiones, altitud y rol en la auditoría).
+// M1-10 (#53) y M2-09 (#64): migraciones 009-012 y 017-019 (perfil MSP, ficha, auditoría, evidencias, sesiones, altitud, rol en la auditoría y auditoría de acciones de HUC-002).
 // Sin argumentos simula todo en una transacción y la revierte. --apply la confirma.
 import { readFile } from 'node:fs/promises'
 import { pool, schema } from '../src/config/db.js'
@@ -11,8 +11,9 @@ const files = [
   '20261209_012_sesiones_persistentes.sql',
   '20261212_017_ficha_altitud.sql',
   '20261214_018_auditoria_rol.sql',
+  '20261216_019_auditoria_acciones.sql',
 ]
-const created = ['usuario_ministerio', 'revision_huerto', 'auditoria_ministerio', 'evidencia_huerto', 'sesion_usuario']
+const created = ['usuario_ministerio', 'revision_huerto', 'auditoria_ministerio', 'evidencia_huerto', 'sesion_usuario', 'auditoria_acciones']
 const required = ['usuario', 'usuario_general', 'huerto', 'provincia', 'tipo_suelo', 'tipo_riego', 'tipo_abono',
   'subdiseño_huerto', 'subcerca_seguridad', 'tareas_huerto']
 
@@ -42,7 +43,7 @@ try {
   if (after.length !== created.length) throw new Error('Las tablas resultantes no coinciden con lo esperado.')
   console.log(`Tablas MSP verificadas: ${after.join(', ')}`)
   await db.query(apply ? 'COMMIT' : 'ROLLBACK')
-  console.log(apply ? 'Migraciones 009-012, 017 y 018 confirmadas.' : 'Simulación terminada; cambios revertidos. Usa --apply para confirmar.')
+  console.log(apply ? 'Migraciones 009-012 y 017-019 confirmadas.' : 'Simulación terminada; cambios revertidos. Usa --apply para confirmar.')
 } catch (error) {
   if (db) await db.query('ROLLBACK').catch(() => {})
   console.error('No se aplicaron las migraciones MSP:', error.code || error.message)
