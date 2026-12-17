@@ -11,6 +11,7 @@ import { distribucionHuerto, tipoDesdeImagen } from '../data/parcelas.js'
 import { plantaVisibleEnCatalogo, plantResponse } from '../data/catalogoMedicinal.js'
 import { guildRankingHandler } from '../data/guildRanking.js'
 import { registrarAltitudPendiente } from '../data/elevacion.js'
+import { registrarAccion } from '../data/auditoriaAcciones.js'
 
 const handle = (operation) => async (req, res) => {
   try { await operation(req, res) } catch (error) { sendError(res, error) }
@@ -55,7 +56,11 @@ export const getGremio = handle(async (req, res) => {
 
 export const guardarPerfilGremio = handle(async (req, res) => {
   const userId = requireUser(req)
-  const profile = await transaction((db) => updateGuildProfile(db, userId, req.params.id, req.body))
+  const profile = await transaction(async (db) => {
+    const updated = await updateGuildProfile(db, userId, req.params.id, req.body)
+    await registrarAccion(db, userId, 'editar_perfil_gremio', 'gremio', Number(req.params.id))
+    return updated
+  })
   res.json(profile)
 })
 
@@ -78,7 +83,9 @@ export const crearInvitacion = handle(async (req, res) => {
     const guild = await db.query(`SELECT g.id_gremio FROM gremio g JOIN miembro_gremio m USING(id_gremio)
       WHERE g.id_gremio=$1 AND m.id_usuario=$2 FOR UPDATE OF g`, [req.params.id, userId])
     if (!guild.rows.length) throw httpError(403, 'No perteneces al gremio.')
-    return invitation(db, req.params.id, userId)
+    const codigo = await invitation(db, req.params.id, userId)
+    await registrarAccion(db, userId, 'solicitar_invitacion', 'gremio', Number(req.params.id))
+    return codigo
   })
   res.json({ codigo: result })
 })
@@ -93,7 +100,10 @@ export const unirse = handle(async (req, res) => {
     const id = token.rows[0].id_gremio
     const added = await db.query(`INSERT INTO miembro_gremio(id_usuario,id_gremio,rol) VALUES($1,$2,'Miembro')
       ON CONFLICT(id_usuario,id_gremio) DO NOTHING RETURNING id_usuario`, [userId, id])
-    if (added.rows.length) await db.query('UPDATE invitacion_gremio SET usos=usos+1 WHERE codigo=$1', [codigo])
+    if (added.rows.length) {
+      await db.query('UPDATE invitacion_gremio SET usos=usos+1 WHERE codigo=$1', [codigo])
+      await registrarAccion(db, userId, 'unirse_gremio', 'gremio', Number(id))
+    }
     const guild = await db.query(`SELECT ${guildFields}, m.rol AS "rolGremio"
       FROM gremio g JOIN miembro_gremio m USING(id_gremio)
       WHERE g.id_gremio=$1 AND m.id_usuario=$2`, [id, userId])
@@ -105,7 +115,11 @@ export const unirse = handle(async (req, res) => {
 
 export const crearGremio = handle(async (req, res) => {
   const userId = requireUser(req)
-  const result = await transaction((db) => createGuildRecords(db, userId, req.body))
+  const result = await transaction(async (db) => {
+    const created = await createGuildRecords(db, userId, req.body)
+    await registrarAccion(db, userId, 'crear_gremio', 'gremio', created.id)
+    return created
+  })
   res.status(201).json({ mensaje:'Gremio creado.', gremio:result })
 })
 
@@ -121,6 +135,7 @@ export const registro = handle(async (req, res) => {
     const { rows } = await db.query(`INSERT INTO usuario(nombres,apellidos,contrasenia_hash,fecha_nacimiento,genero)
       VALUES($1,$2,$3,$4,$5) RETURNING id_usuario`, [nombre.trim(),apellido.trim(),hash,req.body.fechaNacimiento,genero])
     await db.query(`INSERT INTO usuario_general(id_usuario,nombre_usuario,descripcion,puntos) VALUES($1,$2,$3,0)`, [rows[0].id_usuario,usuario.trim(),descripcion])
+    await registrarAccion(db, rows[0].id_usuario, 'registrar_cuenta', 'usuario', rows[0].id_usuario)
     return { id:Number(rows[0].id_usuario),usuario:usuario.trim(),nombre:`${nombre.trim()} ${apellido.trim()}`,puntos:0 }
   })
   res.status(201).json({ mensaje:'Cuenta registrada en Supabase.',usuario:user })
@@ -184,6 +199,9 @@ export const guardarDescripcion = handle(async (req,res) => {
   const userId=requireUser(req)
   if (Number(req.params.id)!==Number(userId)) throw httpError(403,'Solo puedes editar tu perfil.')
   if (typeof req.body.descripcion!=='string' || req.body.descripcion.length>1024) throw httpError(400,'Descripción inválida.')
-  await query('UPDATE usuario_general SET descripcion=$2,modified_at=now() WHERE id_usuario=$1',[userId,req.body.descripcion])
+  await transaction(async (db) => {
+    await db.query('UPDATE usuario_general SET descripcion=$2,modified_at=now() WHERE id_usuario=$1',[userId,req.body.descripcion])
+    await registrarAccion(db, userId, 'editar_descripcion_perfil', 'usuario', userId)
+  })
   res.json({mensaje:'Descripción guardada.'})
 })

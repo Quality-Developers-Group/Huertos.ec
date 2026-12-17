@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Huertos.ec - preparación QA #54",
-    "description": "Smoke API de lectura y sesión y comprobación del mensaje uniforme de HU-001 V2. Configurar qaUser, qaPassword, qaUnknownUser y qaWrongPassword localmente. Mantener habilitado Cookie Jar y ejecutar en orden.",
+    "description": "Smoke API de lectura y sesión y comprobación del mensaje uniforme de HU-001 V2. Incluye las comprobaciones 401/403 por rol de HUC-002 (#93). Configurar qaUser, qaPassword, qaUnknownUser, qaWrongPassword, qaMspUser y qaMspPassword localmente. Mantener habilitado Cookie Jar y ejecutar en orden.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -397,10 +397,10 @@
             "exec": [
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
-              "const data = pm.response.json();",
-              "pm.test('Identidad autenticada', () => pm.expect(data.usuario.id).to.be.a('number'));",
+              "const respuesta = pm.response.json();",
+              "pm.test('Identidad autenticada', () => pm.expect(respuesta.usuario.id).to.be.a('number'));",
               "pm.test('Cookie de sesión emitida', () => pm.expect(pm.response.headers.get('set-cookie') || '').to.include('huertos.sid='));",
-              "if (pm.response.code === 200 && data.usuario) pm.collectionVariables.set('qaUserId', String(data.usuario.id));"
+              "if (pm.response.code === 200 && respuesta.usuario) pm.collectionVariables.set('qaUserId', String(respuesta.usuario.id));"
             ]
           }
         }
@@ -461,7 +461,112 @@
       ]
     },
     {
-      "name": "15 - Logout",
+      "name": "15 - Jugador en panel MSP [HUC-002]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/msp/gremios",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 - Jugador guarda ficha MSP [HUC-002]",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/msp/huertos/1/ficha",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 - Editar perfil ajeno [HUC-002]",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/perfil/{{qaOtherUserId}}/descripcion",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"descripcion\": \"Intento no autorizado\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('qaOtherUserId', String(Number(pm.collectionVariables.get('qaUserId')) + 1));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 - Logout",
       "request": {
         "method": "POST",
         "header": [
@@ -496,7 +601,7 @@
       ]
     },
     {
-      "name": "16 - Acceso tras logout [QA-C002 parcial]",
+      "name": "19 - Acceso tras logout [QA-C002 parcial]",
       "request": {
         "method": "GET",
         "header": [
@@ -515,6 +620,165 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 - Panel MSP sin sesión [HUC-002]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/msp/gremios",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 - Login supervisor MSP [HUC-002]",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"usuario\": \"{{qaMspUser}}\", \"contrasena\": \"{{qaMspPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('qaMspUser') || !pm.variables.get('qaMspPassword')) { throw new Error('Configura qaMspUser y qaMspPassword en el entorno local de Postman'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
+              "const respuesta = pm.response.json();",
+              "pm.test('Rol Ministerio asignado por el servidor', () => pm.expect(respuesta.usuario.rol).to.eql('ministerio'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 - Panel MSP como supervisor [HUC-002]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/msp/gremios",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 - Supervisor en ruta del juego [HUC-002]",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/huertos/1",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 - Logout supervisor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout",
+        "description": "HUC-002 (#93). Ejecutar en orden con un entorno QA y registrar la versión probada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "pm.test('Respuesta JSON', () => pm.response.to.be.json);"
             ]
           }
