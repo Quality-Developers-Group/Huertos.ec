@@ -17,4 +17,4 @@ Resumen de las observaciones recibidas sobre la versión 1.0 (*ISWD652 Calidad d
 
 - El código y la documentación de la segunda entrega se mantienen en `v2/backend/`, `v2/huertos-ecuador/` y `v2/docs/`, preservando `v1.0` intacta.
 - El alcance operativo y los criterios de terminado siguen el plan de gestión V2 y los tableros de Issues y PRs contra `main`.
-- **Pruebas de V2:** [Huertos.ec V2](https://huertos-ec.netlify.app/) · [Guía para testers (`v2/README_TESTERS.md`)](https://github.com/Quality-Developers-Group/Huertos.ec/blob/main/v2/README_TESTERS.md) · [Casos de prueba y evidencias](casos_prueba.md)
+- **Pruebas de V2:** [Huertos.ec V2](https://huertos-ec.netlify.app/) · [Guía para testers](guia_testers.md) · [Casos de prueba y evidencias](casos_prueba.md)
