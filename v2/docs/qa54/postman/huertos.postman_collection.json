@@ -397,10 +397,10 @@
             "exec": [
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
-              "const data = pm.response.json();",
-              "pm.test('Identidad autenticada', () => pm.expect(data.usuario.id).to.be.a('number'));",
+              "const respuesta = pm.response.json();",
+              "pm.test('Identidad autenticada', () => pm.expect(respuesta.usuario.id).to.be.a('number'));",
               "pm.test('Cookie de sesión emitida', () => pm.expect(pm.response.headers.get('set-cookie') || '').to.include('huertos.sid='));",
-              "if (pm.response.code === 200 && data.usuario) pm.collectionVariables.set('qaUserId', String(data.usuario.id));"
+              "if (pm.response.code === 200 && respuesta.usuario) pm.collectionVariables.set('qaUserId', String(respuesta.usuario.id));"
             ]
           }
         }
@@ -691,8 +691,8 @@
             "exec": [
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "pm.test('Respuesta JSON', () => pm.response.to.be.json);",
-              "const data = pm.response.json();",
-              "pm.test('Rol Ministerio asignado por el servidor', () => pm.expect(data.usuario.rol).to.eql('ministerio'));"
+              "const respuesta = pm.response.json();",
+              "pm.test('Rol Ministerio asignado por el servidor', () => pm.expect(respuesta.usuario.rol).to.eql('ministerio'));"
             ]
           }
         }

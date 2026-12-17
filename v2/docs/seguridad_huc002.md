@@ -26,7 +26,7 @@ Revisión de los cuatro criterios de HUC-002 contra el código de V2. Cada crite
 |---|---|
 | 401 sin sesión en el 100 % de las rutas privadas | `test/private-routes.test.js` recorre las 42 rutas privadas y falla si se monta un router nuevo sin cubrir. |
 | 403 para roles no autorizados | Jugador en rutas MSP y MSP en rutas del juego: `test/msp-api.postgres.test.js`, `test/ficha.postgres.test.js`. Edición de perfil ajeno y de perfil de gremio sin rango Oficial/Maestro: `test/auditoria-acciones.postgres.test.js`. |
-| Colección Postman | `docs/qa54/postman/huertos.postman_collection.json`, peticiones 15 a 24: jugador en panel MSP (403), jugador guardando ficha MSP (403), perfil ajeno (403), panel MSP sin sesión (401), login MSP con rol `ministerio`, panel MSP como supervisor (200) y supervisor en ruta del juego (403). Requiere `qaMspUser` y `qaMspPassword` en el entorno local. |
+| Colección Postman | `docs/qa54/postman/huertos.postman_collection.json`, peticiones 15 a 24: jugador en panel MSP (403), jugador guardando ficha MSP (403), perfil ajeno (403), panel MSP sin sesión (401), login MSP con rol `ministerio`, panel MSP como supervisor (200) y supervisor en ruta del juego (403). Requiere `qaMspUser` y `qaMspPassword` en el entorno local. Ejecución del 16/12/2026 con newman contra el backend local conectado a Supabase: 24 de 24 peticiones y 58 de 58 comprobaciones correctas. |
 
 ## 4. No repudio, responsabilidad y análisis estático
 
@@ -55,6 +55,8 @@ Verificación: `test/auditoria-acciones.postgres.test.js` ejecuta cada operació
 
 **SonarCloud:** 0 vulnerabilidades y Seguridad A en `main` desde el PR #137 (ver [sonarcloud.md](sonarcloud.md)).
 
+**Prueba en Supabase (16/12/2026):** con cuentas temporales de jugador y de Ministerio se ejecutaron registro, creación de gremio, invitación, ingreso, edición de perfil y guardado de ficha. Quedaron exactamente 7 eventos con el rol correcto; los intentos rechazados (perfil ajeno y perfil de gremio sin rango) no dejaron ninguno. En una transacción revertida se comprobó además que el rol falseado se corrige, que `UPDATE`, `DELETE` y `TRUNCATE` se rechazan, que la acreditación de puntos sigue funcionando y registra `otorgar_puntos`, y que las consultas del Ministerio no se copian. Al terminar se borraron las cuentas y sus datos, y las 39 tablas volvieron a su conteo anterior.
+
 ## Despliegue
 
-La migración 019 debe aplicarse en Supabase **antes** de fusionar este cambio, con `node scripts/migrate-msp.js` (simulación) y luego `--apply`. Sin la tabla, las operaciones auditadas fallarían.
+La migración 019 ya está aplicada en Supabase (16/12/2026). En otro entorno, aplicarla **antes** de desplegar este cambio con `node scripts/migrate-msp.js` (simulación) y luego `--apply`; sin la tabla, las operaciones auditadas fallarían.
