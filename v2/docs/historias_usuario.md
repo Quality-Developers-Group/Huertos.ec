@@ -1022,7 +1022,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
 
   Las siguientes historias se tomarán en cuenta para la V3.
 
-  ### HU-013: Registro y actualización del inventario de la bodega del gremio *(Could / Backlog V3)*
+#### HU-013: Registro y actualización del inventario de la bodega del gremio
 
   <table class="hu-table">
     <tbody>
@@ -1056,7 +1056,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
     </tbody>
   </table>
 
-  ### HU-014: Subir fotos de respaldo al realizar actividades del huerto *(Backlog V3)*
+#### HU-014: Subir fotos de respaldo al realizar actividades del huerto
 
   <table class="hu-table">
     <tbody>
@@ -1091,7 +1091,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
     </tbody>
   </table>
 
-  ### HU-015: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio *(Backlog V3)*
+#### HU-015: Revisión y aprobación de la actividad mediante fotos por parte del Ministerio
 
   <table class="hu-table">
     <tbody>
@@ -1126,7 +1126,7 @@ Especificación de requisitos funcionales y de calidad de **Huertos.ec (Versión
     </tbody>
   </table>
 
-  ### HU-020: Foro diferenciador de saberes ancestrales con Asistente IA *(Backlog V3)*
+#### HU-020: Foro diferenciador de saberes ancestrales con Asistente IA
 
   <table class="hu-table">
     <tbody>

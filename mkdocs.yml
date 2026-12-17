@@ -45,20 +45,25 @@ markdown_extensions:
 
 nav:
   - Inicio: index.md
-  - Historias de Usuario: historias_usuario.md
-  - Datos MSP (Plantas y Saberes): datos_msp_plantas.md
-  - Matriz de Calidad ISO: matriz_calidad_iso.md
-  - Arquitectura y Diseño: arquitectura.md
-  - Diseño Físico y Secuencias: diseno.md
-  - Wireframes V2: wireframes.md
-  - Herramientas y Tecnologías: herramientas_tecnologias.md
-  - Casos de Prueba con Resultados: casos_prueba.md
-  - Pruebas PageSpeed / Lighthouse: pruebas_pagespeed.md
-  - Evaluación de Calidad en Uso: calidad_en_uso.md
-  - Preparación QA:
-      - Guía de la issue 54: qa54/README.md
-      - Catálogo de casos: qa54/catalogo.md
-      - Validación de preparación: qa54/validacion_preparacion.md
-  - Gestión V2: gestion.md
-  - Seguimiento de diciembre: seguimiento-diciembre.md
-  - Referencia de retroalimentación V1: retroalimentacion-v1.md
+  - Requisitos y Datos:
+      - Historias de Usuario: historias_usuario.md
+      - Datos MSP (Plantas y Saberes): datos_msp_plantas.md
+      - Matriz de Calidad ISO: matriz_calidad_iso.md
+  - Arquitectura y Diseño:
+      - Arquitectura y Diseño: arquitectura.md
+      - Diseño Físico y Secuencias: diseno.md
+      - Wireframes V2: wireframes.md
+      - Herramientas y Tecnologías: herramientas_tecnologias.md
+  - Pruebas y Calidad:
+      - Casos de Prueba con Resultados: casos_prueba.md
+      - Pruebas PageSpeed / Lighthouse: pruebas_pagespeed.md
+      - Evaluación de Calidad en Uso: calidad_en_uso.md
+      - Preparación QA:
+          - Guía de la issue 54: qa54/README.md
+          - Catálogo de casos: qa54/catalogo.md
+          - Validación de preparación: qa54/validacion_preparacion.md
+  - Gestión:
+      - Gestión V2: gestion.md
+      - Seguimiento de diciembre: seguimiento-diciembre.md
+      - Referencia de retroalimentación V1: retroalimentacion-v1.md
+  - Guía para Testers: guia_testers.md

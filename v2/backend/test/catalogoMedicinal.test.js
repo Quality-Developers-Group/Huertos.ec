@@ -102,3 +102,32 @@ test('distingue una ficha de clasificación de una planta sin fuente medicinal',
   assert.equal(plantResponse(planta).usoMedicinal, null)
   assert.equal(plantResponse({ ...planta, uso_medicinal: { usos: ['Sin fuente'] } }).usoMedicinal, null)
 })
+
+test('prioriza partesUsadas, formasPreparacion e indicacionesEstructuradas desde uso_medicinal', () => {
+  const { usoMedicinal } = plantResponse({
+    ...planta,
+    nombre_comun: 'Salvia',
+    nombre_cientifico: 'Salvia officinalis',
+    uso_medicinal: {
+      usos: ['Astringente'],
+      partesUsadas: ['Hojas'],
+      formasPreparacion: ['Infusión de hojas para uso digestivo y gargarismos'],
+      indicacionesEstructuradas: ['Afecciones de garganta y digestión'],
+      contraindicaciones: ['Evitar dosis altas en embarazo y lactancia'],
+      cualidadAndina: 'Caliente',
+      fuente: 'MSP (2017), Anexo 3',
+      precaucionesVerificadas: [
+        {
+          texto: 'No ingerir aceite esencial puro de salvia.',
+          fuente: 'NCCIH · Sage',
+          url: 'https://www.nccih.nih.gov/health/sage',
+        },
+      ],
+    },
+  })
+  assert.deepEqual(usoMedicinal.partesUsadas, ['Hojas'])
+  assert.deepEqual(usoMedicinal.formasPreparacion, ['Infusión de hojas para uso digestivo y gargarismos'])
+  assert.deepEqual(usoMedicinal.indicaciones, ['Afecciones de garganta y digestión'])
+  assert.equal(usoMedicinal.precaucionesVerificadas.length, 1)
+  assert.equal(usoMedicinal.precaucionesVerificadas[0].fuente, 'NCCIH · Sage')
+})

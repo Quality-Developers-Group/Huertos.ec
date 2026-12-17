@@ -11,6 +11,7 @@ Juego web de huertos comunitarios medicinales. La segunda iteración incorpora r
 | Código V2 | `v2/backend/` y `v2/huertos-ecuador/` | Todos los cambios nuevos de implementación y pruebas |
 | Documentos V2 | `v2/docs/` | Requisitos, arquitectura, herramientas, pruebas y gestión de la segunda entrega |
 | Guía de desarrollo V2 | [v2/README.md](v2/README.md) | Configuración, variables, migraciones y pruebas |
+| Pruebas V2 | [Huertos.ec V2](https://huertos-ec.netlify.app/) · [Guía para testers](v2/README_TESTERS.md) | Entorno desplegado de pruebas y recorrido guiado con cuenta de prueba |
 
 Los cambios de V2 se revisan mediante ramas y PR contra main; la carpeta de la versión no sustituye el flujo de revisión. No editar el código V1 para implementar V2. No copiar node_modules, builds, archivos .env ni datos temporales al control de versiones.
 

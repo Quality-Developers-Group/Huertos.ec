@@ -43,7 +43,16 @@ export function UsoMedicinal({ uso }) {
           </section>
         ))}
         {!uso.formasPreparacion?.length && <p>Sin preparación detallada en el Anexo 2.1 para esta ficha.</p>}
-        <p className={styles.fuente}>Fuente <a href={LINEAMIENTOS_MSP} target="_blank" rel="noreferrer">{uso.fuente}</a></p>
+        {(() => {
+          const [fuenteMsp, ...restoFuente] = String(uso.fuente || '').split(' · ')
+          return (
+            <p className={styles.fuente}>
+              Fuente{' '}
+              <a href={LINEAMIENTOS_MSP} target="_blank" rel="noreferrer">{fuenteMsp}</a>
+              {restoFuente.length > 0 && ` · ${restoFuente.join(' · ')}`}
+            </p>
+          )
+        })()}
       </>}
     </div>
   )

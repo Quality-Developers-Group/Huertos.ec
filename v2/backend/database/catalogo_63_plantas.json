@@ -1,0 +1,3284 @@
+{
+  "aviso_msp": "Todo medicamento y planta consumidos en exceso y sin cuidado puede ser perjudicial para su salud. Esta información es orientativa como complemento terapéutico basado en los Lineamientos del MSP (2017) y no sustituye la valoración ni prescripción médica profesional.",
+  "plantas": [
+    {
+      "nombre_comun": "Manzanilla",
+      "nombre_cientifico": "Matricaria chamomilla",
+      "nombre_alternativo": "Manzanilla común",
+      "familia": "Asteraceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 500,
+      "altitud_maxima": 2500,
+      "ciclo_cultivo": "Anual (60-90 días)",
+      "carpeta": "Manzanilla",
+      "prefijo": "manzanilla",
+      "fase4": "Floración",
+      "descripcion": "Flores aromáticas de pétalos blancos y centro amarillo. Infusión predilecta en Ecuador para aliviar cólicos y conciliar el sueño.",
+      "cuidados": {
+        "suelo": [
+          "Suelo ligero, bien drenado, con pH neutro."
+        ],
+        "ambiente": [
+          "Pleno sol para maximizar la concentración de aceites esenciales en la flor."
+        ],
+        "abono": [
+          "Compost maduro ligero; evitar exceso de nitrógeno que reduce la floración."
+        ],
+        "extras": [
+          "Cosechar las cabezuelas florales en días soleados cuando estén horizontales."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Antiespasmódica (calambres musculares)",
+          "Sedante (relajamiento)",
+          "Sudorífica"
+        ],
+        "partesUsadas": [
+          "Flores (cabezuelas)",
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Flores en infusión (1 cucharada por taza de agua hirviendo, reposar 5–10 min): alivia cólicos, espasmos digestivos y favorece el descanso.",
+          "Flores y hojas en cocimiento tibio para lavados externos: complemento tradicional en higiene y cuidado posparto."
+        ],
+        "indicacionesEstructuradas": [
+          "Cólicos y espasmos gastrointestinales",
+          "Relajamiento, insomnio leve y sudoración en resfríos",
+          "Lavados externos complementarios en el posparto"
+        ],
+        "contraindicaciones": [
+          "No exceder su consumo; seguir indicaciones de personal de salud.",
+          "Precaución en personas con alergia a plantas de la familia Asteraceae."
+        ],
+        "fuente": "MSP (2017), pp. 20, 48; Anexo 2.1 p. 62; Anexo 3 p. 66; Anexo 5 pp. 72, 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Menta",
+      "nombre_cientifico": "Mentha spicata",
+      "nombre_alternativo": "Menta verde",
+      "familia": "Lamiaceae",
+      "tipo": "Hierba aromática",
+      "region": "Sierra",
+      "altitud_minima": 0,
+      "altitud_maxima": 1500,
+      "ciclo_cultivo": "Perenne (60-90 días; rebrote estacional)",
+      "carpeta": "Menta",
+      "prefijo": "menta",
+      "fase4": "Ramificación",
+      "descripcion": "Hierba aromática perenne de aroma fresco e intenso mentolado. Muy utilizada en infusiones digestivas y como repelente natural de hormigas, pulgones y roedores en el huerto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo fértil, franco-humífero, húmedo pero con buen drenaje."
+        ],
+        "ambiente": [
+          "Semisombra o sol suave de la mañana; requiere riego frecuente sin encharcar."
+        ],
+        "abono": [
+          "Compost maduro o humus de lombriz cada 30 días para sostener el rebrote."
+        ],
+        "extras": [
+          "Contener sus estolones en bordes o macetas y podar antes de la floración para mantener hojas tiernas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Vermífuga (expulsa lombrices)",
+          "Digestiva y aromática",
+          "Protectora del huerto (repele hormigas, pulgones y roedores)"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Tallos tiernos"
+        ],
+        "formasPreparacion": [
+          "Hojas frescas o secas en infusión (reposar 5–8 min en agua caliente): alivia pesadez digestiva y gases.",
+          "Hojas machacadas o en infusión tradicional: empleada tradicionalmente como vermífuga."
+        ],
+        "indicacionesEstructuradas": [
+          "Planta aromática de cualidad caliente empleada tradicionalmente como vermífuga",
+          "Apoyo digestivo y alivio de molestias estomacales leves"
+        ],
+        "contraindicaciones": [
+          "No exceder dosis; evitar en niños pequeños en preparaciones concentradas.",
+          "Precaución en personas con reflujo gastroesofágico severo."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Llantén",
+      "nombre_cientifico": "Plantago major",
+      "nombre_alternativo": "Llantén mayor",
+      "familia": "Plantaginaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 0,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (50-70 días)",
+      "carpeta": "Llanten",
+      "prefijo": "llanten",
+      "fase4": "Espigado",
+      "descripcion": "Planta herbácea andina de hojas anchas con nervaduras paralelas. Su efecto cambia según la parte utilizada: hojas para astringencia y tallos/espigas o semillas como laxante suave.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco o arcilloso húmedo con buena materia orgánica."
+        ],
+        "ambiente": [
+          "Sol pleno o semisombra; tolera climas templados y fríos andinos."
+        ],
+        "abono": [
+          "Compost orgánico ligero al inicio del cultivo y tras cada corte."
+        ],
+        "extras": [
+          "Cosechar hojas sanas desde la base y dejar algunas espigas para renovación."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Astringente (diarreas)",
+          "Diurética",
+          "Laxante (semillas/espigas)"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Tallos florales (espigas) y semillas"
+        ],
+        "formasPreparacion": [
+          "Hojas hervidas o en infusión (cocción breve de 3–5 hojas en 1 taza de agua): acción astringente para controlar diarreas y endurecer el estómago.",
+          "Tallos/espigas con semillas en infusión o remojo: liberan mucílago con efecto laxante suave que facilita la evacuación.",
+          "Hojas frescas lavadas y machacadas en cataplasma o lavado: uso externo antiinflamatorio y cicatrizante."
+        ],
+        "indicacionesEstructuradas": [
+          "Control de diarreas mediante cocción de hojas (efecto astringente)",
+          "Alivio de estreñimiento leve mediante semillas/espigas (efecto laxante suave)",
+          "Apoyo diurético y desinflamación tópica de heridas leves"
+        ],
+        "contraindicaciones": [
+          "Usar según recomendación médica; no prolongar tratamientos antidiarreicos si persisten síntomas o fiebre.",
+          "Acompañar el uso de semillas/mucílago con abundante agua."
+        ],
+        "fuente": "MSP (2017), p. 20; Anexo 5 pp. 72–73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Albahaca",
+      "nombre_cientifico": "Ocimum basilicum",
+      "nombre_alternativo": "Chakra Kiwa",
+      "familia": "Lamiaceae",
+      "tipo": "Hierba aromática",
+      "region": "Valles / Sierra",
+      "altitud_minima": 0,
+      "altitud_maxima": 1800,
+      "ciclo_cultivo": "Anual (60-90 días)",
+      "carpeta": "Albahaca",
+      "prefijo": "albahaca",
+      "fase4": "Floración",
+      "descripcion": "Hierba aromática muy apreciada en la cocina ecuatoriana y en infusiones digestivas. Actúa como repelente natural de mosca blanca en el huerto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo fértil, ligero, rico en humus y con excelente drenaje."
+        ],
+        "ambiente": [
+          "Temperatura templada, protegida de vientos fuertes y heladas andinas."
+        ],
+        "abono": [
+          "Humus de lombriz líquido cada 15 días."
+        ],
+        "extras": [
+          "Podar las inflorescencias para prolongar la producción de hojas tiernas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Carminativa (gases estomacales)",
+          "Reguladora menstrual tradicional",
+          "Protectora del huerto (repele mosca blanca y atrae abejas)"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Tallos"
+        ],
+        "formasPreparacion": [
+          "Hojas y tallos en infusión (1 manojo en agua caliente por 5–10 min, 3–4 vasos/día): alivia gases estomacales.",
+          "Hojas frescas machacadas para extraer zumo (1/2 vaso, 2–3 veces/día por 3 días): uso tradicional en menstruación irregular y sangrado abundante."
+        ],
+        "indicacionesEstructuradas": [
+          "Gases estomacales y malestar digestivo",
+          "Menstruación irregular y sangrado abundante (uso tradicional)"
+        ],
+        "contraindicaciones": [
+          "Durante el tratamiento para menstruación irregular: no comer ají, sal ni carne de chancho.",
+          "Consultar a un profesional de la salud ante hemorragias abundantes o embarazo."
+        ],
+        "fuente": "MSP (2017), pp. 20, 24; Anexo 2.1 p. 62; Anexo 3 p. 66; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Achiote",
+      "nombre_cientifico": "Bixa orellana",
+      "nombre_alternativo": "Manturu",
+      "familia": "Bixaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Amazonía",
+      "altitud_minima": 0,
+      "altitud_maxima": 1400,
+      "ciclo_cultivo": "Perenne (120-180 días)",
+      "carpeta": "Achiote",
+      "prefijo": "achiote",
+      "fase4": "Floración",
+      "descripcion": "Arbusto nativo andino-amazónico cultivado por sus semillas rojizas ricas en bixina y sus hojas medicinales.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco-arenoso y con buen drenaje orgánico."
+        ],
+        "ambiente": [
+          "Clima cálido a templado húmedo, sol pleno y precipitaciones moderadas."
+        ],
+        "abono": [
+          "Compost maduro o estiércol fermentado cada 3 meses."
+        ],
+        "extras": [
+          "Poda anual de despunte para favorecer la floración y formación de cápsulas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Antiinflamatoria tradicional (prostatitis)",
+          "Cuidado tradicional posparto"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Semillas (uso alimentario/colorante)"
+        ],
+        "formasPreparacion": [
+          "Hojas en cocción (1 lb de hojas con sangre de drago, miel y pelo de choclo en 4 L de agua; tomar 2 cdas 3 veces/día): uso tradicional para prostatitis.",
+          "Hojas frescas en baño tibio (10 hojas frescas): baño tradicional posparto."
+        ],
+        "indicacionesEstructuradas": [
+          "Prostatitis (uso tradicional combinado)",
+          "Baño tibio posparto"
+        ],
+        "contraindicaciones": [
+          "En tratamiento de prostatitis: no permanecer cerca del fuego.",
+          "En cuidado posparto: no tocar agua fría y realizar el baño con acompañamiento especializado; ante sangrado abundante acudir a urgencias."
+        ],
+        "fuente": "MSP (2017), p. 20; Anexo 2.1, pp. 63–64 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Anís",
+      "nombre_cientifico": "Pimpinella anisum",
+      "nombre_alternativo": "Allpa anís",
+      "familia": "Apiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1000,
+      "altitud_maxima": 2800,
+      "ciclo_cultivo": "Anual (90-120 días)",
+      "carpeta": "Anis",
+      "prefijo": "anis",
+      "fase4": "Floración",
+      "descripcion": "Planta herbácea aromática andina apreciada por sus semillas dulces y digestivas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo ligero, franco-arenoso, bien drenado y sin compactación."
+        ],
+        "ambiente": [
+          "Pleno sol y clima templado seco; evitar exceso de humedad en floración."
+        ],
+        "abono": [
+          "Compost maduro bien incorporado antes de la siembra."
+        ],
+        "extras": [
+          "Cosechar las umbelas cuando los frutos toman tono pardo-grisáceo antes de que se desgranen."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Digestiva y carminativa tradicional",
+          "Planta cálida andina"
+        ],
+        "partesUsadas": [
+          "Semillas (frutos)",
+          "Hojas tiernas"
+        ],
+        "formasPreparacion": [
+          "Semillas ligeramente trituradas en infusión (1 cucharadita por taza de agua caliente, reposar 5–10 min): alivia gases y digestión pesada."
+        ],
+        "indicacionesEstructuradas": [
+          "Cólicos digestivos y flatulencia",
+          "Planta aromática digestiva de cualidad caliente en la medicina andina"
+        ],
+        "contraindicaciones": [
+          "No exceder su consumo ni administrar aceite esencial puro a niños pequeños.",
+          "Consultar con personal de salud en embarazo o lactancia."
+        ],
+        "fuente": "MSP (2017), p. 49; Anexo 5 p. 73; Anexo 6 p. 75 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Borraja",
+      "nombre_cientifico": "Borago officinalis",
+      "nombre_alternativo": "Borraja",
+      "familia": "Boraginaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1500,
+      "altitud_maxima": 3100,
+      "ciclo_cultivo": "Anual (60-80 días)",
+      "carpeta": "Borraja",
+      "prefijo": "borraja",
+      "fase4": "Floración",
+      "descripcion": "Planta andina de flores azules estrelladas que atrae polinizadores y repele el gusano del tomate.",
+      "cuidados": {
+        "suelo": [
+          "Suelo suelto, fértil y húmedo con buen drenaje."
+        ],
+        "ambiente": [
+          "Sol pleno o semisombra ligera en climas templados y fríos."
+        ],
+        "abono": [
+          "Compost orgánico al momento de la siembra."
+        ],
+        "extras": [
+          "Asociar cerca de cultivos susceptibles a gusanos; cosechar hojas tiernas antes de que endurezcan."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Sudorífica y pectoral tradicional",
+          "Protectora del huerto (repele gusano del tomate)"
+        ],
+        "partesUsadas": [
+          "Flores",
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Flores y hojas en infusión caliente (colar con tela fina para retirar vellosidades): uso tradicional como sudorífico en resfríos."
+        ],
+        "indicacionesEstructuradas": [
+          "Apoyo tradicional en resfríos como sudorífica",
+          "Protección ecológica de cultivos cercanos"
+        ],
+        "contraindicaciones": [
+          "Usar solo de forma ocasional y bajo orientación de personal de salud.",
+          "Evitar consumo prolongado o durante el embarazo y lactancia (contiene alcaloides pirrolizidínicos en trazas)."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Cedrón",
+      "nombre_cientifico": "Aloysia citrodora",
+      "nombre_alternativo": "Cedrón",
+      "familia": "Verbenaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1200,
+      "altitud_maxima": 2900,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Cedron",
+      "prefijo": "cedron",
+      "fase4": "Floración",
+      "descripcion": "Arbusto aromático de hojas alargadas con aroma cítrico, recomendado en suelo gredoso de la Sierra.",
+      "cuidados": {
+        "suelo": [
+          "Suelo gredoso o franco con buen drenaje y materia orgánica."
+        ],
+        "ambiente": [
+          "Pleno sol y resguardo de heladas intensas."
+        ],
+        "abono": [
+          "Compost orgánico dos veces al año."
+        ],
+        "extras": [
+          "Podar después de la floración para estimular brotes jóvenes y aromáticos."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Digestiva y calmante tradicional",
+          "Planta cálida de ciclo largo"
+        ],
+        "partesUsadas": [
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Hojas frescas o secadas a la sombra en infusión (5–10 hojas por taza de agua hirviendo): favorece la digestión y calma nerviosismo leve."
+        ],
+        "indicacionesEstructuradas": [
+          "Indigestión leve, gases y cólicos",
+          "Relajamiento tras comidas pesadas"
+        ],
+        "contraindicaciones": [
+          "Consumo moderado; no sustituye valoración médica.",
+          "Evitar dosis altas en personas con afecciones renales o durante el embarazo."
+        ],
+        "fuente": "MSP (2017), pp. 24, 48; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chanca Piedra",
+      "nombre_cientifico": "Phyllanthus niruri",
+      "nombre_alternativo": "Chanca Piedra",
+      "familia": "Phyllanthaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Amazonía",
+      "altitud_minima": 100,
+      "altitud_maxima": 1800,
+      "ciclo_cultivo": "Anual (60-90 días)",
+      "carpeta": "Chanca_piedra",
+      "prefijo": "chanca_piedra",
+      "fase4": "Floración",
+      "descripcion": "Hierba pequeña de zonas cálidas y húmedas, muy valorada en medicina tradicional por su apoyo renal y urinario.",
+      "cuidados": {
+        "suelo": [
+          "Suelo suelto, húmedo y rico en materia orgánica."
+        ],
+        "ambiente": [
+          "Clima cálido-húmedo con semisombra o sol filtrado."
+        ],
+        "abono": [
+          "Compost suave o humus de lombriz al inicio del crecimiento."
+        ],
+        "extras": [
+          "Cosechar la planta entera aérea antes de que se seque y secar a la sombra."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Diurética y apoyo tradicional renal",
+          "Apoyo tradicional en sobres secos o infusión"
+        ],
+        "partesUsadas": [
+          "Planta entera aérea (hojas y tallos)"
+        ],
+        "formasPreparacion": [
+          "Planta seca en decocción suave o infusión (1 cucharada por litro de agua, según indicación profesional): uso tradicional de apoyo renal y urinario."
+        ],
+        "indicacionesEstructuradas": [
+          "Apoyo tradicional en afecciones urinarias y cálculos renales",
+          "Uso tradicional en infusión o decocción suave"
+        ],
+        "contraindicaciones": [
+          "Seguir prescripción médica local; no usar de forma continua sin control.",
+          "Precaución en embarazo, lactancia y personas que toman antihipertensivos o hipoglucemiantes."
+        ],
+        "fuente": "MSP (2017), p. 52 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chuquiragua",
+      "nombre_cientifico": "Chuquiraga jussieui",
+      "nombre_alternativo": "Chukirawa",
+      "familia": "Asteraceae",
+      "tipo": "Planta medicinal",
+      "region": "Páramo / Sierra",
+      "altitud_minima": 3000,
+      "altitud_maxima": 4500,
+      "ciclo_cultivo": "Perenne (120-150 días)",
+      "carpeta": "Chuquiragua",
+      "prefijo": "chuquiragua",
+      "fase4": "Floración",
+      "descripcion": "Arbusto emblemático del páramo andino ecuatoriano de flores anaranjadas brillantes.",
+      "cuidados": {
+        "suelo": [
+          "Suelo volcánico negro, bien drenado y ligeramente ácido."
+        ],
+        "ambiente": [
+          "Clima frío de altura y páramo con alta radiación solar."
+        ],
+        "abono": [
+          "Materia orgánica descompuesta aplicada en baja dosis anual."
+        ],
+        "extras": [
+          "Podar únicamente ramas secas; evitar riegos excesivos que pudran la raíz."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Tónica y diurética tradicional de páramo",
+          "Planta cálida andina"
+        ],
+        "partesUsadas": [
+          "Flores",
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Flores y hojas en infusión caliente (2–3 flores o 1 ramita por taza): bebida tradicional andina para reconfortar el cuerpo ante el frío y apoyar la diuresis."
+        ],
+        "indicacionesEstructuradas": [
+          "Reconfortante tradicional en climas fríos y resfríos",
+          "Apoyo diurético y digestivo suave en medicina andina"
+        ],
+        "contraindicaciones": [
+          "No consumir en exceso.",
+          "Evitar durante el embarazo y consultar con personal de salud en tratamientos crónicos."
+        ],
+        "fuente": "MSP (2017), Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Cola de Caballo",
+      "nombre_cientifico": "Equisetum bogotense",
+      "nombre_alternativo": "Caballo Chupa",
+      "familia": "Equisetaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1500,
+      "altitud_maxima": 3600,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Cola_de_caballo",
+      "prefijo": "cola_de_caballo",
+      "fase4": "Espigado",
+      "descripcion": "Planta vascular ancestral de tallos verdes segmentados, muy valorada como diurética en la Sierra.",
+      "cuidados": {
+        "suelo": [
+          "Suelo muy húmedo, franco-arcilloso o cercano a acequias."
+        ],
+        "ambiente": [
+          "Semisombra o sol moderado con humedad constante."
+        ],
+        "abono": [
+          "Compost orgánico ligero una vez al trimestre."
+        ],
+        "extras": [
+          "Mantener en espacio delimitado para controlar la expansión de sus rizomas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Diurética",
+          "Apoyo en riñón, reumatismo e infecciones urinarias"
+        ],
+        "partesUsadas": [
+          "Tallos aéreos (planta sin raíz)"
+        ],
+        "formasPreparacion": [
+          "Tallo hervido 15 min en 1 L de agua (tomar 1 vaso/día por 4 días): uso tradicional para riñón y reumatismo.",
+          "Planta sin raíz cocida con pelo de 5 choclos y 10 hojas de guayusa (reducir 2 L a 1 L y reposar al sereno; tomar mañana y tarde por 3–4 días): infección urinaria."
+        ],
+        "indicacionesEstructuradas": [
+          "Afecciones urinarias y retención de líquidos",
+          "Reumatismo y dolores del cuerpo"
+        ],
+        "contraindicaciones": [
+          "Evitar ají, alcohol y bebidas frías; en infección urinaria evitar chicha madura, carne de chancho, sal y no bañarse durante el tratamiento.",
+          "No usar por periodos prolongados sin control médico (puede reducir potasio)."
+        ],
+        "fuente": "MSP (2017), pp. 24, 46; Anexo 2.1 p. 62; Anexo 5 pp. 72–73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Cúrcuma",
+      "nombre_cientifico": "Curcuma longa",
+      "nombre_alternativo": "Cúrcuma",
+      "familia": "Zingiberaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Amazonía",
+      "altitud_minima": 0,
+      "altitud_maxima": 1600,
+      "ciclo_cultivo": "Perenne (180-240 días)",
+      "carpeta": "Curcuma",
+      "prefijo": "curcuma",
+      "fase4": "Floración",
+      "descripcion": "Planta tropical de rizoma amarillo-anaranjado rico en curcumina, cosechado tradicionalmente en cuarto menguante.",
+      "cuidados": {
+        "suelo": [
+          "Suelo suelto, profundo, fértil y rico en humus sin encharcamiento."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo y semisombra ligera."
+        ],
+        "abono": [
+          "Compost maduro o abono orgánico cada 45 días durante el crecimiento."
+        ],
+        "extras": [
+          "Cosechar los rizomas en cuarto menguante (Wañuk Killa) cuando las hojas amarilleen."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Antiinflamatoria tradicional",
+          "Digestiva y antioxidante"
+        ],
+        "partesUsadas": [
+          "Rizoma (raíz subterránea)"
+        ],
+        "formasPreparacion": [
+          "Rizoma fresco rallado o polvo seco en infusión tibia o cocimiento breve: uso tradicional antiinflamatorio y digestivo.",
+          "Rizoma machacado en cataplasma externa: alivio localizado de golpes leves."
+        ],
+        "indicacionesEstructuradas": [
+          "Apoyo digestivo y antiinflamatorio tradicional",
+          "Cosecha de raíz en cuarto menguante"
+        ],
+        "contraindicaciones": [
+          "No automedicarse en dosis altas; evitar en obstrucción de vías biliares.",
+          "Precaución si se consumen anticoagulantes o antiagregantes."
+        ],
+        "fuente": "MSP (2017), regla de raíces p. 49 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Eucalipto",
+      "nombre_cientifico": "Eucalyptus globulus",
+      "nombre_alternativo": "Eucalipto",
+      "familia": "Myrtaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1500,
+      "altitud_maxima": 3400,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Eucalipto",
+      "prefijo": "eucalipto",
+      "fase4": "Desarrollo foliar",
+      "descripcion": "Árbol aromático de hojas ricas en eucaliptol, empleado tradicionalmente para descongestionar las vías respiratorias.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo y bien drenado; tolera suelos pobres."
+        ],
+        "ambiente": [
+          "Pleno sol y exposición abierta en valles y laderas andinas."
+        ],
+        "abono": [
+          "Compost orgánico al trasplante inicial."
+        ],
+        "extras": [
+          "Mantener alejado de hortalizas sensibles por su alta demanda de agua."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Expectorante",
+          "Sudorífica"
+        ],
+        "partesUsadas": [
+          "Hojas maduras"
+        ],
+        "formasPreparacion": [
+          "Hojas en vaporización o inhalación de vapor (hervir hojas en agua y respirar el vapor con precaución): ayuda a despejar vías respiratorias y eliminar flema.",
+          "Hojas en infusión suave (uso ocasional bajo orientación): efecto sudorífico."
+        ],
+        "indicacionesEstructuradas": [
+          "Eliminación de flema y congestión respiratoria (expectorante)",
+          "Inducción de sudoración en enfriamientos (sudorífica)"
+        ],
+        "contraindicaciones": [
+          "Evitar consumo excesivo; nunca ingerir aceite esencial puro.",
+          "No aplicar vaporizaciones intensas cerca del rostro de niños pequeños o personas con asma severa."
+        ],
+        "fuente": "MSP (2017), Anexo 5 pp. 72–73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Hierba Luisa",
+      "nombre_cientifico": "Cymbopogon citratus",
+      "nombre_alternativo": "Limoncillo",
+      "familia": "Poaceae",
+      "tipo": "Planta medicinal",
+      "region": "Valles / Costa",
+      "altitud_minima": 0,
+      "altitud_maxima": 2400,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Hierba luisa",
+      "prefijo": "hierba luisa",
+      "fase4": "Macollamiento",
+      "descripcion": "Gramínea aromática de sabor cítrico utilizada en infusiones calientes, vaporizaciones y apoyo posparto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco-arenoso o franco con buen drenaje."
+        ],
+        "ambiente": [
+          "Pleno sol y clima cálido o templado sin heladas."
+        ],
+        "abono": [
+          "Compost orgánico cada 2 meses para estimular nuevos brotes."
+        ],
+        "extras": [
+          "Dividir las macollas cada año y cosechar hojas desde la base."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Descongestionante y sudorífica (gripe)",
+          "Apoyo tradicional en lactancia"
+        ],
+        "partesUsadas": [
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Hojas en vaporizaciones faciales de 5 min antes de dormir (máximo 3 tardes): alivio tradicional de la gripe.",
+          "10 hojas hervidas durante 5 min (1 taza en ayunas por 3 días): uso tradicional para estimular leche materna."
+        ],
+        "indicacionesEstructuradas": [
+          "Gripe y congestión respiratoria",
+          "Estimulación tradicional de leche materna"
+        ],
+        "contraindicaciones": [
+          "No comer ají ni tomar bebidas alcohólicas durante la terapia.",
+          "Consultar con personal de salud durante embarazo o lactancia."
+        ],
+        "fuente": "MSP (2017), pp. 24, 51; Anexo 2.1 p. 63 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Hierbabuena",
+      "nombre_cientifico": "Mentha spicata",
+      "nombre_alternativo": "Menta / Hierba buena",
+      "familia": "Lamiaceae",
+      "tipo": "Hierba aromática",
+      "region": "Sierra / Valles",
+      "altitud_minima": 800,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (60-90 días)",
+      "carpeta": "Hierbabuena",
+      "prefijo": "hierbabuena",
+      "fase4": "Floración",
+      "descripcion": "Hierba aromática de ciclo corto (6–8 semanas) que controla plagas de insectos en plantas cercanas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo húmedo, suelto y rico en humus."
+        ],
+        "ambiente": [
+          "Semisombra o sol moderado con riego constante."
+        ],
+        "abono": [
+          "Humus de lombriz cada 20–30 días."
+        ],
+        "extras": [
+          "Podar puntas periódicamente para mantener follaje tierno y vigoroso."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Vermífuga (expulsa lombrices)",
+          "Protectora del huerto (controla plagas de insectos)"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Tallos tiernos"
+        ],
+        "formasPreparacion": [
+          "Hojas y tallos tiernos en infusión (reposar 5–10 min en agua caliente): uso tradicional digestivo y vermífugo."
+        ],
+        "indicacionesEstructuradas": [
+          "Expulsión tradicional de lombrices intestinales (vermífuga)",
+          "Control ecológico de insectos en el huerto"
+        ],
+        "contraindicaciones": [
+          "No exceder dosis recomendadas; evitar en lactantes."
+        ],
+        "fuente": "MSP (2017), pp. 20, 24, 48; Anexo 3 p. 66; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Jengibre",
+      "nombre_cientifico": "Zingiber officinale",
+      "nombre_alternativo": "Ajirinri",
+      "familia": "Zingiberaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Amazonía",
+      "altitud_minima": 0,
+      "altitud_maxima": 1800,
+      "ciclo_cultivo": "Perenne (180-240 días)",
+      "carpeta": "Jengibre",
+      "prefijo": "jengibre",
+      "fase4": "Desarrollo de rizoma",
+      "descripcion": "Planta tropical cuyo rizoma picante se utiliza como antiinflamatorio, descongestionante y tónico.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco-arenoso, profundo, suelto y con excelente drenaje."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo y semisombra."
+        ],
+        "abono": [
+          "Compost orgánico rico aplicado cada 45 días alrededor del cuello."
+        ],
+        "extras": [
+          "Aporcar gradualmente conforme crece y cosechar los rizomas en cuarto menguante."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Antiinflamatoria",
+          "Descongestionante",
+          "Tónica"
+        ],
+        "partesUsadas": [
+          "Rizoma (tubérculo subterráneo)"
+        ],
+        "formasPreparacion": [
+          "Rizoma machacado en emplasto (7 o más tubérculos aplicados en la zona afectada): alivio de inflamaciones y golpes.",
+          "Rizoma machacado junto con zumo de 2 limones sutiles y sal: uso tradicional para cólicos."
+        ],
+        "indicacionesEstructuradas": [
+          "Inflamaciones y golpes (uso externo en emplasto)",
+          "Cólicos y congestión respiratoria"
+        ],
+        "contraindicaciones": [
+          "No comer ají, trago ni comida enlatada (industrializada) durante el tratamiento.",
+          "Precaución en personas con gastritis aguda o bajo tratamiento anticoagulante."
+        ],
+        "fuente": "MSP (2017), pp. 20, 41, 49; Anexo 2.1 p. 63; Anexo 5 p. 72; Anexo 7.2 p. 78 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Malva",
+      "nombre_cientifico": "Malva sylvestris",
+      "nombre_alternativo": "Yurak malva",
+      "familia": "Malvaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1500,
+      "altitud_maxima": 3300,
+      "ciclo_cultivo": "Bianual (60-90 días)",
+      "carpeta": "Malva",
+      "prefijo": "malva",
+      "fase4": "Floración",
+      "descripcion": "Planta fresca andina de hojas redondeadas y flores suaves ricas en mucílagos calmantes.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, fértil y húmedo con buen drenaje."
+        ],
+        "ambiente": [
+          "Sol pleno o semisombra en clima templado-frío."
+        ],
+        "abono": [
+          "Compost orgánico al trasplante."
+        ],
+        "extras": [
+          "Cosechar hojas y flores sin humedad matinal y secar a la sombra."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Emoliente y calmante tradicional",
+          "Planta fresca andina"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Flores"
+        ],
+        "formasPreparacion": [
+          "Hojas y flores en infusión o cocimiento suave: bebida emoliente para aliviar irritación de garganta y estómago; también en lavados tibios externos."
+        ],
+        "indicacionesEstructuradas": [
+          "Irritación leve de garganta y mucosas",
+          "Lavados calmantes de piel en medicina tradicional andina"
+        ],
+        "contraindicaciones": [
+          "Consumo moderado; separar al menos 1 hora de medicamentos orales por su contenido de mucílagos."
+        ],
+        "fuente": "MSP (2017), Anexo 5 p. 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Maracuyá",
+      "nombre_cientifico": "Passiflora edulis",
+      "nombre_alternativo": "Maracuyá",
+      "familia": "Passifloraceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Valles",
+      "altitud_minima": 0,
+      "altitud_maxima": 1500,
+      "ciclo_cultivo": "Perenne (150-210 días)",
+      "carpeta": "Maracuya",
+      "prefijo": "maracuya",
+      "fase4": "Floración",
+      "descripcion": "Enredadera trepadora tropical de frutos aromáticos y hojas con uso relajante tradicional.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco y con excelente drenaje."
+        ],
+        "ambiente": [
+          "Clima cálido, pleno sol y protección contra vientos fuertes."
+        ],
+        "abono": [
+          "Compost orgánico o bokashi cada 2 meses."
+        ],
+        "extras": [
+          "Instalar tutorado o espaldera y podar guías improductivas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Sedante y relajante tradicional (hojas)",
+          "Fruto fresco nutritivo"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Fruto (pulpa)"
+        ],
+        "formasPreparacion": [
+          "Hojas en infusión breve (2–3 hojas por taza, sin hervir en exceso): infusión relajante nocturna.",
+          "Pulpa del fruto en jugo fresco: refrescante rico en vitamina C."
+        ],
+        "indicacionesEstructuradas": [
+          "Tensión nerviosa leve e insomnio ocasional (infusión de hojas)",
+          "Cosecha de frutos en cuarto creciente o luna llena"
+        ],
+        "contraindicaciones": [
+          "Consultar con personal de salud; evitar combinar infusión concentrada de hojas con sedantes o alcohol.",
+          "Precaución en embarazo."
+        ],
+        "fuente": "MSP (2017), regla de cosecha p. 49 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Matico",
+      "nombre_cientifico": "Piper carpunya",
+      "nombre_alternativo": "Matico",
+      "familia": "Piperaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 500,
+      "altitud_maxima": 2600,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Matico",
+      "prefijo": "matico",
+      "fase4": "Floración",
+      "descripcion": "Arbusto medicinal prioritario de huertos de la Sierra ecuatoriana, de hojas aromáticas y cualidad caliente.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco-humífero, húmedo y bien drenado."
+        ],
+        "ambiente": [
+          "Semisombra o sol moderado en quebradas y valles templados."
+        ],
+        "abono": [
+          "Compost orgánico cada 2–3 meses."
+        ],
+        "extras": [
+          "Podar ramas viejas para renovar hojas grandes y sanas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Cicatrizante y antiséptica tradicional",
+          "Planta cálida tradicional de la Sierra"
+        ],
+        "partesUsadas": [
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Hojas en cocimiento tibio para lavados externos: limpieza y cicatrización tradicional de heridas superficiales.",
+          "Hojas en infusión suave: alivio tradicional de malestar estomacal."
+        ],
+        "indicacionesEstructuradas": [
+          "Lavado de heridas leves y afecciones cutáneas",
+          "Molestias digestivas leves"
+        ],
+        "contraindicaciones": [
+          "No consumir en exceso; usar preferentemente bajo orientación de personal de salud."
+        ],
+        "fuente": "MSP (2017), p. 20; Anexo 5 p. 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Orégano",
+      "nombre_cientifico": "Origanum vulgare",
+      "nombre_alternativo": "Orégano",
+      "familia": "Lamiaceae",
+      "tipo": "Hierba aromática",
+      "region": "Sierra / Valles",
+      "altitud_minima": 1000,
+      "altitud_maxima": 2800,
+      "ciclo_cultivo": "Perenne (60-90 días)",
+      "carpeta": "Oregano",
+      "prefijo": "oregano",
+      "fase4": "Floración",
+      "descripcion": "Hierba aromática rústica de cualidad caliente, ideal para suelos gredosos y apreciada como antioxidante y digestiva.",
+      "cuidados": {
+        "suelo": [
+          "Suelo gredoso o franco-arenoso con muy buen drenaje."
+        ],
+        "ambiente": [
+          "Pleno sol; tolera bien períodos cortos de sequía."
+        ],
+        "abono": [
+          "Compost ligero al inicio de la temporada; evitar exceso de riego."
+        ],
+        "extras": [
+          "Cortar tallos antes de la floración plena y secar a la sombra."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Antioxidante",
+          "Digestiva y antiespasmódica tradicional"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Sumidades floridas"
+        ],
+        "formasPreparacion": [
+          "Hojas secas en infusión (1 cucharadita por taza de agua caliente, reposar 5–10 min): alivia cólicos menstruales, gases e indigestión."
+        ],
+        "indicacionesEstructuradas": [
+          "Antioxidante natural",
+          "Cólicos digestivos y menstruales leves"
+        ],
+        "contraindicaciones": [
+          "Consumo moderado; evitar dosis concentradas o aceite esencial puro durante el embarazo."
+        ],
+        "fuente": "MSP (2017), pp. 20, 24, 52; Anexo 5 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Ortiga Negra",
+      "nombre_cientifico": "Urtica urens",
+      "nombre_alternativo": "Tsini",
+      "familia": "Urticaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Páramo",
+      "altitud_minima": 1800,
+      "altitud_maxima": 3800,
+      "ciclo_cultivo": "Anual (50-70 días)",
+      "carpeta": "Ortiga_negra",
+      "prefijo": "ortiganegra",
+      "fase4": "Floración",
+      "descripcion": "Planta andina de ciclo corto (6–8 semanas), base de abono líquido orgánico (purín) y protectora contra hongos.",
+      "cuidados": {
+        "suelo": [
+          "Suelo fértil, rico en nitrógeno y materia orgánica."
+        ],
+        "ambiente": [
+          "Clima frío a templado andino, semisombra o sol suave."
+        ],
+        "abono": [
+          "Compost orgánico; ella misma aporta nutrientes para elaborar purín."
+        ],
+        "extras": [
+          "Manipular con guantes gruesos por sus tricomas urticantes."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Antiinflamatoria",
+          "Diurética",
+          "Energética (limpias ancestrales)",
+          "Protectora del huerto contra hongos"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Tallos aéreos"
+        ],
+        "formasPreparacion": [
+          "Hojas secas o escaldadas en infusión (hervir o reposar para inactivar los tricomas): uso diurético y antiinflamatorio.",
+          "Ramas frescas en limpias ancestrales (uso externo tradicional)."
+        ],
+        "indicacionesEstructuradas": [
+          "Afecciones inflamatorias y retención de líquidos",
+          "Limpias energéticas en medicina ancestral"
+        ],
+        "contraindicaciones": [
+          "Manipular con cuidado por tricomas urticantes en la planta fresca.",
+          "No consumir cruda sin escaldar; precaución en embarazo y con diuréticos."
+        ],
+        "fuente": "MSP (2017), pp. 20, 24, 31–32, 48; Anexo 3 p. 66; Anexo 5 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Romero",
+      "nombre_cientifico": "Salvia rosmarinus",
+      "nombre_alternativo": "Romero",
+      "familia": "Lamiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1000,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Romero",
+      "prefijo": "romero",
+      "fase4": "Floración",
+      "descripcion": "Arbusto perenne aromático de ciclo largo recomendado en suelo arenoso y climas templados.",
+      "cuidados": {
+        "suelo": [
+          "Suelo arenoso o franco-arenoso con drenaje rápido."
+        ],
+        "ambiente": [
+          "Pleno sol y buena ventilación; evitar exceso de humedad."
+        ],
+        "abono": [
+          "Compost ligero una vez por temporada."
+        ],
+        "extras": [
+          "Podar ligeramente tras la floración sin cortar madera muy vieja."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Astringente",
+          "Tónica"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Ramitas floridas"
+        ],
+        "formasPreparacion": [
+          "Hojas en infusión (1 ramita pequeña por taza de agua caliente): tónico digestivo y astringente suave.",
+          "Ramitas en cocimiento externo para fricciones o lavados capilares y musculares."
+        ],
+        "indicacionesEstructuradas": [
+          "Debilidad digestiva y diarreas leves (tónica y astringente)",
+          "Fricciones externas tradicionales"
+        ],
+        "contraindicaciones": [
+          "No consumir en exceso; evitar dosis altas en embarazo, hipertensión no controlada o epilepsia."
+        ],
+        "fuente": "MSP (2017), pp. 20, 24, 48; Anexo 5 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Ruda",
+      "nombre_cientifico": "Ruta graveolens",
+      "nombre_alternativo": "Ruda",
+      "familia": "Rutaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1200,
+      "altitud_maxima": 3100,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Ruda",
+      "prefijo": "ruda",
+      "fase4": "Floración",
+      "descripcion": "Arbusto aromático andino de olor penetrante, empleado tradicionalmente en limpias y medicina bajo estricta precaución.",
+      "cuidados": {
+        "suelo": [
+          "Suelo suelto, ligeramente calcáreo o franco, bien drenado."
+        ],
+        "ambiente": [
+          "Pleno sol y clima templado seco."
+        ],
+        "abono": [
+          "Compost ligero anual; no requiere suelos muy ricos."
+        ],
+        "extras": [
+          "Manipular con precaución al sol (puede causar fitofotodermatitis en piel húmeda)."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Planta cálida andina",
+          "Uso externo tradicional en limpias"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Tallos aéreos"
+        ],
+        "formasPreparacion": [
+          "Uso externo tradicional en limpias o baños aromáticos de ramas frescas.",
+          "Uso interno únicamente bajo prescripción y dosificación estricta de profesional capacitado."
+        ],
+        "indicacionesEstructuradas": [
+          "Uso ritual/externo tradicional en medicina andina",
+          "Planta cálida de uso tradicional externo"
+        ],
+        "contraindicaciones": [
+          "PRECAUCIÓN ESTRICTA: Prohibida en embarazo (riesgo abortivo) y lactancia.",
+          "No consumir sin prescripción médica; en dosis altas es tóxica y al contacto con sol puede irritar la piel."
+        ],
+        "fuente": "MSP (2017), Anexo 5 p. 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Sábila",
+      "nombre_cientifico": "Aloe vera",
+      "nombre_alternativo": "Sábila",
+      "familia": "Asphodelaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Valles",
+      "altitud_minima": 0,
+      "altitud_maxima": 2600,
+      "ciclo_cultivo": "Perenne (180-240 días)",
+      "carpeta": "Sabila",
+      "prefijo": "sabila",
+      "fase4": "Floración",
+      "descripcion": "Suculenta perenne de hojas carnosas con gel cicatrizante y refrescante.",
+      "cuidados": {
+        "suelo": [
+          "Suelo arenoso o pedregoso con drenaje muy rápido."
+        ],
+        "ambiente": [
+          "Pleno sol o semisombra luminosa; proteger de heladas."
+        ],
+        "abono": [
+          "Compost muy ligero o humus una vez cada 4 meses."
+        ],
+        "extras": [
+          "Regar solo cuando el sustrato esté completamente seco; retirar hijuelos para propagar."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Cicatrizante (acelera cicatrización de heridas)"
+        ],
+        "partesUsadas": [
+          "Gel interno de la hoja (penca)"
+        ],
+        "formasPreparacion": [
+          "Gel transparente interno lavado (retirando el acíbar amarillo) aplicado directamente sobre la piel: alivia quemaduras leves y acelera la cicatrización."
+        ],
+        "indicacionesEstructuradas": [
+          "Cicatrización de heridas superficiales y quemaduras leves",
+          "Cuidado tópico hidratante de la piel"
+        ],
+        "contraindicaciones": [
+          "Evitar el uso interno del látex amarillo (acíbar) por efecto laxante irritante.",
+          "No ingerir en embarazo, lactancia o enfermedades intestinales; seguir orientación médica."
+        ],
+        "fuente": "MSP (2017), Anexo 5 pp. 72, 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Sangre de Drago",
+      "nombre_cientifico": "Croton lechleri",
+      "nombre_alternativo": "Sangre de Drago",
+      "familia": "Euphorbiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Amazonía / Sierra baja",
+      "altitud_minima": 100,
+      "altitud_maxima": 1800,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Sangre_de_drago",
+      "prefijo": "sangre_de_drago",
+      "fase4": "Maduración de corteza",
+      "descripcion": "Árbol amazónico y de estribaciones cuya corteza exuda un látex rojo medicinal.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco-arcilloso y rico en materia orgánica."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo amazónico o subtropical."
+        ],
+        "abono": [
+          "Compost orgánico o mantillo de bosque cada 3–4 meses."
+        ],
+        "extras": [
+          "Realizar incisiones superficiales sin anillar el tronco para preservar el árbol."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Cicatrizante de mucosas y piel",
+          "Complemento tradicional con achiote en prostatitis"
+        ],
+        "partesUsadas": [
+          "Látex (resina de la corteza)"
+        ],
+        "formasPreparacion": [
+          "Látex aplicado tópicamente en gotas sobre heridas leves: forma película protectora cicatrizante.",
+          "Látex (2 copas pequeñas en mezcla con cocción de achiote, miel y pelo de choclo): uso tradicional combinado."
+        ],
+        "indicacionesEstructuradas": [
+          "Cicatrización tópica de heridas superficiales",
+          "Ingrediente tradicional en preparado para prostatitis"
+        ],
+        "contraindicaciones": [
+          "No exceder la dosis oral ni usar de forma prolongada sin control médico.",
+          "Evitar en embarazo y lactancia."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 63; Anexo 7.2 p. 78 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Saúco",
+      "nombre_cientifico": "Sambucus nigra subsp. peruviana",
+      "nombre_alternativo": "Tilo andino / Rayán",
+      "familia": "Adoxaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 2000,
+      "altitud_maxima": 3600,
+      "ciclo_cultivo": "Perenne (120-180 días)",
+      "carpeta": "Sauco",
+      "prefijo": "sauco",
+      "fase4": "Floración",
+      "descripcion": "Arbusto o árbol andino adaptado a suelos margosos y húmedos, con flores sudoríficas y hojas/corteza de acción laxante.",
+      "cuidados": {
+        "suelo": [
+          "Suelo margoso, húmedo y rico en materia orgánica."
+        ],
+        "ambiente": [
+          "Clima templado-frío de Sierra; tolera humedad."
+        ],
+        "abono": [
+          "Compost orgánico dos veces al año."
+        ],
+        "extras": [
+          "Podar ramas envejecidas después de la fructificación."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Sudorífica",
+          "Expectorante (flores)",
+          "Laxante y catártica (hojas/corteza)"
+        ],
+        "partesUsadas": [
+          "Flores",
+          "Hojas y corteza"
+        ],
+        "formasPreparacion": [
+          "Flores secas en infusión caliente (1 cucharada por taza): ayuda a provocar el sudor y aliviar resfríos.",
+          "Hojas o corteza interna en decocción controlada: efecto laxante y catártico tradicional (acelera evacuaciones)."
+        ],
+        "indicacionesEstructuradas": [
+          "Resfríos y fiebre leve (flores sudoríficas)",
+          "Estreñimiento ocasional (efecto catártico y laxante tradicional)"
+        ],
+        "contraindicaciones": [
+          "No exceder su consumo por efecto laxante/catártico.",
+          "No consumir frutos verdes, hojas ni corteza cruda (contienen glucósidos cianogénicos); evitar en embarazo."
+        ],
+        "fuente": "MSP (2017), p. 24; Anexo 5 p. 72 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Tomillo",
+      "nombre_cientifico": "Thymus vulgaris",
+      "nombre_alternativo": "Tomillo",
+      "familia": "Lamiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 1200,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (60-90 días)",
+      "carpeta": "Tomillo",
+      "prefijo": "tomillo",
+      "fase4": "Floración",
+      "descripcion": "Subarbusto aromático de hojas diminutas ricas en timol, empleado como antiespasmódico y tónico.",
+      "cuidados": {
+        "suelo": [
+          "Suelo ligero, arenoso o franco-calcáreo con drenaje excelente."
+        ],
+        "ambiente": [
+          "Pleno sol; resistente a sequía moderada."
+        ],
+        "abono": [
+          "Compost ligero en primavera; evitar exceso de nitrógeno."
+        ],
+        "extras": [
+          "Podar las puntas tras la floración para evitar que se vuelva leñoso."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Antiespasmódica",
+          "Tónica"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Ramitas floridas"
+        ],
+        "formasPreparacion": [
+          "Ramitas en infusión (1 cucharadita por taza de agua hirviendo, tapar 5–8 min): alivia tos espasmódica y digestión lenta.",
+          "Cocimiento tibio para gargarismos en irritación de garganta."
+        ],
+        "indicacionesEstructuradas": [
+          "Espasmos respiratorios y digestivos (antiespasmódica)",
+          "Tónico digestivo tradicional"
+        ],
+        "contraindicaciones": [
+          "Consumo moderado; evitar aceite esencial puro por vía oral y dosis altas en embarazo."
+        ],
+        "fuente": "MSP (2017), p. 20; Anexo 5 p. 72 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Toronjil",
+      "nombre_cientifico": "Melissa officinalis",
+      "nombre_alternativo": "Toronjil",
+      "familia": "Lamiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1200,
+      "altitud_maxima": 2900,
+      "ciclo_cultivo": "Perenne (60-90 días)",
+      "carpeta": "Toronjil",
+      "prefijo": "toronjil",
+      "fase4": "Floración",
+      "descripcion": "Planta prioritaria de la Sierra ecuatoriana en suelo arcilloso, de aroma alimonado que atrae abejas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo arcilloso o franco húmedo enriquecido con compost."
+        ],
+        "ambiente": [
+          "Semisombra o sol suave de la Sierra."
+        ],
+        "abono": [
+          "Compost orgánico cada 45–60 días."
+        ],
+        "extras": [
+          "Cortar antes de que florezca en exceso para conservar el aroma de las hojas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Calmante y digestiva tradicional",
+          "Protectora del huerto (atrae abejas)"
+        ],
+        "partesUsadas": [
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Hojas frescas o secas en infusión (sin hervir): alivia nerviosismo, palpitaciones leves y molestias estomacales."
+        ],
+        "indicacionesEstructuradas": [
+          "Tensión nerviosa leve y descanso",
+          "Digestión lenta en medicina tradicional andina"
+        ],
+        "contraindicaciones": [
+          "No consumir en exceso; precaución en personas con hipotiroidismo o que toman sedantes."
+        ],
+        "fuente": "MSP (2017), pp. 20, 24; Anexo 3 p. 66; Anexo 5 p. 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Uña de Gato",
+      "nombre_cientifico": "Uncaria tomentosa",
+      "nombre_alternativo": "Uña de Gato",
+      "familia": "Rubiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Amazonía / Sierra baja",
+      "altitud_minima": 100,
+      "altitud_maxima": 1500,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Una_de_gato",
+      "prefijo": "una_de_gato",
+      "fase4": "Desarrollo de liana",
+      "descripcion": "Liana medicinal prioritaria de la chakra familiar amazónica ecuatoriana.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, húmedo y rico en materia orgánica de bosque."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo amazónico con semisombra inicial y soporte para trepar."
+        ],
+        "abono": [
+          "Mantillo orgánico y compost cada 3 meses."
+        ],
+        "extras": [
+          "Proveer tutor o árbol soporte; cosechar corteza de forma sostenible."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Antiinflamatoria e inmunomoduladora tradicional",
+          "Planta tradicional de la chakra familiar amazónica"
+        ],
+        "partesUsadas": [
+          "Corteza interna",
+          "Raíz (uso tradicional regulado)"
+        ],
+        "formasPreparacion": [
+          "Corteza seca en decocción (hervir 10–15 g en 1 L de agua por 15–20 min y colar): uso tradicional antiinflamatorio articular."
+        ],
+        "indicacionesEstructuradas": [
+          "Apoyo tradicional en dolores articulares e inflamaciones",
+          "Planta medicinal tradicional de la chakra familiar amazónica"
+        ],
+        "contraindicaciones": [
+          "No automedicarse; contraindicada en embarazo, lactancia, enfermedades autoinmunes y trasplantes.",
+          "Suspender antes de cirugías."
+        ],
+        "fuente": "MSP (2017), pp. 20, 52 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Valeriana",
+      "nombre_cientifico": "Valeriana officinalis",
+      "nombre_alternativo": "Valeriana",
+      "familia": "Caprifoliaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Páramo",
+      "altitud_minima": 1800,
+      "altitud_maxima": 3600,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Valeriana",
+      "prefijo": "valeriana",
+      "fase4": "Floración",
+      "descripcion": "Planta andina fresca cuya raíz aromática se cosecha en cuarto menguante por sus propiedades sedantes.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, suelto, húmedo y rico en humus."
+        ],
+        "ambiente": [
+          "Clima frío-templado andino con semisombra o sol moderado."
+        ],
+        "abono": [
+          "Compost orgánico maduro al inicio del ciclo."
+        ],
+        "extras": [
+          "Cosechar raíces en cuarto menguante y secar a la sombra."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Antiespasmódica",
+          "Sedante"
+        ],
+        "partesUsadas": [
+          "Raíz (rizoma)"
+        ],
+        "formasPreparacion": [
+          "Raíz seca troceada en infusión o maceración tibia (1 cucharadita por taza antes de dormir): favorece el relajamiento y calma espasmos."
+        ],
+        "indicacionesEstructuradas": [
+          "Insomnio leve y ansiedad ocasional (sedante)",
+          "Calambres musculares y espasmos (antiespasmódica)"
+        ],
+        "contraindicaciones": [
+          "No exceder dosis ni mezclar con alcohol, antihistamínicos o sedantes.",
+          "Evitar antes de conducir; consultar en embarazo y lactancia."
+        ],
+        "fuente": "MSP (2017), p. 49; Anexo 5 pp. 72, 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Guayusa",
+      "nombre_cientifico": "Ilex guayusa",
+      "nombre_alternativo": "Wais",
+      "familia": "Aquifoliaceae",
+      "tipo": "Planta medicinal",
+      "region": "Amazonía / Sierra baja",
+      "altitud_minima": 200,
+      "altitud_maxima": 1600,
+      "ciclo_cultivo": "Perenne (120-180 días)",
+      "carpeta": "Guayusa",
+      "prefijo": "guayusa",
+      "fase4": "Desarrollo foliar",
+      "descripcion": "Árbol amazónico sagrado de hojas estimulantes y reconfortantes, empleado tradicionalmente al amanecer.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco-arcilloso, ligeramente ácido y bien drenado."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo con semisombra en etapa juvenil."
+        ],
+        "abono": [
+          "Compost orgánico cada 3 meses."
+        ],
+        "extras": [
+          "Podar para mantener porte accesible y cosechar hojas maduras."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Estimulante y reconfortante tradicional",
+          "Espanto, dolores del cuerpo e infección urinaria (combinada)"
+        ],
+        "partesUsadas": [
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "10 hojas hervidas en 2 L de agua por 10 min: bebida tradicional matutina contra el espanto y dolores del cuerpo.",
+          "10 hojas combinadas con cola de caballo y pelo de choclo en cocción: apoyo tradicional en infección urinaria."
+        ],
+        "indicacionesEstructuradas": [
+          "Espanto y dolores del cuerpo",
+          "Complemento en preparado tradicional para infección urinaria"
+        ],
+        "contraindicaciones": [
+          "Contiene cafeína natural: el agua de guayusa quita el sueño si se toma en tardes o noches.",
+          "Moderar en hipertensión, embarazo y sensibilidad a estimulantes."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 pp. 62, 64 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Capulí",
+      "nombre_cientifico": "Prunus serotina",
+      "nombre_alternativo": "Kapulí",
+      "familia": "Rosaceae",
+      "tipo": "Árbol frutal",
+      "region": "Sierra",
+      "altitud_minima": 1800,
+      "altitud_maxima": 3400,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Capuli",
+      "prefijo": "capuli",
+      "fase4": "Floración",
+      "descripcion": "Árbol andino emblemático de frutos negros dulces; sus hojas se emplean en limpias de mal aire y espanto en la Sierra central.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco o franco-arenoso con buen drenaje."
+        ],
+        "ambiente": [
+          "Clima templado-frío de Sierra a pleno sol; tolera heladas moderadas."
+        ],
+        "abono": [
+          "Compost orgánico maduro al pie del árbol cada 4–6 meses."
+        ],
+        "extras": [
+          "Podar ramas secas en invierno y cosechar frutos maduros en cuarto creciente o luna llena."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Limpia tradicional de mal aire y espanto",
+          "Fruto alimenticio andino"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Frutos"
+        ],
+        "formasPreparacion": [
+          "Hojas frescas pasadas sobre el cuerpo en ritual de limpia tradicional para mal aire y espanto.",
+          "Fruto maduro consumido fresco."
+        ],
+        "indicacionesEstructuradas": [
+          "Limpias de mal aire y espanto en provincias centrales del Ecuador"
+        ],
+        "contraindicaciones": [
+          "Las hojas utilizadas en limpias deben enterrarse en la tierra y no botarse al aire libre.",
+          "No ingerir hojas marchitas ni semillas trituradas (contienen compuestos cianogénicos)."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 63; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Floripondio",
+      "nombre_cientifico": "Brugmansia arborea",
+      "nombre_alternativo": "Wantuk / Wantu",
+      "familia": "Solanaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Sierra / Amazonía",
+      "altitud_minima": 600,
+      "altitud_maxima": 3200,
+      "ciclo_cultivo": "Perenne (180-240 días)",
+      "carpeta": "Floripondio",
+      "prefijo": "floripondio",
+      "fase4": "Floración",
+      "descripcion": "Arbusto andino de grandes flores colgantes aromáticas, considerado guardián del huerto. Uso exclusivamente externo y bajo guía experta.",
+      "cuidados": {
+        "suelo": [
+          "Suelo fértil, franco y húmedo con buen drenaje."
+        ],
+        "ambiente": [
+          "Clima templado o subtropical; semisombra o sol suave."
+        ],
+        "abono": [
+          "Compost orgánico cada 3 meses."
+        ],
+        "extras": [
+          "Manipular con guantes y lavar las manos después de podar; mantener fuera del alcance de niños."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Energética (guardián del huerto)",
+          "Uso externo tradicional en dolores articulares"
+        ],
+        "partesUsadas": [
+          "Hojas (solo uso externo)"
+        ],
+        "formasPreparacion": [
+          "Uso EXCLUSIVAMENTE EXTERNO: aplicar hojas frescas o tibias sobándose suavemente sobre zonas con reumatismo o artritis, siempre bajo guía de un pajuyuk."
+        ],
+        "indicacionesEstructuradas": [
+          "Uso externo tradicional en dolores del cuerpo, reumatismo y artritis",
+          "Guardián del huerto: atrae abejas y protege la casa"
+        ],
+        "contraindicaciones": [
+          "ADVERTENCIA ALTA DE TOXICIDAD: NUNCA INGERIR. Contiene alcaloides tropánicos tóxicos.",
+          "Su manejo ritual debe ser realizado únicamente por un pajuyuk experimentado; lavar manos tras tocarla."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 64; Anexo 3 p. 66; Anexo 5 p. 72 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Ají",
+      "nombre_cientifico": "Capsicum annuum",
+      "nombre_alternativo": "Uchu",
+      "familia": "Solanaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Sierra / Amazonía / Galápagos",
+      "altitud_minima": 6,
+      "altitud_maxima": 2650,
+      "ciclo_cultivo": "Anual (90-120 días)",
+      "carpeta": "Aji",
+      "prefijo": "aji",
+      "fase4": "Fructificación",
+      "descripcion": "Planta protectora del huerto que repele plagas y se utiliza en limpias tradicionales de mal viento.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, fértil, suelto y bien drenado."
+        ],
+        "ambiente": [
+          "Pleno sol y temperatura cálida o templada sin heladas."
+        ],
+        "abono": [
+          "Compost maduro o humus cada 30 días durante la floración y fructificación."
+        ],
+        "extras": [
+          "Evitar tocarse ojos o rostro después de manipular frutos."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Limpia tradicional de mal viento",
+          "Protectora del huerto (repele plagas)"
+        ],
+        "partesUsadas": [
+          "Planta entera / frutos secos"
+        ],
+        "formasPreparacion": [
+          "Planta quemada en sahumerio para limpia tradicional de mal viento.",
+          "Fruto en uso culinario moderado o repelente natural en macerado para el huerto."
+        ],
+        "indicacionesEstructuradas": [
+          "Limpia tradicional de mal viento (sahumerio)",
+          "Repelente natural de plagas en el huerto"
+        ],
+        "contraindicaciones": [
+          "La limpia debe ser realizada por un pajuyuk; el paciente no debe salir fuera de casa tras la limpia y se deben quemar todos los restos.",
+          "Evitar consumo irritante en gastritis, úlceras o durante tratamientos que prohíben ají."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 64; Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Achicoria",
+      "nombre_cientifico": "Cichorium intybus",
+      "nombre_alternativo": "Achicoria",
+      "familia": "Asteraceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 2480,
+      "altitud_maxima": 2817,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Achicoria",
+      "prefijo": "achicoria",
+      "fase4": "Floración",
+      "descripcion": "Planta herbácea de flores azul cielo usada en la Sierra para estimular la bilis y el bienestar hepatobiliar.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco-arcilloso o franco, profundo y bien drenado."
+        ],
+        "ambiente": [
+          "Pleno sol en valles y laderas andinas."
+        ],
+        "abono": [
+          "Compost maduro antes de la siembra."
+        ],
+        "extras": [
+          "Cosechar hojas tiernas y flores en horas de la mañana tras secar el rocío."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Colerética tradicional (producción de bilis)",
+          "Apoyo tradicional en vesícula"
+        ],
+        "partesUsadas": [
+          "Flores",
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Flores y hojas en infusión caliente: uso tradicional para estimular la producción de bilis y apoyar la expulsión de cálculos de la vesícula."
+        ],
+        "indicacionesEstructuradas": [
+          "Producción de bilis y afecciones de la vesícula"
+        ],
+        "contraindicaciones": [
+          "No consumir alcohol mientras esté en tratamiento porque la planta es cálida.",
+          "Consultar con médico ante sospecha de cálculos biliares obstructivos."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 61; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Guayaba",
+      "nombre_cientifico": "Psidium guajava",
+      "nombre_alternativo": "Guayaba",
+      "familia": "Myrtaceae",
+      "tipo": "Árbol frutal",
+      "region": "Costa / Sierra / Amazonía / Galápagos",
+      "altitud_minima": 4,
+      "altitud_maxima": 2780,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Guayaba",
+      "prefijo": "guayaba",
+      "fase4": "Fructificación",
+      "descripcion": "Árbol frutal de amplia distribución ecuatoriana cuyos frutos y hojas tienen reconocida acción astringente.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, fértil y con buen drenaje."
+        ],
+        "ambiente": [
+          "Pleno sol en climas tropicales, subtropicales o valles templados."
+        ],
+        "abono": [
+          "Compost orgánico cada 3–4 meses."
+        ],
+        "extras": [
+          "Podar ramas cruzadas después de la cosecha para airear la copa."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Astringente (diarrea y vómito)"
+        ],
+        "partesUsadas": [
+          "Frutos enteros",
+          "Hojas tiernas"
+        ],
+        "formasPreparacion": [
+          "Frutos enteros cocinados hasta formar colada (tomar 1/2 vaso 3 veces/día): uso tradicional astringente para diarrea y vómito.",
+          "Hojas tiernas en infusión suave: apoyo astringente tradicional."
+        ],
+        "indicacionesEstructuradas": [
+          "Diarrea y vómito"
+        ],
+        "contraindicaciones": [
+          "Mantener consumo moderado; acudir a centro de salud si hay deshidratación o diarrea persistente."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 pp. 62–63; Anexo 5 p. 72 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Yuca",
+      "nombre_cientifico": "Manihot esculenta",
+      "nombre_alternativo": "Lumu",
+      "familia": "Euphorbiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Sierra / Amazonía / Galápagos",
+      "altitud_minima": 5,
+      "altitud_maxima": 1620,
+      "ciclo_cultivo": "Perenne (240-300 días)",
+      "carpeta": "Yuca",
+      "prefijo": "yuca",
+      "fase4": "Desarrollo de raíces",
+      "descripcion": "Cultivo alimenticio y medicinal tradicional de regiones cálidas y subtropicales; requiere cocción adecuada y precaución en sus hojas crudas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo suelto, franco-arenoso, profundo y bien drenado."
+        ],
+        "ambiente": [
+          "Clima cálido y pleno sol; evitar suelos encharcados."
+        ],
+        "abono": [
+          "Compost orgánico al momento de plantar estacas."
+        ],
+        "extras": [
+          "Cosechar las raíces tuberosas en cuarto menguante."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Antipirética externa (hojas)",
+          "Uso tópico infantil (almidón)",
+          "Hemorragia menstrual (registro tradicional con advertencia)"
+        ],
+        "partesUsadas": [
+          "Hojas tiernas / cogollos",
+          "Raíz rallada"
+        ],
+        "formasPreparacion": [
+          "Uso externo en fiebre: machacar manojo de hojas tiernas o cogollos, aplicar en la frente y atar con tela limpia.",
+          "Raíz rallada seca como talco natural externo para niños."
+        ],
+        "indicacionesEstructuradas": [
+          "Fiebre (aplicación externa en la frente)",
+          "Irritaciones cutáneas leves (almidón rallado)"
+        ],
+        "contraindicaciones": [
+          "ADVERTENCIA: La yuca contiene glucósidos cianogénicos. Evitar ingerir jugo de hojas crudas.",
+          "No comer ají durante el tratamiento; mujeres embarazadas NO deben tomar preparados para hemorragia."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 63 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Limón sutil",
+      "nombre_cientifico": "Citrus aurantifolia",
+      "nombre_alternativo": "Limón sutil",
+      "familia": "Rutaceae",
+      "tipo": "Árbol frutal",
+      "region": "Costa / Sierra / Amazonía / Galápagos",
+      "altitud_minima": 20,
+      "altitud_maxima": 1600,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Limon_sutil",
+      "prefijo": "limon_sutil",
+      "fase4": "Fructificación",
+      "descripcion": "Cítrico ecuatoriano de frutos ácidos muy usados en cólicos y afecciones respiratorias; fruto fresco y hojas calientes.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco-arenoso, profundo y bien drenado."
+        ],
+        "ambiente": [
+          "Pleno sol y clima cálido o subtropical protegido de heladas."
+        ],
+        "abono": [
+          "Compost orgánico y ceniza de fogón cada 3 meses."
+        ],
+        "extras": [
+          "Podar chupones y ramas secas para mantener buena aireación."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fruto fresco / hojas calientes",
+        "usos": [
+          "Antiinflamatoria",
+          "Cicatrizante",
+          "Depurativa",
+          "Descongestionante",
+          "Expectorante",
+          "Vermífuga"
+        ],
+        "partesUsadas": [
+          "Fruto (zumo)",
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Zumo de 2 limones partidos en cruz con un grano de sal y 1 tubérculo de jengibre machacado (1 copa): uso tradicional en cólicos.",
+          "Hojas en infusión caliente: uso tradicional como planta cálida aromática."
+        ],
+        "indicacionesEstructuradas": [
+          "Cólicos (con jengibre y sal)",
+          "Congestión respiratoria, depuración y apoyo expectorante"
+        ],
+        "contraindicaciones": [
+          "No comer ají ni carne de chancho durante el tratamiento.",
+          "Moderar el zumo puro en personas con gastritis o esmalte dental sensible."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 63; Anexo 5 pp. 72–74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Algodón",
+      "nombre_cientifico": "Gossypium barbadense",
+      "nombre_alternativo": "Algodón",
+      "familia": "Malvaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Sierra / Amazonía / Galápagos",
+      "altitud_minima": 0,
+      "altitud_maxima": 2250,
+      "ciclo_cultivo": "Anual (120-160 días)",
+      "carpeta": "Algodon",
+      "prefijo": "algodon",
+      "fase4": "Floración",
+      "descripcion": "Planta nativa sudamericana cultivada por su fibra y usada en medicina tradicional con partes diferenciadas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco y con buen drenaje."
+        ],
+        "ambiente": [
+          "Clima cálido o templado cálido a pleno sol."
+        ],
+        "abono": [
+          "Compost orgánico al inicio del cultivo."
+        ],
+        "extras": [
+          "Cosechar las cápsulas abiertas en días secos sin humedad."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Dolor de oído (uso externo tradicional)",
+          "Regulación tradicional de flujo menstrual abundante (raíz)"
+        ],
+        "partesUsadas": [
+          "Pepa tierna (semilla/cápsula)",
+          "Raíz"
+        ],
+        "formasPreparacion": [
+          "Pepa tierna calentada 5 min sobre ceniza caliente, dejada enfriar y exprimida para aplicar gotas del líquido en el oído: dolor de oído.",
+          "1/2 libra de raíz cocida con 1 flor de cruz caspi en 2 L de agua por 20 min (1/4 vaso 3 veces/día por 2 días): flujo menstrual abundante."
+        ],
+        "indicacionesEstructuradas": [
+          "Dolor de oído (aplicación externa tradicional)",
+          "Flujo menstrual abundante (cocimiento de raíz)"
+        ],
+        "contraindicaciones": [
+          "En dolor de oído: no bañarse ni mojar el oído y verificar que no salga pus (posible rotura de tímpano).",
+          "En flujo menstrual: no comer ají por 2 días y mantener higiene; prohibido en embarazo."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 61 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chirimoya",
+      "nombre_cientifico": "Annona cherimola",
+      "nombre_alternativo": "Ananas Muyu",
+      "familia": "Annonaceae",
+      "tipo": "Árbol frutal",
+      "region": "Sierra",
+      "altitud_minima": 1500,
+      "altitud_maxima": 2600,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Chirimoya",
+      "prefijo": "chirimoya",
+      "fase4": "Fructificación",
+      "descripcion": "Árbol frutal andino de valles interandinos; sus frutos son nutritivos y sus semillas tienen uso externo tradicional.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco-arenoso, profundo y bien drenado."
+        ],
+        "ambiente": [
+          "Valles templados andinos con sol pleno y protección contra heladas."
+        ],
+        "abono": [
+          "Compost orgánico dos veces al año."
+        ],
+        "extras": [
+          "Realizar poda de formación y polinización asistida en huertos pequeños."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Uso tópico tradicional contra piojos",
+          "Uso tradicional obstétrico (solo bajo acompañamiento especializado)"
+        ],
+        "partesUsadas": [
+          "Semillas secas de fruto maduro",
+          "Fruto (alimentario)"
+        ],
+        "formasPreparacion": [
+          "1/2 libra de semillas secas molidas y disueltas en 1/2 L de trago, aplicadas en el cuero cabelludo 15 min y lavadas normalmente: contra piojos.",
+          "Cocción breve de semillas (10 semillas en 1 taza por 10 min): uso tradicional para acelerar el parto (solo con acompañamiento especializado)."
+        ],
+        "indicacionesEstructuradas": [
+          "Pediculosis (uso externo en cabello)",
+          "Uso obstétrico tradicional supervisado"
+        ],
+        "contraindicaciones": [
+          "No exceder la dosis porque puede causar caída del cabello; no prolongar cocción.",
+          "Evitar contacto de semillas y extractos con los ojos (riesgo de lesiones corneales)."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 pp. 61–62 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chukri Yuyu",
+      "nombre_cientifico": "Kalanchoe pinnata",
+      "nombre_alternativo": "Chukri Yuyu",
+      "familia": "Crassulaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Sierra / Amazonía / Galápagos",
+      "altitud_minima": 0,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Chukri_yuyu",
+      "prefijo": "chukri_yuyu",
+      "fase4": "Floración",
+      "descripcion": "Suculenta medicinal de hojas carnosas ampliamente usada en heridas, golpes e infecciones urinarias posparto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo ligero, arenoso o franco con excelente drenaje."
+        ],
+        "ambiente": [
+          "Sol parcial o pleno; tolera sequía moderada."
+        ],
+        "abono": [
+          "Compost ligero cada 3 meses."
+        ],
+        "extras": [
+          "Controlar su propagación por hojas en zonas sensibles (especie invasora en Galápagos)."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Cicatrizante y antiinflamatoria tópica",
+          "Infección urinaria posparto (tradicional)"
+        ],
+        "partesUsadas": [
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "1 libra de hojas machacadas aplicadas directamente sobre heridas, fracturas o lisiaduras 2 veces/día pasando un día.",
+          "10 hojas cocinadas en 2 L de agua hasta reducir a 1 L (tomar 2–3 veces/día) con lavados de agua de manzanilla: infección urinaria posparto."
+        ],
+        "indicacionesEstructuradas": [
+          "Heridas, fracturas y lisiaduras (emplasto externo)",
+          "Infección de vías urinarias posparto"
+        ],
+        "contraindicaciones": [
+          "En heridas/fracturas: no exponerse al frío ni comer sal, ají, enlatados, trago o bebidas heladas.",
+          "En posparto: no comer ají, sal ni alcohol por 3 días; no usar dosis altas por vía oral."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 62 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Aguacate",
+      "nombre_cientifico": "Persea americana",
+      "nombre_alternativo": "Palta",
+      "familia": "Lauraceae",
+      "tipo": "Árbol frutal",
+      "region": "Costa / Sierra / Amazonía / Galápagos",
+      "altitud_minima": 10,
+      "altitud_maxima": 3200,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Aguacate",
+      "prefijo": "aguacate",
+      "fase4": "Fructificación",
+      "descripcion": "Árbol frutal nativo americano cuyas hojas calentadas se emplean externamente para neuralgias y cicatrización.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco-arenoso y con drenaje impecable (sensible a encharcamientos)."
+        ],
+        "ambiente": [
+          "Pleno sol en climas tropicales o valles templados."
+        ],
+        "abono": [
+          "Compost orgánico y mantillo cada 3–4 meses."
+        ],
+        "extras": [
+          "Proteger el tronco de humedad excesiva y podar ramas secas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Cicatrizante",
+          "Alivio externo de neuralgias"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Fruto (alimentario)"
+        ],
+        "formasPreparacion": [
+          "Hoja de aguacate calentada en un tiesto de barro y aplicada tibia sobre la parte adolorida: neuralgias."
+        ],
+        "indicacionesEstructuradas": [
+          "Neuralgias y dolores localizados (aplicación externa)",
+          "Apoyo cicatrizante tradicional"
+        ],
+        "contraindicaciones": [
+          "No ingerir alcohol durante el tratamiento.",
+          "Evitar ingestión de hojas o semilla sin indicación profesional."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 64; Anexo 5 p. 72 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Lumbricina",
+      "nombre_cientifico": "Spigelia anthelmia",
+      "nombre_alternativo": "Kuyka Kiwa",
+      "familia": "Loganiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Amazonía",
+      "altitud_minima": 50,
+      "altitud_maxima": 1335,
+      "ciclo_cultivo": "Anual (60-90 días)",
+      "carpeta": "Lumbricina",
+      "prefijo": "lumbricina",
+      "fase4": "Floración",
+      "descripcion": "Hierba tropical empleada tradicionalmente como desparasitante intestinal bajo dosificación estricta.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, húmedo y bien drenado."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo con semisombra o sol moderado."
+        ],
+        "abono": [
+          "Compost orgánico ligero al inicio del cultivo."
+        ],
+        "extras": [
+          "Mantener identificada con señalética clara por su potencia farmacológica."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Desparasitante intestinal tradicional (vermífuga)"
+        ],
+        "partesUsadas": [
+          "Planta entera aérea"
+        ],
+        "formasPreparacion": [
+          "Cocción tradicional de 12 plantas en 4 L de agua hasta reducir a 2 L (1 taza en la mañana y otra al acostarse por 2 días; niños una sola vez) bajo supervisión sanitaria."
+        ],
+        "indicacionesEstructuradas": [
+          "Desparasitante intestinal tradicional"
+        ],
+        "contraindicaciones": [
+          "PRECAUCIÓN: Produce sueño, mareo leve y vómito; repetir únicamente después de 3 meses o más.",
+          "No exceder la dosis (planta potencialmente tóxica en sobredosis); consultar al personal de salud."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 62 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Plátano",
+      "nombre_cientifico": "Musa x paradisiaca",
+      "nombre_alternativo": "Plátano",
+      "familia": "Musaceae",
+      "tipo": "Árbol frutal",
+      "region": "Costa / Sierra / Amazonía",
+      "altitud_minima": 5,
+      "altitud_maxima": 2200,
+      "ciclo_cultivo": "Perenne (240-360 días)",
+      "carpeta": "Platano",
+      "prefijo": "platano",
+      "fase4": "Floración",
+      "descripcion": "Musácea fundamental en la alimentación ecuatoriana; su fruto tierno rallado se emplea como primer auxilio tradicional y sus hojas para preparaciones Maytu.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, fértil, franco y rico en potasio y materia orgánica."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo o subtropical con abundante luz y resguardo de vientos."
+        ],
+        "abono": [
+          "Compost orgánico y restos vegetales descompuestos cada 2 meses."
+        ],
+        "extras": [
+          "Deshijar dejando 1–2 colinos por mata y retirar hojas secas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Primer auxilio tradicional en picaduras de serpiente",
+          "Hojas para envoltura alimentaria (Maytu)"
+        ],
+        "partesUsadas": [
+          "Fruto tierno",
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Fruto tierno rallado aplicado directamente como emplasto externo sobre picaduras (primer auxilio tradicional mientras se traslada a urgencias)."
+        ],
+        "indicacionesEstructuradas": [
+          "Primer auxilio tradicional externo en picaduras de serpiente"
+        ],
+        "contraindicaciones": [
+          "Ante mordedura de serpiente acudir DE INMEDIATO a urgencias médicas (el emplasto no sustituye el suero antiofídico).",
+          "No comer ají ni tomar trago durante la convalecencia."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 64; Anexo 7.1 p. 76 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Guineo",
+      "nombre_cientifico": "Musa x paradisiaca",
+      "nombre_alternativo": "Guineo",
+      "familia": "Musaceae",
+      "tipo": "Árbol frutal",
+      "region": "Costa / Sierra / Amazonía",
+      "altitud_minima": 5,
+      "altitud_maxima": 2200,
+      "ciclo_cultivo": "Perenne (240-360 días)",
+      "carpeta": "Guineo",
+      "prefijo": "guineo",
+      "fase4": "Floración",
+      "descripcion": "Ecotipo de musácea cuya fruta tierna y savia del tallo forman parte de la medicina tradicional ecuatoriana.",
+      "cuidados": {
+        "suelo": [
+          "Suelo fértil, húmedo, franco y bien drenado."
+        ],
+        "ambiente": [
+          "Clima cálido o subtropical húmedo con sol pleno."
+        ],
+        "abono": [
+          "Compost orgánico y ceniza de madera cada 2 meses."
+        ],
+        "extras": [
+          "Apuntalar racimos pesados y mantener deshierbe manual alrededor del pseudotallo."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Primer auxilio tradicional en mordedura de serpiente",
+          "Savia del tallo en medicina tradicional"
+        ],
+        "partesUsadas": [
+          "Fruto tierno",
+          "Savia del tallo"
+        ],
+        "formasPreparacion": [
+          "Fruto tierno rallado aplicado directamente como emplasto externo en la herida (primer auxilio tradicional)."
+        ],
+        "indicacionesEstructuradas": [
+          "Primer auxilio tradicional externo en mordedura de serpiente"
+        ],
+        "contraindicaciones": [
+          "Ante mordedura de serpiente acudir DE INMEDIATO a urgencias médicas.",
+          "No comer ají ni tomar alcohol; según tradición no acercarse a mujeres embarazadas."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 63; Anexo 7.2 p. 78 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Palo de serpiente",
+      "nombre_cientifico": "Cespedesia spathulata",
+      "nombre_alternativo": "Amarun Kaspi",
+      "familia": "Ochnaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Amazonía",
+      "altitud_minima": 60,
+      "altitud_maxima": 2000,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Palo_de_serpiente",
+      "prefijo": "palo_de_serpiente",
+      "fase4": "Floración",
+      "descripcion": "Especie nativa de bosques húmedos empleada en medicina amazónica para diarrea, tos, gripe y hemorragias menstruales.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, húmedo, ácido-neutro y rico en materia orgánica."
+        ],
+        "ambiente": [
+          "Clima cálido húmedo de estribaciones o Amazonía con semisombra."
+        ],
+        "abono": [
+          "Mantillo de bosque o compost orgánico cada 3 meses."
+        ],
+        "extras": [
+          "Proteger plántulas jóvenes del sol directo intenso."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Diarrea, tos y gripe",
+          "Hemorragias menstruales excesivas"
+        ],
+        "partesUsadas": [
+          "Planta con raíz"
+        ],
+        "formasPreparacion": [
+          "Cocción de 2 plantas con raíces lavadas por 1 hora (1 planta para niños; tomar 1 vaso diario en 2–3 tomas por 7–8 días): diarrea, tos y gripe.",
+          "Zumo extraído machacando planta lavada con raíz (1/2 vaso, 2–3 veces/día por 3 días): hemorragias menstruales excesivas."
+        ],
+        "indicacionesEstructuradas": [
+          "Diarrea, tos y gripe",
+          "Hemorragias menstruales excesivas"
+        ],
+        "contraindicaciones": [
+          "Si se excede la dosis puede producir vómito.",
+          "En diarrea/tos/gripe: no comer ají, sal ni trago. En hemorragias: evitar ají, sal, chancho y pescado por 1 mes; acudir al médico si el sangrado persiste."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 61 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Musgo",
+      "nombre_cientifico": "Selaginella sp.",
+      "nombre_alternativo": "Pimil",
+      "familia": "Selaginellaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Sierra / Amazonía",
+      "altitud_minima": 100,
+      "altitud_maxima": 3500,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Musgo",
+      "prefijo": "musgo",
+      "fase4": "Esporulación",
+      "descripcion": "Planta rastrera de ambientes húmedos y sombreados, conocida tradicionalmente como Pimil.",
+      "cuidados": {
+        "suelo": [
+          "Sustrato húmedo, rico en humus y bien aireado."
+        ],
+        "ambiente": [
+          "Sombra o semisombra fresca con humedad ambiental constante."
+        ],
+        "abono": [
+          "No requiere fertilización intensa; basta mantillo orgánico fino."
+        ],
+        "extras": [
+          "Regar suavemente por nebulización o al pie sin encharcar."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Astringente tradicional (diarrea con sangre)"
+        ],
+        "partesUsadas": [
+          "Planta entera limpia"
+        ],
+        "formasPreparacion": [
+          "Cocción tradicional de 3 libras de musgo limpio hasta reducir a 2 L de líquido (tomar 1/2 vaso 3 veces/día): uso tradicional en diarrea con sangre."
+        ],
+        "indicacionesEstructuradas": [
+          "Diarrea con sangre (uso tradicional de referencia)"
+        ],
+        "contraindicaciones": [
+          "Ante disentería o diarrea con sangre acudir DE INMEDIATO a valoración médica.",
+          "Según la tradición local: no comer ají, sal ni carne de chancho, y guardar reposo hasta curarse."
+        ],
+        "fuente": "MSP (2017), Anexo 2.1 p. 64 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Ajo",
+      "nombre_cientifico": "Allium sativum",
+      "nombre_alternativo": "Ajo",
+      "familia": "Amaryllidaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 800,
+      "altitud_maxima": 3200,
+      "ciclo_cultivo": "Anual (120-150 días)",
+      "carpeta": "Ajo",
+      "prefijo": "ajo",
+      "fase4": "Bulbificación",
+      "descripcion": "Bulbo aromático depurativo y protector del huerto; ayuda a repeler roedores y plagas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo suelto, franco-arenoso, bien drenado y sin encharcamientos."
+        ],
+        "ambiente": [
+          "Pleno sol y clima templado a frío seco."
+        ],
+        "abono": [
+          "Compost maduro bien descompuesto antes de plantar los dientes."
+        ],
+        "extras": [
+          "Suspender el riego 15 días antes de cosechar en cuarto menguante cuando las hojas se sequen."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Depurativa (limpia el sistema circulatorio)",
+          "Protectora del huerto (repele roedores y energías pesadas)"
+        ],
+        "partesUsadas": [
+          "Bulbo (dientes)"
+        ],
+        "formasPreparacion": [
+          "Dientes frescos machacados o en infusión tibia: apoyo depurativo circulatorio tradicional.",
+          "Macerado de ajo en agua para aspersión orgánica contra insectos en el huerto."
+        ],
+        "indicacionesEstructuradas": [
+          "Depuración del sistema circulatorio",
+          "Protección ecológica contra roedores y plagas"
+        ],
+        "contraindicaciones": [
+          "Moderar en personas con gastritis, reflujo o bajo tratamiento anticoagulante.",
+          "Suspender dosis altas antes de cirugías."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 pp. 72–73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Amaranto",
+      "nombre_cientifico": "Amaranthus caudatus",
+      "nombre_alternativo": "Sankurachi / Atako",
+      "familia": "Amaranthaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 1500,
+      "altitud_maxima": 3200,
+      "ciclo_cultivo": "Anual (120-160 días)",
+      "carpeta": "Amaranto",
+      "prefijo": "amaranto",
+      "fase4": "Floración",
+      "descripcion": "Planta ancestral andina ('planta del cielo') de penachos rojizos que protege el huerto y nutre la salud humana.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, fértil y bien drenado."
+        ],
+        "ambiente": [
+          "Pleno sol; tolera sequías moderadas tras el establecimiento."
+        ],
+        "abono": [
+          "Compost orgánico al momento de la siembra."
+        ],
+        "extras": [
+          "Cosechar panojas en cuarto menguante cuando los granos se desprendan fácilmente."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Nutritiva y protectora de la salud",
+          "Protectora del huerto"
+        ],
+        "partesUsadas": [
+          "Granos (semillas)",
+          "Hojas tiernas"
+        ],
+        "formasPreparacion": [
+          "Hojas tiernas cocidas o en infusión ligera: alimento fresco nutritivo y suave para el estómago.",
+          "Granos tostados o cocidos en coladas tradicionales."
+        ],
+        "indicacionesEstructuradas": [
+          "Alimento funcional andino que protege la salud humana",
+          "Planta fresca de uso nutricional y protector del huerto"
+        ],
+        "contraindicaciones": [
+          "Consumir hojas siempre cocidas en personas con tendencia a cálculos renales de oxalato."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 p. 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Cebolla",
+      "nombre_cientifico": "Allium cepa",
+      "nombre_alternativo": "Cebolla",
+      "familia": "Amaryllidaceae",
+      "tipo": "Hortaliza",
+      "region": "Sierra / Costa / Valles",
+      "altitud_minima": 0,
+      "altitud_maxima": 3200,
+      "ciclo_cultivo": "Anual (100-140 días)",
+      "carpeta": "Cebolla",
+      "prefijo": "cebolla",
+      "fase4": "Bulbificación",
+      "descripcion": "Hortaliza bulbosa depurativa y descongestionante; en el huerto repele roedores y absorbe energías pesadas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo suelto, franco, fértil y sin exceso de humedad."
+        ],
+        "ambiente": [
+          "Pleno sol y riego regular moderado."
+        ],
+        "abono": [
+          "Compost maduro rico en potasio y fósforo."
+        ],
+        "extras": [
+          "Cosechar bulbos en cuarto menguante cuando el cuello se doble."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Depurativa",
+          "Descongestionante",
+          "Protectora del huerto (repele roedores)"
+        ],
+        "partesUsadas": [
+          "Bulbo"
+        ],
+        "formasPreparacion": [
+          "Bulbo en cocimiento tibio con miel o agua caliente: alivio tradicional de congestión de vías respiratorias.",
+          "Bulbo crudo en alimentación diaria como depurativo circulatorio."
+        ],
+        "indicacionesEstructuradas": [
+          "Congestión de vías respiratorias",
+          "Depuración circulatoria y protección del huerto"
+        ],
+        "contraindicaciones": [
+          "Moderar consumo crudo en personas con gastritis o colon irritable."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 pp. 72–73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chihualcán",
+      "nombre_cientifico": "Vasconcellea pubescens",
+      "nombre_alternativo": "Chiliwakan",
+      "familia": "Caricaceae",
+      "tipo": "Árbol frutal",
+      "region": "Sierra",
+      "altitud_minima": 1800,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (180-360 días)",
+      "carpeta": "Chihualcan",
+      "prefijo": "chihualcan",
+      "fase4": "Fructificación",
+      "descripcion": "Frutal andino de altura (babaco/chamburo silvestre) que aporta nutrientes al suelo y atrae espíritus de la naturaleza.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, profundo, fértil y muy bien drenado."
+        ],
+        "ambiente": [
+          "Clima templado-frío andino protegido de vientos fuertes."
+        ],
+        "abono": [
+          "Compost orgánico cada 3 meses alrededor de la copa."
+        ],
+        "extras": [
+          "Sus hojas caídas enriquecen el suelo del huerto; evitar encharcamiento en la base."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Digestiva tradicional (fruto cocido)",
+          "Protectora del huerto (aporta nutrientes al suelo)"
+        ],
+        "partesUsadas": [
+          "Fruto"
+        ],
+        "formasPreparacion": [
+          "Fruto maduro cocido en almíbar ligero o colada: digestivo suave y nutritivo rico en papaína.",
+          "Látex del fruto verde: evitar contacto directo con mucosas."
+        ],
+        "indicacionesEstructuradas": [
+          "Apoyo digestivo suave mediante fruto cocido",
+          "Aporte ecológico de nutrientes al suelo"
+        ],
+        "contraindicaciones": [
+          "No consumir el fruto verde ni su látex lechoso crudo (puede irritar boca y garganta)."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chilca",
+      "nombre_cientifico": "Baccharis latifolia",
+      "nombre_alternativo": "Chillka",
+      "familia": "Asteraceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1800,
+      "altitud_maxima": 3600,
+      "ciclo_cultivo": "Perenne (120-180 días)",
+      "carpeta": "Chilca",
+      "prefijo": "chilca",
+      "fase4": "Floración",
+      "descripcion": "Arbusto andino de cercas vivas que protege el huerto, absorbe energías pesadas y se usa en baños y emplastos.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco o arenoso, adaptable incluso a laderas."
+        ],
+        "ambiente": [
+          "Pleno sol en quebradas y valles andinos."
+        ],
+        "abono": [
+          "Compost ligero anual; especie rústica."
+        ],
+        "extras": [
+          "Ideal para barreras vivas perimetrales; podar para mantener forma compacta."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Energética (limpias ancestrales)",
+          "Antiinflamatoria externa tradicional",
+          "Protectora de cercas vivas"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Ramas tiernas"
+        ],
+        "formasPreparacion": [
+          "Ramas frescas en limpias ancestrales y baños calientes externos: alivio tradicional de dolores articulares, golpes y mal aire.",
+          "Hojas tibias machacadas en emplasto externo sobre zonas inflamadas."
+        ],
+        "indicacionesEstructuradas": [
+          "Limpias energéticas y baños calientes tradicionales",
+          "Inflamaciones y golpes musculares (uso externo)"
+        ],
+        "contraindicaciones": [
+          "Uso preferentemente externo; evitar ingestión sin orientación de personal de salud."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 pp. 72–73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chimbalo",
+      "nombre_cientifico": "Solanum caripense",
+      "nombre_alternativo": "Tsimpalu",
+      "familia": "Solanaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1800,
+      "altitud_maxima": 3400,
+      "ciclo_cultivo": "Perenne (120-150 días)",
+      "carpeta": "Chimbalo",
+      "prefijo": "chimbalo",
+      "fase4": "Fructificación",
+      "descripcion": "Planta rastrera andina emparentada con el pepino dulce, tradicionalmente asociada a la protección de la niñez frente al espanto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco-humífero, suelto y bien drenado."
+        ],
+        "ambiente": [
+          "Clima templado-frío de Sierra con sol pleno o semisombra ligera."
+        ],
+        "abono": [
+          "Compost orgánico cada 2 meses."
+        ],
+        "extras": [
+          "Cosechar frutos únicamente cuando estén completamente maduros y dulces."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Protectora tradicional de la niñez contra el espanto",
+          "Fruto fresco refrescante"
+        ],
+        "partesUsadas": [
+          "Fruto maduro",
+          "Hojas (uso externo ritual)"
+        ],
+        "formasPreparacion": [
+          "Fruto maduro consumido fresco como alimento refrescante.",
+          "Ramas con hojas usadas externamente en limpias tradicionales."
+        ],
+        "indicacionesEstructuradas": [
+          "Protección cultural de la niñez frente al espanto"
+        ],
+        "contraindicaciones": [
+          "No consumir frutos verdes ni hojas por vía oral (solanácea)."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Chochos",
+      "nombre_cientifico": "Lupinus mutabilis",
+      "nombre_alternativo": "Tawri",
+      "familia": "Fabaceae",
+      "tipo": "Hortaliza",
+      "region": "Sierra",
+      "altitud_minima": 2000,
+      "altitud_maxima": 3600,
+      "ciclo_cultivo": "Anual (150-180 días)",
+      "carpeta": "Chochos",
+      "prefijo": "chochos",
+      "fase4": "Floración",
+      "descripcion": "Leguminosa andina fijadora de nitrógeno que repele depredadores, orugas y piojuelos de las coles en el huerto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco o franco-arenoso bien drenado; fija su propio nitrógeno."
+        ],
+        "ambiente": [
+          "Pleno sol en clima frío-templado andino."
+        ],
+        "abono": [
+          "Compost ligero al inicio; no requiere exceso de nitrógeno."
+        ],
+        "extras": [
+          "Sembrar en bordes junto a coles para repeler orugas; desamargar siempre los granos antes de consumir."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Protectora del huerto (repele orugas y piojuelos)",
+          "Nutritiva tradicional (grano desamargado)"
+        ],
+        "partesUsadas": [
+          "Granos (semillas desamargadas)",
+          "Planta en asociación"
+        ],
+        "formasPreparacion": [
+          "Granos cocidos y lavados en agua corriente durante varios días hasta eliminar alcaloides amargos (desamargado): alimento rico en proteínas.",
+          "Agua del lavado amargo (uso externo agrícola): repelente natural de plagas."
+        ],
+        "indicacionesEstructuradas": [
+          "Control ecológico de orugas y piojuelos en el huerto",
+          "Alimento proteico tradicional andino (solo desamargado)"
+        ],
+        "contraindicaciones": [
+          "NUNCA consumir granos crudos ni sin desamargar (contienen alcaloides tóxicos como la esparteína)."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Lavanda",
+      "nombre_cientifico": "Lavandula angustifolia",
+      "nombre_alternativo": "Lavanda",
+      "familia": "Lamiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 1200,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Lavanda",
+      "prefijo": "lavanda",
+      "fase4": "Floración",
+      "descripcion": "Arbusto aromático de espigas lilas que atrae abejas, ahuyenta pulgones y propicia la calma.",
+      "cuidados": {
+        "suelo": [
+          "Suelo arenoso o franco-pedregoso con excelente drenaje."
+        ],
+        "ambiente": [
+          "Pleno sol y clima templado seco; evitar exceso de riego."
+        ],
+        "abono": [
+          "Compost ligero anual; prefiere suelos pobres a moderados."
+        ],
+        "extras": [
+          "Podar las espigas florales al final de la floración y secar a la sombra."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Relajante aromática tradicional",
+          "Protectora del huerto (atrae abejas y ahuyenta pulgones)"
+        ],
+        "partesUsadas": [
+          "Flores (espigas)"
+        ],
+        "formasPreparacion": [
+          "Espigas florales en infusión suave (1 cucharadita por taza): favorece el descanso y calma tensión nerviosa.",
+          "Flores en baños aromáticos o saquitos secos."
+        ],
+        "indicacionesEstructuradas": [
+          "Relajamiento y descanso ocasional",
+          "Atracción de polinizadores y control de pulgones"
+        ],
+        "contraindicaciones": [
+          "No ingerir aceite esencial puro; evitar dosis altas en embarazo y niños pequeños."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Marco",
+      "nombre_cientifico": "Ambrosia arborescens",
+      "nombre_alternativo": "Marku / Altamisa",
+      "familia": "Asteraceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 1800,
+      "altitud_maxima": 3600,
+      "ciclo_cultivo": "Perenne (120-150 días)",
+      "carpeta": "Marco",
+      "prefijo": "marco",
+      "fase4": "Floración",
+      "descripcion": "Arbusto aromático andino protector del huerto y del hogar; absorbe energías pesadas y se usa en baños calientes.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco o franco-arenoso adaptable a laderas."
+        ],
+        "ambiente": [
+          "Pleno sol en clima frío-templado andino."
+        ],
+        "abono": [
+          "Compost orgánico ligero cada 4 meses."
+        ],
+        "extras": [
+          "Plantar en los linderos del huerto como barrera protectora."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Energética y limpias tradicionales",
+          "Baños calientes para dolores musculares",
+          "Protectora del huerto y la casa"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Ramas"
+        ],
+        "formasPreparacion": [
+          "Ramas en baños tibios o frotaciones externas: alivio tradicional de dolores reumáticos, enfriamientos y limpias de mal aire."
+        ],
+        "indicacionesEstructuradas": [
+          "Protección del huerto y la casa",
+          "Uso externo en baños y limpias tradicionales"
+        ],
+        "contraindicaciones": [
+          "Uso externo preferente; no ingerir sin supervisión profesional.",
+          "Precaución en personas alérgicas a Asteraceae."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 p. 73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Mora silvestre",
+      "nombre_cientifico": "Rubus glaucus",
+      "nombre_alternativo": "Mora silvestre",
+      "familia": "Rosaceae",
+      "tipo": "Árbol frutal",
+      "region": "Sierra",
+      "altitud_minima": 1600,
+      "altitud_maxima": 3200,
+      "ciclo_cultivo": "Perenne (180-240 días)",
+      "carpeta": "Mora_silvestre",
+      "prefijo": "mora_silvestre",
+      "fase4": "Fructificación",
+      "descripcion": "Arbusto espinoso andino considerado planta del cuerpo emotivo; se usa en rituales de sanación del espanto y como astringente.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, fértil y rico en materia orgánica con buen drenaje."
+        ],
+        "ambiente": [
+          "Clima templado-frío de Sierra con buena luminosidad."
+        ],
+        "abono": [
+          "Compost orgánico cada 3 meses."
+        ],
+        "extras": [
+          "Guiar las ramas en espaldera y usar guantes al podar por las espinas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Rituales de sanación del espanto",
+          "Astringente suave (hojas)",
+          "Fruto nutritivo"
+        ],
+        "partesUsadas": [
+          "Hojas",
+          "Frutos",
+          "Ramas"
+        ],
+        "formasPreparacion": [
+          "Hojas en cocimiento suave para gargarismos o lavado: efecto astringente leve.",
+          "Ramas empleadas en rituales tradicionales de sanación del espanto."
+        ],
+        "indicacionesEstructuradas": [
+          "Sanación del espanto en medicina ancestral",
+          "Consumo fresco de frutos ricos en antioxidantes"
+        ],
+        "contraindicaciones": [
+          "Consumir moderadamente; manipular ramas con cuidado por sus espinas."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Penco",
+      "nombre_cientifico": "Agave americana",
+      "nombre_alternativo": "Tsawar",
+      "familia": "Asparagaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 1200,
+      "altitud_maxima": 3200,
+      "ciclo_cultivo": "Perenne (240-360 días)",
+      "carpeta": "Penco",
+      "prefijo": "penco",
+      "fase4": "Maduración foliar",
+      "descripcion": "Planta suculenta andina de roseta vigorosa que protege el huerto y la casa de energías pesadas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo arenoso, pedregoso o franco-seco con drenaje rápido."
+        ],
+        "ambiente": [
+          "Pleno sol en laderas y valles secos; muy resistente a sequía."
+        ],
+        "abono": [
+          "No requiere abono frecuente; compost ligero al plantar."
+        ],
+        "extras": [
+          "Plantar en linderos; tener cuidado con las espinas terminales."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Protectora del huerto y la casa",
+          "Uso externo tradicional (savia cocida/emplastos)"
+        ],
+        "partesUsadas": [
+          "Savia (chawar mishki)",
+          "Hojas externas"
+        ],
+        "formasPreparacion": [
+          "Savia fresca fermentada o cocida (mishki): bebida tradicional nutritiva de la Sierra.",
+          "Pulpa de hoja tibia aplicada externamente en golpes leves."
+        ],
+        "indicacionesEstructuradas": [
+          "Protección del huerto y la casa frente a energías pesadas",
+          "Uso tradicional andino de savia y emplastos"
+        ],
+        "contraindicaciones": [
+          "La savia cruda de las hojas puede causar dermatitis por contacto (contiene cristales de oxalato y saponinas); manipular con guantes."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Quínoa",
+      "nombre_cientifico": "Chenopodium quinoa",
+      "nombre_alternativo": "Kinuwa",
+      "familia": "Amaranthaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra",
+      "altitud_minima": 2200,
+      "altitud_maxima": 3800,
+      "ciclo_cultivo": "Anual (140-180 días)",
+      "carpeta": "Quinoa",
+      "prefijo": "quinoa",
+      "fase4": "Floración",
+      "descripcion": "Grano sagrado andino ('alimento de hawa pacha') que alimenta el suelo y protege el huerto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, bien drenado y con buen contenido mineral."
+        ],
+        "ambiente": [
+          "Pleno sol en clima frío-templado andino."
+        ],
+        "abono": [
+          "Compost maduro antes de la siembra."
+        ],
+        "extras": [
+          "Cosechar panojas secas en cuarto menguante y lavar bien el grano antes de cocinar."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Alimento protector de la salud",
+          "Alimenta el suelo y protege el huerto"
+        ],
+        "partesUsadas": [
+          "Granos (semillas)",
+          "Hojas tiernas"
+        ],
+        "formasPreparacion": [
+          "Granos bien lavados (para retirar saponinas) y cocidos: alimento de alto valor proteico y mineral.",
+          "Hojas tiernas cocidas en sopas tradicionales."
+        ],
+        "indicacionesEstructuradas": [
+          "Nutrición integral en la medicina y alimentación andina"
+        ],
+        "contraindicaciones": [
+          "Lavar siempre los granos antes de cocinarlos para eliminar las saponinas de la cáscara."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 p. 74 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Salvia",
+      "nombre_cientifico": "Salvia officinalis",
+      "nombre_alternativo": "Salvia",
+      "familia": "Lamiaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 1200,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (90-120 días)",
+      "carpeta": "Salvia",
+      "prefijo": "salvia",
+      "fase4": "Floración",
+      "descripcion": "Arbusto aromático astringente de hojas aterciopeladas que repele moscas y pulgones en el huerto.",
+      "cuidados": {
+        "suelo": [
+          "Suelo ligero, franco-arenoso y con excelente drenaje."
+        ],
+        "ambiente": [
+          "Pleno sol y clima templado seco."
+        ],
+        "abono": [
+          "Compost orgánico ligero una vez al trimestre."
+        ],
+        "extras": [
+          "Podar después de la floración para estimular brotes nuevos."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Astringente",
+          "Protectora del huerto (repele moscas y pulgones)"
+        ],
+        "partesUsadas": [
+          "Hojas"
+        ],
+        "formasPreparacion": [
+          "Hojas en infusión (1 cucharadita por taza, reposar 5–8 min): acción astringente para gargarismos de garganta y control de sudoración o diarreas leves."
+        ],
+        "indicacionesEstructuradas": [
+          "Control de secreciones abundantes (efecto astringente)",
+          "Repelente natural de moscas y pulgones"
+        ],
+        "contraindicaciones": [
+          "Evitar en embarazo, lactancia (puede reducir leche materna) y epilepsia.",
+          "No exceder dosis ni usar por periodos prolongados."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 p. 72 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "San Pedro",
+      "nombre_cientifico": "Echinopsis pachanoi",
+      "nombre_alternativo": "Wachuma",
+      "familia": "Cactaceae",
+      "tipo": "Planta medicinal",
+      "region": "Sierra / Valles",
+      "altitud_minima": 1200,
+      "altitud_maxima": 3000,
+      "ciclo_cultivo": "Perenne (240-360 días)",
+      "carpeta": "San_pedro",
+      "prefijo": "san_pedro",
+      "fase4": "Floración",
+      "descripcion": "Cactus columnar andino reconocido tradicionalmente como guardián de los huertos y la casa.",
+      "cuidados": {
+        "suelo": [
+          "Suelo muy bien drenado, arenoso-pedregoso."
+        ],
+        "ambiente": [
+          "Pleno sol en valles interandinos secos o templados."
+        ],
+        "abono": [
+          "Compost muy ligero en primavera; evitar exceso de agua."
+        ],
+        "extras": [
+          "Regar escasamente y proteger de heladas severas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Guardián de los huertos (protege huerto, casa y absorbe energías pesadas)"
+        ],
+        "partesUsadas": [
+          "Planta viva en el huerto (uso ritual ancestral)"
+        ],
+        "formasPreparacion": [
+          "Presencia viva en el huerto como guardián tradicional. No se recomienda preparación casera."
+        ],
+        "indicacionesEstructuradas": [
+          "Guardián protector del huerto y la casa en la cosmovisión andina"
+        ],
+        "contraindicaciones": [
+          "ADVERTENCIA ESTRICTA: Contiene alcaloides psicoactivos (mescalina). NO INGERIR ni preparar extractos caseros.",
+          "Uso ritual reservado exclusivamente a contextos ceremoniales ancestrales por especialistas."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Tabaco",
+      "nombre_cientifico": "Nicotiana tabacum",
+      "nombre_alternativo": "Shayri",
+      "familia": "Solanaceae",
+      "tipo": "Planta medicinal",
+      "region": "Costa / Sierra / Amazonía",
+      "altitud_minima": 0,
+      "altitud_maxima": 2600,
+      "ciclo_cultivo": "Anual (90-120 días)",
+      "carpeta": "Tabaco",
+      "prefijo": "tabaco",
+      "fase4": "Floración",
+      "descripcion": "Planta tradicionalmente reconocida como protectora del huerto, empleada en limpias ancestrales y control ecológico de plagas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo franco, fértil y bien drenado."
+        ],
+        "ambiente": [
+          "Pleno sol en clima cálido o templado."
+        ],
+        "abono": [
+          "Compost orgánico al trasplante."
+        ],
+        "extras": [
+          "Mantener alejada de hortalizas solanáceas sensibles a virus y lavar manos tras manipular hojas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Caliente",
+        "usos": [
+          "Energética (limpias ancestrales)",
+          "Jefe protector del huerto",
+          "Uso tradicional externo (no cigarrillo)"
+        ],
+        "partesUsadas": [
+          "Hojas (uso externo ritual / agrícola)"
+        ],
+        "formasPreparacion": [
+          "Hojas secas en sahumerio o soplado ritual por especialista ancestral para limpias energéticas.",
+          "Macerado acuoso de hojas para control orgánico de plagas en el huerto."
+        ],
+        "indicacionesEstructuradas": [
+          "Protección energética del huerto y limpias ancestrales"
+        ],
+        "contraindicaciones": [
+          "ADVERTENCIA: Contiene nicotina altamente tóxica. NO ingerir infusiones de tabaco ni fumarlo como cigarrillo.",
+          "Evitar contacto prolongado de hojas húmedas en piel de niños o embarazadas."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 pp. 72–73 · Complemento informativo: Inteligencia artificial"
+      }
+    },
+    {
+      "nombre_comun": "Taxo",
+      "nombre_cientifico": "Passiflora tripartita",
+      "nombre_alternativo": "Tawzu",
+      "familia": "Passifloraceae",
+      "tipo": "Árbol frutal",
+      "region": "Sierra",
+      "altitud_minima": 2000,
+      "altitud_maxima": 3400,
+      "ciclo_cultivo": "Perenne (180-240 días)",
+      "carpeta": "Taxo",
+      "prefijo": "taxo",
+      "fase4": "Floración",
+      "descripcion": "Enredadera andina de flores rosadas colgantes que protegen el huerto e inspiran la espiritualidad en niños y niñas.",
+      "cuidados": {
+        "suelo": [
+          "Suelo profundo, franco, rico en humus y bien drenado."
+        ],
+        "ambiente": [
+          "Clima frío-templado andino con sol suave o semisombra."
+        ],
+        "abono": [
+          "Compost orgánico cada 3 meses."
+        ],
+        "extras": [
+          "Colocar pérgola o espaldera resistente y podar guías secas."
+        ]
+      },
+      "uso_medicinal": {
+        "cualidadAndina": "Fresca",
+        "usos": [
+          "Protectora del huerto y espiritualidad infantil",
+          "Relajante suave (flores/hojas)",
+          "Fruto fresco nutritivo"
+        ],
+        "partesUsadas": [
+          "Flores",
+          "Fruto"
+        ],
+        "formasPreparacion": [
+          "Flores en infusión suave: bebida fresca tradicional calmante.",
+          "Pulpa del fruto maduro en jugo fresco rico en antioxidantes y vitamina C."
+        ],
+        "indicacionesEstructuradas": [
+          "Protección del huerto e inspiración espiritual en la niñez",
+          "Efecto calmante suave y aporte nutricional del fruto"
+        ],
+        "contraindicaciones": [
+          "Consumir infusión de flores/hojas con moderación; evitar combinar con sedantes."
+        ],
+        "fuente": "MSP (2017), Anexo 3 p. 66; Anexo 5 p. 74 · Complemento informativo: Inteligencia artificial"
+      }
+    }
+  ]
+}

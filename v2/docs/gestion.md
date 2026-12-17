@@ -6,11 +6,11 @@
 
 Este documento organiza el trabajo de V2 y las evidencias necesarias para revisarlo. El plan actualizado fija ejecución del 7 al 16 de diciembre de 2026; el 17 se reserva para verificar enlaces y entregar. La implementación de cada funcionalidad y la aprobación de sus resultados se registrarán en su Issue y PR.
 
-**Estado al 12 de diciembre:** la configuración de gestión y CI está integrada, el tablero general es público y las HU/HUC y la preparación QA ya fueron publicadas por el equipo. El [seguimiento actual](seguimiento-diciembre.md#revision-del-gestor-del-12-de-diciembre) identifica PR, dependencias de Mateo y decisiones pendientes. Las comprobaciones del arranque que aparecen abajo son históricas; no sustituyen las pruebas de la versión actual.
+**Estado al 12 de diciembre:** la configuración de gestión y CI está integrada, el tablero general es público y las HU/HUC y la preparación QA ya fueron publicadas por el equipo. Las comprobaciones del arranque que aparecen abajo son históricas; no sustituyen las pruebas de la versión actual.
 
 ## Roles y responsabilidades
 
-La revisión del 15 de diciembre detectó una dependencia administrativa de SonarCloud que no estaba cubierta por la configuración de GitHub. Óscar coordina la vinculación y acceso como propietario; Mateo integra y ejecuta el análisis. El [seguimiento actual](seguimiento-diciembre.md#revision-del-15-de-diciembre-sonarcloud-y-cierre) registra el bloqueo y los pendientes de cierre. Un `Quality gate` correcto en GitHub Actions no acredita un análisis de SonarCloud.
+La revisión del 15 de diciembre detectó una dependencia administrativa de SonarCloud que no estaba cubierta por la configuración de GitHub. Óscar coordina la vinculación y acceso como propietario; Mateo integra y ejecuta el análisis. Un `Quality gate` correcto en GitHub Actions no acredita un análisis de SonarCloud.
 
 | Integrante | Cuenta GitHub | Rol | Trabajo principal |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Los cuatro hitos tienen las fechas del plan actualizado. Se añadieron las etiqu
 | [#36 Gestión y flujo de revisión](https://github.com/Quality-Developers-Group/Huertos.ec/issues/36) | Óscar |
 | [#37 ISO, HU/HUC y datos MSP](https://github.com/Quality-Developers-Group/Huertos.ec/issues/37) | Emilio |
 | [#38 Diseño, arquitectura y MER](https://github.com/Quality-Developers-Group/Huertos.ec/issues/38) | Karen |
-| [#39 Preparación del Track A](https://github.com/Quality-Developers-Group/Huertos.ec/issues/39) · [Alcance y dependencias](seguimiento-diciembre.md#alcance-y-dependencias-del-track-a) | Velky |
+| [#39 Preparación del Track A](https://github.com/Quality-Developers-Group/Huertos.ec/issues/39) | Velky |
 | [#40 CI y preparación del Track B](https://github.com/Quality-Developers-Group/Huertos.ec/issues/40) | Mateo |
 | [#41 Plan de pruebas V2](https://github.com/Quality-Developers-Group/Huertos.ec/issues/41) | Jorge |
 | [#42 Defectos de ESLint de la línea base](https://github.com/Quality-Developers-Group/Huertos.ec/issues/42) | Velky |
@@ -177,7 +177,7 @@ El PDF final, el enlace al video y las mediciones de V2 quedan pendientes de las
 
 ## Revisión del plan del 8 de diciembre
 
-El [seguimiento de las 40 actividades](seguimiento-diciembre.md) registra responsables, hitos y dependencias de la sección 5 del PDF. Emilio publica las HU/HUC y enlaza cada historia con estas actividades; las tareas de planificación no sustituyen sus criterios de aceptación.
+Emilio publica las HU/HUC y enlaza cada historia con las 40 actividades de la sección 5 del PDF; las tareas de planificación no sustituyen sus criterios de aceptación.
 
 El Foro IA pasa a Backlog V3. HU-014/015 requieren PR abierto el 10 de diciembre a las 18:00; de lo contrario Óscar y Emilio las pasan a V3 antes del congelamiento documental. HU-013 e Insular solo se incorporan si hay holgura el viernes 11. Máximo dos tareas en progreso por persona. Las métricas y porcentajes del PDF son objetivos, no resultados medidos.
 
