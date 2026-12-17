@@ -6,6 +6,7 @@ import Button from '../components/Button/Button'
 import FichaHuerto from '../components/FichaHuerto/FichaHuerto'
 import { SaberesMinisterio } from '../components/SaberesAncestrales/SaberesAncestrales'
 import { clearSession, goToLogin } from '../authSession'
+import ErrorRuta from './ErrorRuta'
 import styles from './css/Ministerio.module.css'
 
 const fecha = (valor) => new Date(valor).toLocaleDateString('es-EC', { dateStyle: 'medium' })
@@ -13,6 +14,7 @@ const fecha = (valor) => new Date(valor).toLocaleDateString('es-EC', { dateStyle
 // HU-011: panel de solo lectura. El servidor es quien decide el acceso; aquí solo se redirige.
 function Ministerio() {
   const navigate = useNavigate()
+  const [prohibido, setProhibido] = useState(false)
   const [gremios, setGremios] = useState(null)
   const [seleccionado, setSeleccionado] = useState(null)
   const [detalle, setDetalle] = useState(null)
@@ -24,7 +26,7 @@ function Ministerio() {
     async function cargar() {
       const res = await fetch(ruta, { credentials: 'include', signal: control.signal })
       if (res.status === 401) return goToLogin()
-      if (res.status === 403) return navigate('/juego', { replace: true })
+      if (res.status === 403) return setProhibido(true)
       const datos = await res.json()
       if (!res.ok) return setError(datos.error || 'No se pudo cargar la información.')
       setError('')
@@ -33,7 +35,7 @@ function Ministerio() {
     }
     cargar().catch((fallo) => { if (fallo.name !== 'AbortError') setError('No se pudo conectar con el servidor.') })
     return () => control.abort()
-  }, [seleccionado, navigate])
+  }, [seleccionado])
 
   function volver() {
     setSeleccionado(null)
@@ -46,6 +48,9 @@ function Ministerio() {
     clearSession()
     navigate('/', { replace: true })
   }
+
+  if (prohibido) return <ErrorRuta prohibido />
+  if (!gremios && !error) return <main className="pagina"><p role="status">Comprobando acceso…</p></main>
 
   const gremio = detalle && String(detalle.id) === String(seleccionado) ? detalle : null
 
