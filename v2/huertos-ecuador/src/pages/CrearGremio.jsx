@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import Header from '../components/Header/Header'
 import Tarjeta from '../components/Tarjeta/Tarjeta'
 import Button from '../components/Button/Button'
 import ModalMapa from '../components/ModalMapa/ModalMapa'
 import MapaMiniatura from '../components/MapaMiniatura/MapaMiniatura'
+import ErrorRuta from './ErrorRuta'
 import styles from './css/CrearGremio.module.css'
 
-function CrearGremio() {
+function CrearGremioContenido() {
   const navigate = useNavigate()
   const [configuracion, setConfiguracion] = useState({ suelos: [], riegos: [] })
   const inputFoto = useRef(null)
@@ -273,6 +274,15 @@ function CrearGremio() {
       )}
     </div>
   )
+}
+
+function CrearGremio() {
+  const [usuario] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('usuario_actual')) } catch { return null }
+  })
+  if (!usuario) return <Navigate to="/" replace />
+  if (usuario.rol === 'ministerio') return <ErrorRuta prohibido />
+  return <CrearGremioContenido />
 }
 
 export default CrearGremio

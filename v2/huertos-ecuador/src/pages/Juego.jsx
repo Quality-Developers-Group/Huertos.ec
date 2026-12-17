@@ -22,6 +22,7 @@ import ModalInfoCultivo from '../components/ModalInfoCultivo/ModalInfoCultivo'
 import ModalCosechaHerramienta from '../components/ModalCosechaHerramienta/ModalCosechaHerramienta'
 import PanelActividades from '../components/PanelActividades/PanelActividades'
 import PanelAjustes from '../components/PanelAjustes/PanelAjustes'
+import ErrorRuta from './ErrorRuta'
 import styles from './css/Juego.module.css'
 
 // accion: 'ruta' navega, 'modal' abre un modal, 'panel' abre el panel lateral, 'pendiente' aún sin definir.
@@ -37,12 +38,9 @@ const BOTONES = [
 const MEDALLAS = { Novato: 'novato', Aprendiz: 'aprendiz', Oficial: 'oficial', Maestro: 'maestro' }
 const ICONO_ALTITUD = 'https://aceafqbfposisfmjxgkj.supabase.co/storage/v1/object/public/huertos-assets/iconos/altitud.png'
 
-function Juego() {
+function JuegoContenido({ usuarioActual }) {
   const navigate = useNavigate()
-  const [usuarioActual] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('usuario_actual')) } catch { return null }
-  })
-  const { huerto, cargando, error: errorHuerto, recargar } = useHuerto()
+  const { huerto, cargando, error: errorHuerto, prohibido, recargar } = useHuerto()
   const { perfil, guardarDescripcion, recargar: recargarPerfil } = usePerfil(usuarioActual?.id)
   const clima = useClima(huerto?.ubicacion)
   const luna = useFaseLunar()
@@ -223,7 +221,7 @@ function Juego() {
     if(cursorHerramienta.current)cursorHerramienta.current.style.display='none'
   }
 
-  if (!usuarioActual) return <Navigate to="/" replace />
+  if (prohibido) return <ErrorRuta prohibido />
   if (errorHuerto) return <p role="alert">No pudimos cargar tu huerto. Inténtalo nuevamente. <button onClick={recargar}>Reintentar</button></p>
 
   if (cargando || !huerto) {
@@ -350,7 +348,7 @@ function Juego() {
         </div>
         <div className={styles.herramientas}>
           {herramientas.map((b) => (
-            <BotonLateral key={b.clave} boton={b} onSeleccionar={seleccionar} tooltipArriba activo={b.activo} />
+            <BotonLateral key={b.clave} boton={b} onSeleccionar={seleccionar} tooltipArribaIzquierda activo={b.activo} />
           ))}
         </div>
       </nav>
@@ -415,6 +413,22 @@ function Juego() {
       <PanelAjustes abierto={ajustesAbierto} onCerrar={() => setAjustesAbierto(false)} />
     </main>
   )
+}
+
+function Juego() {
+  const [sesion] = useState(() => {
+    try {
+      const usuario = JSON.parse(localStorage.getItem('usuario_actual'))
+      const huertoId = localStorage.getItem('huerto_activo_id')
+      return { usuario, huertoId }
+    } catch {
+      return { usuario: null, huertoId: null }
+    }
+  })
+  if (!sesion.usuario) return <Navigate to="/" replace />
+  if (sesion.usuario.rol === 'ministerio') return <ErrorRuta prohibido />
+  if (!sesion.huertoId) return <Navigate to="/seleccion-gremio" replace />
+  return <JuegoContenido usuarioActual={sesion.usuario} />
 }
 
 export default Juego
