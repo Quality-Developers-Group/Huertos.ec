@@ -1,10 +1,28 @@
 # Huertos.ec V2 · Guía del equipo
 
-Juego web de huertos comunitarios del Ecuador. La interfaz usa React y Vite. La API usa Node.js y Express. Los datos viven en PostgreSQL y las imágenes en Supabase Storage.
+Huertos.ec es un juego web de huertos comunitarios del Ecuador. Esta guía explica cómo instalarlo, preparar la base de datos y publicar una versión.
 
 ¿Vas a evaluar la aplicación? Abre la [guía para testers](README_TESTERS.md). Incluye el recorrido con una cuenta de prueba y la instalación con un usuario de Supabase de solo lectura.
 
-[Instalación local](#instalación-local) · [Migraciones](#migraciones) · [Pruebas](#pruebas) · [Preparar una evaluación](#preparar-una-evaluación) · [Despliegue](#despliegue) · [Actualizar una versión](#actualizar-una-versión)
+[Tecnologías](#tecnologías) · [Instalación local](#instalación-local) · [Migraciones](#migraciones) · [Pruebas](#pruebas) · [Preparar una evaluación](#preparar-una-evaluación) · [Despliegue](#despliegue) · [Actualizar una versión](#actualizar-una-versión)
+
+## Tecnologías
+
+Al abrir el catálogo, el navegador solicita `/api/plantas`. La API recibe la petición, consulta las plantas y sus tipos en PostgreSQL y devuelve una lista en formato JSON. React usa esa lista para mostrar las fichas. La conexión a la base queda en el servidor.
+
+| Tecnología | Para qué se usa en V2 |
+|---|---|
+| React 19 y React Router 7 | React dibuja las pantallas y actualiza los cultivos y las fichas. React Router elige la pantalla según la URL, por ejemplo `/mapa`. |
+| Vite 8 y pnpm 10 | pnpm instala las versiones fijadas en cada `pnpm-lock.yaml`. Vite sirve la web en desarrollo y genera la carpeta `dist` para publicarla. |
+| Node.js 24 y Express 4 | Node.js ejecuta el servidor JavaScript. Express organiza las rutas de la API, valida el acceso y devuelve las respuestas. |
+| PostgreSQL y Supabase | PostgreSQL guarda usuarios, gremios, cultivos y sesiones. Supabase aloja la base y ofrece el Session pooler para gestionar conexiones. El servidor consulta la base con el cliente `pg`. |
+| Supabase Storage | Guarda imágenes e iconos del juego en el depósito `huertos-assets`. Los archivos públicos se cargan por URL. |
+| Leaflet, React Leaflet y OpenStreetMap | OpenStreetMap aporta el mapa base. Leaflet permite moverlo y acercarlo. React Leaflet integra los pines con los datos de los gremios. |
+| Open-Meteo y Astronomy Engine | Open-Meteo proporciona datos meteorológicos y de altitud. Astronomy Engine calcula las fases lunares que usa el juego para programar tareas. |
+| Netlify y Render | Netlify publica la web y reenvía las peticiones de la API a Render, donde se ejecuta el servidor. |
+| GitHub Actions, ESLint y SonarJS | GitHub Actions ejecuta las pruebas y compilaciones. ESLint revisa el código y el complemento SonarJS añade reglas de calidad al backend. |
+
+Consulta las dependencias de la [interfaz](huertos-ecuador/package.json) y la [API](backend/package.json). Para instalar V2 basta con las herramientas de [Requisitos](#requisitos).
 
 | Para trabajar en… | Abre la web en… | Quién recibe las solicitudes `/api` |
 |---|---|---|
@@ -147,7 +165,7 @@ En las filas 002–003, 004, 005, 006 y MSP, ejecuta primero el comando **sin** 
 | 006 | `node scripts/migrate-medicinal-catalog.js` | Catálogo activo, ciclos y cosechas. |
 | 007 | Aplica `007_uso_medicinal` o la carga privada descrita debajo. | Campos de uso medicinal y fichas de consulta. |
 | 008 | Aplica `008_rango_jugador`. | Rango calculado por puntos. |
-| 009–012, 017 y 018 | `node scripts/migrate-msp.js` | Perfil (009), ficha y auditoría (010), evidencias (011), sesiones (012), altitud de la ficha (017) y rol de auditoría (018). No repitas los archivos del grupo por separado. |
+| 009–012 y 017–019 | `node scripts/migrate-msp.js` | Perfil (009), ficha y auditoría (010), evidencias (011), sesiones (012), altitud de la ficha (017), rol de auditoría (018) y registro de acciones críticas (019). No repitas los archivos del grupo por separado. |
 | 013 | Con la API que ya guarda el rol `Miembro` al unirse, aplica `013_roles_gremio`. | Un fundador por gremio con miembros. Si el script detecta ambigüedad, confirma el fundador antes de corregir los registros y reintentar. |
 | 014 | Aplica `014_saberes_ancestrales`. | Diez prácticas y su avance. |
 | 015 | Aplica `015_ficha_medicinal_menta`. | Completa la ficha de Menta si falta la fuente. |
@@ -170,6 +188,7 @@ SELECT rango, last_seen FROM huertos.usuario_general LIMIT 0;
 SELECT descripcion, anuncios, altitud_msnm FROM huertos.gremio LIMIT 0;
 SELECT altitud_msnm FROM huertos.revision_huerto LIMIT 0;
 SELECT rol, cargo FROM huertos.auditoria_ministerio LIMIT 0;
+SELECT accion, entidad, registrado_en FROM huertos.auditoria_acciones LIMIT 0;
 SELECT catalogo_activo, catalogo_referencia, uso_medicinal FROM huertos.planta LIMIT 0;
 ```
 
@@ -255,13 +274,13 @@ Introduce la contraseña de base de datos de `postgres` cuando la pida. Dentro d
 
 #### Permisos de la API
 
-Para la primera configuración, revisa y ejecuta [permisos_huertos_backend.sql](despliegue/permisos_huertos_backend.sql) completo en **SQL Editor** como propietario de las tablas. Es un paso administrativo independiente de las migraciones. El archivo no contiene contraseñas ni cambia los datos del juego.
+En la primera configuración y al actualizar desde la migración 018, completa primero las [migraciones](#migraciones) hasta la 019. Luego revisa y ejecuta [permisos_huertos_backend.sql](despliegue/permisos_huertos_backend.sql) completo en **SQL Editor** como propietario de las tablas. Este paso permite a la API registrar acciones críticas en `auditoria_acciones`. Si falta el permiso de inserción, también falla la operación que genera el registro, por ejemplo, crear un gremio.
 
 El script exige que las tablas necesarias tengan activa la seguridad por fila (RLS). Concede las operaciones indicadas a `huertos_backend` sobre todas las filas de esas tablas. La API comprueba qué puede hacer cada jugador. El único permiso de borrado que concede es para sesiones. **Nunca entregues esta cuenta a testers.**
 
 | Tablas configuradas | Lectura | Inserción | Actualización | Solo bloqueo | Borrado de sesiones |
 |---|---|---|---|---|---|
-| 32 | 31 | 20 | 13 | 4 | 1 |
+| 33 | 31 | 21 | 13 | 4 | 1 |
 
 Estos son los conteos de políticas esperados para esta versión. Si el script se detiene, revisa la tabla, la política o el rol indicados. Mantén RLS activo. El script no retira permisos previos de una cuenta reutilizada.
 
@@ -359,7 +378,7 @@ En **Render → Logs** selecciona el intervalo de la prueba y busca `[PostgreSQL
 
 ### Actualizar una versión
 
-1. Registra el commit y los despliegues actuales. Revisa si hay migraciones pendientes y haz las [pruebas](#pruebas). Mantén una copia de la versión anterior.
+1. Registra el commit y los despliegues actuales. Revisa si hay migraciones pendientes y haz las [pruebas](#pruebas). Si incorporas la 019, coordina una ventana de mantenimiento para aplicar la migración y los [permisos de la API](#permisos-de-la-api) antes de reabrir el acceso. Mantén una copia de la versión anterior.
 2. Comprueba qué commit publicó Render desde `main`. Si el despliegue automático está desactivado, usa **Manual Deploy → Deploy latest commit**. Verifica las dos rutas de la API.
 3. [Compila la web y copia las reglas](#3-publicar-la-web-en-netlify) con esa misma revisión. En el **proyecto existente** de Netlify, abre **Deploys** y arrastra el nuevo `dist` a la zona de [despliegue manual](https://docs.netlify.com/manage/projects/add-new-project/). Actualizar GitHub por sí solo no cambia esta web.
 4. [Verifica el despliegue](#4-verificar-el-despliegue) y registra el resultado. Si algo falla, recupera las versiones compatibles de la web y la API. Revertir el código no revierte los datos. Coordina cualquier restauración con quien administra Supabase.

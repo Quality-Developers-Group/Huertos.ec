@@ -1,6 +1,6 @@
 -- Huertos.ec V2 | Acceso de la API de Render a PostgreSQL.
 -- Ejecutar el archivo completo en el SQL Editor como propietario de las tablas.
--- Requiere el rol de conexión huertos_backend ya creado. No incluye contraseñas.
+-- Requiere el rol de conexión huertos_backend y las migraciones hasta la 019.
 -- No ejecutar con la cuenta de evaluadores. No modifica datos del juego.
 -- Las operaciones autorizadas abarcan todas las filas. La API autoriza a cada jugador.
 BEGIN;
@@ -71,6 +71,7 @@ BEGIN
     ('tareas_huerto', 'id_huerto,codigo_actividad,clave_generacion,modalidad,id_planta,fecha_siembra,id_ciclo,id_lote,programada_para,responsable_id,id_zona',
       'confirmaciones,id_zona,completada_en,completada_por', NULL),
     ('zonas_huerto', 'id_huerto,nombre,zona_mapa,parcela_mapa', 'nombre,zona_mapa,parcela_mapa', NULL),
+    ('auditoria_acciones', 'id_usuario,accion,entidad,id_entidad,detalle', NULL, NULL),
     ('auditoria_ministerio', 'id_usuario,accion,id_gremio,id_huerto,detalle', NULL, NULL),
     ('evidencia_huerto', 'id_huerto,subida_por,id_tarea,ruta_archivo,tipo_mime,tamano_bytes,descripcion',
       'estado,revisada_por,revisada_en,comentario_revision', NULL),
@@ -89,7 +90,7 @@ BEGIN
 
     FOREACH operacion IN ARRAY ARRAY['SELECT','INSERT','UPDATE','DELETE'] LOOP
       permiso := CASE operacion
-        WHEN 'SELECT' THEN CASE WHEN fila.tabla <> 'auditoria_ministerio' THEN 'SELECT' END
+        WHEN 'SELECT' THEN CASE WHEN fila.tabla NOT IN ('auditoria_ministerio','auditoria_acciones') THEN 'SELECT' END
         WHEN 'INSERT' THEN 'INSERT (' || fila.insertar || ')'
         WHEN 'UPDATE' THEN 'UPDATE (' || coalesce(fila.actualizar, fila.bloqueo) || ')'
         WHEN 'DELETE' THEN CASE WHEN fila.tabla = 'sesion_usuario' THEN 'DELETE' END

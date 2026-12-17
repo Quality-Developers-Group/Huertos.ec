@@ -9,6 +9,17 @@
 
 **La contraseña de Supabase va únicamente en el archivo local `.env`.** El formulario del juego requiere una cuenta de la aplicación. Iniciar sesión guarda datos en la base, incluso si solo quieres mirar el mapa. Si solo recibiste acceso de lectura y debes evaluar el juego completo, solicita al equipo una URL de pruebas y una cuenta del perfil correspondiente.
 
+## Qué tecnologías intervienen en la prueba
+
+| Qué estás probando | Cómo funciona |
+|---|---|
+| Abrir el juego | Netlify entrega la web al navegador. React muestra las pantallas y actualiza lo que ves al elegir un gremio. |
+| Entrar con tu cuenta | Render aloja el servidor. Node.js lo ejecuta y Express recibe las solicitudes del juego, como el inicio de sesión. |
+| Consultar un huerto | El servidor busca los datos en PostgreSQL, la base de datos alojada en Supabase. Las imágenes del juego se cargan desde Supabase Storage. |
+| Explorar el mapa | OpenStreetMap aporta el mapa y Leaflet permite acercarlo y seleccionar los pines de los gremios. |
+
+Estas tecnologías ya están disponibles en el sitio publicado. Para la instalación local, **pnpm** descarga las dependencias y **Vite** inicia la web en tu equipo. Los pasos de instalación indican cuándo usar cada uno.
+
 ## Pruebas desde el navegador
 
 1. Abre el [juego](https://huertos-ec.netlify.app/) en una ventana privada. Inicia sesión con la cuenta asignada y recarga la página. Comprueba que la sesión sigue abierta. Si la primera entrada tarda, consulta [Acceso al sitio publicado](#acceso-al-sitio-publicado).
