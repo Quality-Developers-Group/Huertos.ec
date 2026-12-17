@@ -1,25 +1,46 @@
 # Huertos.ec V2 · Guía para testers
 
-Elige el recorrido según el acceso que recibiste. Si tienes ambos, puedes probarlos por separado.
+**[Abrir Huertos.ec en Netlify](https://huertos-ec.netlify.app/)**. Para probar la web publicada, solo necesitas Internet, un navegador actualizado y la cuenta de prueba que te entregue el equipo. Si te asignaron otra dirección de evaluación, usa esa dirección durante todo el recorrido.
 
 | Acceso recibido | Qué puedes probar | Por dónde empezar |
 |---|---|---|
-| Una URL y una cuenta de jugador o del Ministerio de Salud Pública (MSP) | Inicio de sesión, mapa y funciones de tu perfil | [Pruebas desde el navegador](#pruebas-desde-el-navegador). Solo necesitas un navegador actualizado. |
+| Una cuenta de jugador o del Ministerio de Salud Pública (MSP) | Inicio de sesión, mapa y funciones de tu perfil | [Pruebas desde el navegador](#pruebas-desde-el-navegador). No necesitas instalar nada ni configurar `.env`. |
 | Una cadena de Supabase que empieza por `postgresql://` | Arranque local, búsqueda de plantas y consulta de fichas | [Instalación local](#instalación-local). Sigue los pasos 1 a 4. |
 
 **La contraseña de Supabase va únicamente en el archivo local `.env`.** El formulario del juego requiere una cuenta de la aplicación. Iniciar sesión guarda datos en la base, incluso si solo quieres mirar el mapa. Si solo recibiste acceso de lectura y debes evaluar el juego completo, solicita al equipo una URL de pruebas y una cuenta del perfil correspondiente.
 
+## Qué tecnologías intervienen en la prueba
+
+| Qué estás probando | Cómo funciona |
+|---|---|
+| Abrir el juego | Netlify entrega la web al navegador. React muestra las pantallas y actualiza lo que ves al elegir un gremio. |
+| Entrar con tu cuenta | Render aloja el servidor. Node.js lo ejecuta y Express recibe las solicitudes del juego, como el inicio de sesión. |
+| Consultar un huerto | El servidor busca los datos en PostgreSQL, la base de datos alojada en Supabase. Las imágenes del juego se cargan desde Supabase Storage. |
+| Explorar el mapa | OpenStreetMap aporta el mapa y Leaflet permite acercarlo y seleccionar los pines de los gremios. |
+
+Estas tecnologías ya están disponibles en el sitio publicado. Para la instalación local, **pnpm** descarga las dependencias y **Vite** inicia la web en tu equipo. Los pasos de instalación indican cuándo usar cada uno.
+
 ## Pruebas desde el navegador
 
-1. Abre la URL de pruebas en una ventana privada e inicia sesión con la cuenta asignada.
+1. Abre el [juego](https://huertos-ec.netlify.app/) en una ventana privada. Inicia sesión con la cuenta asignada y recarga la página. Comprueba que la sesión sigue abierta. Si la primera entrada tarda, consulta [Acceso al sitio publicado](#acceso-al-sitio-publicado).
 2. Si eres **jugador**, usa una cuenta con gremio y huerto. En el juego pulsa **Mapa**. Si eres **supervisor del MSP**, abre **Mapa nacional** desde el panel.
 3. Selecciona un pin. Si hay varios gremios en el mismo punto, pulsa **Siguiente** y comprueba que cambian el contador y el nombre. Elige un gremio que tenga huerto y pulsa **Ver gremio**. Debes ver únicamente la pestaña **Miembros** del gremio elegido.
 4. Desde la ficha pulsa **Ver huerto**. Si hay varias zonas, cambia de zona. Abre **Gremio** y cierra la ficha. Debes seguir en la misma zona y no deben aparecer herramientas para modificar el huerto visitado.
 5. Pulsa **Regresar** para volver al mapa. Al terminar, cierra la sesión.
 
-Si tu evaluación se limita a la URL de pruebas, puedes terminar aquí. Si encontraste un problema, [registra el fallo](#cómo-reportar-un-fallo).
+Si tu evaluación se limita a la web, puedes terminar aquí. Si encontraste un problema, [registra el fallo](#cómo-reportar-un-fallo).
+
+### Acceso al sitio publicado
+
+Tras un periodo sin uso, el servidor puede tardar cerca de un minuto en responder. Para comprobar el sitio de esta guía, sigue estos pasos.
+
+1. Abre el [estado del servicio](https://huertos-ec.netlify.app/api/health). Si la primera solicitud vence, espera un minuto y vuelve a abrirla. Busca `"status":"ok"`.
+2. Abre los [datos del catálogo](https://huertos-ec.netlify.app/api/plantas). Debes ver una lista de plantas. Si ves `[]`, un error o la pantalla de inicio, indica al equipo qué apareció en ambos enlaces.
+3. Vuelve a [Huertos.ec](https://huertos-ec.netlify.app/). Si aparece una pantalla de acceso de Netlify, pide al equipo que confirme la visibilidad del sitio. El usuario del juego se introduce únicamente en la pantalla de Huertos.ec.
 
 ## Instalación local
+
+Sigue esta sección solo si te pidieron ejecutar V2 en tu equipo. El acceso de lectura permite consultar el catálogo. Para probar el inicio de sesión o visitar gremios, usa la web publicada con una cuenta de prueba.
 
 ### 1. Prepara tu equipo
 
@@ -128,6 +149,6 @@ Para detener el entorno pulsa **Ctrl+C** en cada terminal. Para volver a iniciar
 
 ## Cómo reportar un fallo
 
-Indica si usaste la URL de pruebas o la instalación local. Incluye el perfil, el navegador, los pasos para repetir el problema, qué esperabas y qué ocurrió. Si trabajaste en local, añade la salida de `node --version` y `pnpm --version`. Adjunta el código de error si aparece. Oculta contraseñas, cadenas de conexión, cookies y datos personales en las capturas.
+Indica si usaste la web publicada o la instalación local. Incluye la fecha, la hora con zona horaria, la ruta, el perfil, el navegador, los pasos para repetir el problema, qué esperabas y qué ocurrió. Si trabajaste en local, añade la salida de `node --version` y `pnpm --version`. Adjunta el código de error si aparece. Oculta contraseñas, cadenas de conexión, cookies y datos personales en las capturas.
 
 [Guía del equipo de desarrollo](README.md)
