@@ -383,13 +383,13 @@
     position: absolute;
     top: 8px;
     right: 12px;
-    bottom: 8px;
+    bottom: auto;
     left: auto;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-end;
     gap: 4px;
-    overflow-y: auto;
+    overflow: visible;
     padding: 2px;
     --boton-lateral-size: 40px;
     --boton-lateral-icono: 28px;
