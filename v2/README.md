@@ -4,7 +4,14 @@ Juego web de huertos comunitarios del Ecuador. La interfaz usa React y Vite. La 
 
 ¿Vas a evaluar la aplicación? Abre la [guía para testers](README_TESTERS.md). Incluye el recorrido con una cuenta de prueba y la instalación con un usuario de Supabase de solo lectura.
 
-[Instalación local](#instalación-local) · [Migraciones](#migraciones) · [Pruebas](#pruebas) · [Preparar una evaluación](#preparar-una-evaluación) · [Despliegue](#despliegue)
+[Instalación local](#instalación-local) · [Migraciones](#migraciones) · [Pruebas](#pruebas) · [Preparar una evaluación](#preparar-una-evaluación) · [Despliegue](#despliegue) · [Actualizar una versión](#actualizar-una-versión)
+
+| Para trabajar en… | Abre la web en… | Quién recibe las solicitudes `/api` |
+|---|---|---|
+| Desarrollo local | `http://localhost:5173` | Vite las envía a la API local en el puerto 3001. Usa una base de desarrollo. |
+| Sitio publicado | El enlace HTTPS de Netlify | Netlify las envía a Render. La API en Render se conecta a Supabase. |
+
+Si solo vas a publicar una actualización, ve a [Actualizar una versión](#actualizar-una-versión). Conserva los servicios y usuarios que ya funcionan.
 
 ## Instalación local
 
@@ -33,7 +40,7 @@ Si usas el ZIP de **Code → Download ZIP**, extráelo y abre la carpeta que con
 
 ### Configuración de desarrollo
 
-Solicita por un canal privado la conexión PostgreSQL de **desarrollo** con permisos para leer y escribir los datos del juego, las sesiones y la auditoría. Para trabajar en local utiliza una base de V2 actualizada con datos de prueba. Si falta el esquema operativo, revisa [Migraciones](#migraciones) antes de arrancar.
+Solicita por un canal privado la conexión PostgreSQL de **desarrollo** con permisos para consultar y guardar partidas, gestionar sesiones y registrar eventos de auditoría. Para trabajar en local utiliza una base de V2 actualizada con datos de prueba. Si falta el esquema operativo, revisa [Migraciones](#migraciones) antes de arrancar.
 
 En `v2/backend` duplica [.env.example](backend/.env.example) con el nombre exacto `.env`. Si ya existe, revisa su contenido sin sobrescribirlo. Activa la visualización de archivos ocultos y extensiones para evitar `.env.txt`.
 
@@ -45,7 +52,7 @@ Para hacer esa copia desde la raíz, elige el comando de tu terminal. Úsalo sol
 | CMD | `copy v2\backend\.env.example v2\backend\.env` |
 | macOS o Linux | `cp v2/backend/.env.example v2/backend/.env` |
 
-Abre `v2/backend/.env`. La plantilla ilustra la conexión de un lector. **Sustituye todo el valor de `DATABASE_URL`** por la cadena de desarrollo, en una sola línea.
+Abre `v2/backend/.env`. La plantilla ilustra la conexión de un lector. **Sustituye todo el valor de `DATABASE_URL`** por la cadena de desarrollo, en una sola línea. Si te corresponde armarla, sigue el [formato del Session pooler](#cadena-de-conexión) con el rol y el proyecto de desarrollo. El frontend funciona sin archivo `.env`.
 
 | Variable | Valor local |
 |---|---|
@@ -70,7 +77,7 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Espera el mensaje de la API en el puerto 3001 y deja esta terminal abierta. Abre [localhost:3001/api/health](http://localhost:3001/api/health). Debes ver `"status":"ok"`. Esta respuesta confirma el arranque. Comprueba también la lectura de datos cuando arranque la interfaz.
+Espera el mensaje de la API en el puerto 3001 y deja esta terminal abierta. Abre [la ruta de salud](http://localhost:3001/api/health) y comprueba que aparece `"status":"ok"`. Abre después [el catálogo de la API](http://localhost:3001/api/plantas). En la base de prueba con plantas habilitadas debes ver una lista con datos. Si falla aquí, revisa la conexión y los permisos antes de iniciar Vite.
 
 **Terminal 2 · Interfaz**
 
@@ -174,7 +181,11 @@ En desarrollo, `pnpm dev` en `v2/backend` reinicia la API cuando cambias código
 
 Ejecuta `pnpm lint` y `pnpm test` en `v2/backend` y `v2/huertos-ecuador`. En `v2/huertos-ecuador` ejecuta también `pnpm build`. Para probar la compilación con la API local activa, usa `pnpm preview --port 4173 --strictPort` y repite las [comprobaciones locales](#verificar-el-entorno) sustituyendo 5173 por 4173.
 
-Sin `CHECKLIST_TEST_DATABASE_URL` el backend omite pruebas de integración. Para reproducir CI, usa PostgreSQL 16 **local y desechable** en UTC, con un usuario que pueda crear bases. En el editor SQL de esa instancia local, ejecuta `CREATE DATABASE gr2_checklist_test;` con ese usuario si la base de prueba aún no existe. Debe estar vacía. No uses Supabase ni la base de desarrollo. Desde `v2/backend` define la variable solo en la terminal de pruebas. Sustituye `USUARIO`, `CLAVE` y el puerto por los de tu instancia local.
+Sin `CHECKLIST_TEST_DATABASE_URL` el backend omite pruebas de integración. Para reproducir CI, usa PostgreSQL 16 **local y desechable** con un usuario que pueda crear bases. No uses Supabase ni la base de desarrollo.
+
+1. Desde el editor SQL de la instancia local, crea una base vacía con `CREATE DATABASE gr2_checklist_test;` si todavía no existe.
+2. Ejecuta por separado `ALTER DATABASE gr2_checklist_test SET timezone TO 'UTC';`. Abre una conexión nueva a esa base y ejecuta `SHOW timezone;`. Debe decir `UTC`. Con otra zona, una misma fecha puede aparecer con `-05` en lugar de `+00` y fallar la prueba del checklist.
+3. Desde `v2/backend` define la variable solo en la terminal de pruebas. Sustituye `USUARIO`, `CLAVE` y el puerto por los de tu instancia local.
 
 ```powershell
 # PowerShell
@@ -204,31 +215,154 @@ Entrega la [guía para testers](README_TESTERS.md) y confirma qué recorrido deb
 - **Catálogo local.** Comprueba que el lector puede conectarse a PostgreSQL, usar el esquema `huertos` y consultar `planta` y `tipo_planta` con las políticas vigentes. Verifica que no pueda escribir ni acceder a sesiones o datos personales. Prueba la consulta del catálogo con ese lector antes de enviar la cadena completa por un canal privado.
 - **Juego y panel MSP.** Entrega la URL de una instancia aislada cuya API pueda escribir sesiones, presencia y auditoría. Proporciona cuentas de prueba según el perfil. Para comprobar el cambio de zona, prepara un gremio con un huerto de varias zonas. Para probar **Siguiente**, incluye dos gremios en el mismo punto.
 
-Para preparar la cadena del lector, usa el servidor y el puerto de [Connect → Session pooler](https://supabase.com/docs/guides/database/connecting-to-postgres) y el nombre completo del usuario lector con el identificador del proyecto. [Codifica los caracteres especiales](https://www.postgresql.org/docs/16/libpq-connect.html#LIBPQ-CONNSTRING-URIS) de la contraseña una sola vez. Por ejemplo, `a#b:c` se escribe `a%23b%3Ac`. No envíes el archivo `.env` del equipo ni claves de servicio.
+Prepara la [cadena de conexión](#cadena-de-conexión) con el rol lector. Para evaluar la web, entrega la URL de Netlify y las cuentas de prueba. Nunca envíes el archivo `.env` del equipo, la conexión de Render ni claves de servicio.
 
 ## Despliegue
 
-Publica primero en un entorno de pruebas. Usa el mismo commit en ambos servicios. Configura la plataforma para usar Node 24 y pnpm 10. Las rutas de trabajo se indican desde la raíz del repositorio.
+**[Abrir el juego en Netlify](https://huertos-ec.netlify.app/)** · [Estado de Render](https://huertos-ec.onrender.com/api/health) · [Catálogo a través de Netlify](https://huertos-ec.netlify.app/api/plantas)
 
-| Servicio | Directorio de trabajo | Instalación y compilación | Inicio o salida |
-|---|---|---|---|
-| API de Node.js | `v2/backend` | `pnpm install --frozen-lockfile` | `pnpm start`. Ruta de salud `/api/health`. |
-| Sitio estático | `v2/huertos-ecuador` | `pnpm install --frozen-lockfile --prod=false` y después `pnpm build` | Publica el contenido de `dist`. Vite se necesita durante la compilación. |
+La web se publica manualmente en Netlify. Render ejecuta la API desde GitHub. Supabase conserva la base y los archivos. Elige **Free** en cada servicio y revisa sus límites de uso antes de una evaluación. No hace falta comprar un dominio ni crear otra base en Render.
 
-1. **Prepara la base.** Revisa las [migraciones](#migraciones) pendientes y conserva el respaldo. Si actualizas desde una versión anterior a 013, coordina una ventana de mantenimiento. Prepara primero las columnas que necesita la API nueva, activa la versión que escribe `Miembro` y aplica 013 antes de reabrir el acceso.
-2. **Configura la API** en las variables privadas de la plataforma. Usa `NODE_ENV=production`, `DB_SCHEMA=huertos` y una `DATABASE_URL` de aplicación autorizada para leer y escribir los datos del juego, las sesiones y la auditoría. Usa el `PORT` que asigne la plataforma o 3001 si no lo asigna. En `FRONTEND_URL` pon el origen público exacto, por ejemplo `https://juego.example.org`, sin ruta ni barra final.
-3. **Define `SESSION_SECRET`** una sola vez por entorno. Genera el valor localmente con `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` y guárdalo en el administrador de secretos. Mantén el mismo valor entre reinicios. En producción el servidor exige este secreto y la tabla de sesiones de 012.
-4. **Revisa el almacenamiento.** V2 oculta las fotos en el juego y en el panel MSP. Para evaluar la interfaz deja vacías las claves de Storage. Si el equipo prueba la API de evidencias, configura solo en el servidor `SUPABASE_URL` con la URL HTTPS del proyecto y `SUPABASE_SERVICE_ROLE_KEY` con la clave de servicio autorizada. Sin configurar el almacenamiento, la carga devuelve 503. Usa imágenes de prueba sin datos personales. Los iconos usan direcciones públicas del proyecto que no cambian al modificar `DATABASE_URL`.
-5. **Publica la API y después el sitio con HTTPS.** El navegador pide rutas relativas. Configura en el servidor web las reglas de abajo, en ese orden. El proxy de Vite solo funciona en desarrollo y en la vista previa local.
-6. **Valida antes de abrir al público.** Comprueba `/api/health` y `/api/plantas?incluirReferencias=true` en el dominio publicado. Recarga `/catalogo-plantas` directamente. Con una cuenta de prueba entra, recarga y confirma que la sesión continúa. Prueba el mapa y cierra sesión. Si falla, conserva los registros sin secretos y vuelve a la última versión compatible. Coordina con el responsable de datos cualquier restauración antes de sobrescribir cambios.
+Para un entorno nuevo, sigue estos pasos en orden. Los enlaces de arriba son los del proyecto publicado. Si creas una copia de pruebas, usa su propia base, su propia API y su propio sitio en todos los pasos.
 
-| Orden | Solicitud | Regla del servidor web |
-|---|---|---|
-| 1 | `/api/*` | Reenvía internamente al backend conservando `/api`, la consulta, el método, el cuerpo y las cookies. Por ejemplo, `/api/health` debe llegar a `/api/health` y devolver JSON. |
-| 2 | Archivo existente | Sirve el archivo de `dist`. |
-| 3 | Cualquier otra ruta de la aplicación | Sirve `/index.html` con estado 200, sin cambiar la URL. React resuelve la pantalla. |
+[1. Supabase](#1-preparar-supabase) · [2. Render](#2-publicar-la-api-en-render) · [3. Netlify](#3-publicar-la-web-en-netlify) · [4. Verificación](#4-verificar-el-despliegue) · [Problemas de despliegue](#si-falla-el-despliegue)
 
-La API espera un proxy de confianza y usa cookies seguras en producción. El proxy debe informar del protocolo HTTPS con `X-Forwarded-Proto`. Si el inicio de sesión se pierde, comprueba HTTPS, el envío de `huertos.sid` y el acceso a `sesion_usuario`. Si la API devuelve HTML, revisa el orden de las reglas.
+### 1. Preparar Supabase
+
+1. Comprueba el proyecto, el respaldo y las [migraciones](#migraciones). La API necesita el esquema operativo `huertos` y la tabla `sesion_usuario` de la migración 012. Si actualizas desde una versión anterior a 013, coordina una ventana de mantenimiento. Activa la API que escribe el rol `Miembro` antes de aplicar 013 y reabrir el acceso.
+2. En **SQL Editor**, como administrador, comprueba si ya existe la cuenta de la API.
+
+```sql
+SELECT rolname, rolcanlogin, rolbypassrls
+FROM pg_roles WHERE rolname = 'huertos_backend';
+```
+
+Si aparece `huertos_backend` con `true` y `false`, respectivamente, conserva la cuenta y su contraseña. Si los valores son distintos, revisa el rol con el administrador. **Solo si la consulta no devuelve filas**, crea el rol en ese proyecto.
+
+```sql
+CREATE ROLE huertos_backend LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE
+  NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 10;
+ALTER ROLE huertos_backend SET search_path TO huertos, public;
+```
+
+El rol nuevo todavía no tiene contraseña. El administrador puede asignarla con el cliente [psql](https://www.postgresql.org/docs/16/app-psql.html) de PostgreSQL 16. Copia el servidor y la referencia de **Connect → Session pooler**. Sustituye `HOST_POOLER` y `PROYECTO` en la siguiente línea y ejecútala en la terminal.
+
+```sh
+psql "host=HOST_POOLER port=5432 dbname=postgres user=postgres.PROYECTO sslmode=require" -W
+```
+
+Introduce la contraseña de base de datos de `postgres` cuando la pida. Dentro de psql escribe `\password huertos_backend`, introduce dos veces una contraseña única generada por tu gestor de contraseñas y sal con `\q`. Guarda esa contraseña para Render. Así evitas dejarla en el [historial SQL](https://supabase.com/kb/troubleshooting/provisioning-credentials-without-log-exposure). Solo el administrador necesita psql para este paso.
+
+#### Permisos de la API
+
+Para la primera configuración, revisa y ejecuta [permisos_huertos_backend.sql](despliegue/permisos_huertos_backend.sql) completo en **SQL Editor** como propietario de las tablas. Es un paso administrativo independiente de las migraciones. El archivo no contiene contraseñas ni cambia los datos del juego.
+
+El script exige que las tablas necesarias tengan activa la seguridad por fila (RLS). Concede las operaciones indicadas a `huertos_backend` sobre todas las filas de esas tablas. La API comprueba qué puede hacer cada jugador. El único permiso de borrado que concede es para sesiones. **Nunca entregues esta cuenta a testers.**
+
+| Tablas configuradas | Lectura | Inserción | Actualización | Solo bloqueo | Borrado de sesiones |
+|---|---|---|---|---|---|
+| 32 | 31 | 20 | 13 | 4 | 1 |
+
+Estos son los conteos de políticas esperados para esta versión. Si el script se detiene, revisa la tabla, la política o el rol indicados. Mantén RLS activo. El script no retira permisos previos de una cuenta reutilizada.
+
+#### Cadena de conexión
+
+En Supabase abre [Connect → Session pooler](https://supabase.com/docs/guides/database/connecting-to-postgres). Copia la dirección del proyecto. En el usuario sustituye solo `postgres` por el nombre del rol. Conserva el punto, el identificador del proyecto, el servidor, el puerto `5432` y la base `/postgres`.
+
+```text
+postgresql://huertos_backend.PROYECTO:CLAVE_CODIFICADA@HOST_POOLER:5432/postgres
+```
+
+Sustituye los tres marcadores en mayúsculas. Usa la clave de **ese rol**. [Codifica los caracteres especiales](https://www.postgresql.org/docs/16/libpq-connect.html#LIBPQ-CONNSTRING-URIS) de la contraseña una sola vez dentro de la URL. Por ejemplo, `a#b:c` se escribe `a%23b%3Ac`. Una cadena ya preparada se pega tal cual. Si se divulga una clave, cámbiala y actualiza los servicios que la usen.
+
+### 2. Publicar la API en Render
+
+En [Render](https://dashboard.render.com/) elige **New → Web Service** y conecta el [repositorio de GitHub](https://github.com/Quality-Developers-Group/Huertos.ec). Elige un nombre disponible y completa estos campos del [servicio web](https://render.com/docs/web-services).
+
+| Campo | Valor |
+|---|---|
+| Branch | `main` |
+| Root Directory | `v2/backend` |
+| Language / Runtime | Node |
+| Build Command | `npx --yes pnpm@10 install --frozen-lockfile` |
+| Start Command | `node src/server.js` |
+| Instance Type | Free |
+| Health Check Path | `/api/health` |
+
+En **Environment** añade cada variable por separado, sin comillas. Render asigna `PORT` automáticamente.
+
+| Variable | Valor |
+|---|---|
+| `NODE_VERSION` | `24` |
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | Cadena completa del Session pooler para `huertos_backend`. |
+| `DB_SCHEMA` | `huertos` |
+| `SESSION_SECRET` | Secreto aleatorio propio del entorno. Genera uno con el comando de abajo y consérvalo entre reinicios. |
+| `FRONTEND_URL` | `https://huertos-ec.netlify.app` para el sitio actual. Para uno nuevo, completa este campo al recibir su URL en el paso 3. |
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Ejecuta el comando en una terminal privada. Copia solo el resultado en `SESSION_SECRET`. La interfaz de V2 oculta las fotos. Deja fuera `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` salvo que pruebes la API de evidencias. En ese caso configura ambas solo en Render con el proyecto autorizado y usa imágenes de prueba. Sin almacenamiento configurado, la carga de evidencias devuelve 503. Cambiar `DATABASE_URL` no cambia las direcciones públicas de los iconos.
+
+Pulsa **Deploy Web Service**. En **Logs** busca la conexión exitosa a PostgreSQL y el puerto de escucha. Copia la URL HTTPS que asignó Render. Abre en ella `/api/health` y después `/api/plantas`. Deben devolver `"status":"ok"` y una lista de plantas si el catálogo está cargado. Un 404 en `/` es normal. La pantalla de acceso se sirve en Netlify.
+
+### 3. Publicar la web en Netlify
+
+Usa el mismo commit que desplegó Render. Comprueba el identificador con `git rev-parse HEAD` desde la raíz. Abre [las reglas de Netlify](despliegue/_redirects) y verifica el destino de la primera línea. Para un entorno distinto, cambia en tu copia el dominio por el de su API antes de publicar. Conserva `/api/:splat` y el orden.
+
+```text
+/api/*  https://huertos-ec.onrender.com/api/:splat  200
+/*  /index.html  200
+```
+
+La primera regla envía las solicitudes de la API a Render. La segunda permite recargar las rutas de React. Vite solo proporciona su propio proxy en desarrollo y en la vista previa local.
+
+En una terminal desde la raíz, ejecuta las cuatro líneas. Repite la copia de `_redirects` después de **cada** compilación porque Vite vuelve a generar `dist`.
+
+```sh
+cd v2/huertos-ecuador
+pnpm install --frozen-lockfile --prod=false
+pnpm build
+node -e "require('node:fs').copyFileSync('../despliegue/_redirects','dist/_redirects')"
+```
+
+1. Comprueba que `dist` contiene `index.html`, `_redirects` sin extensión, `favicon.svg`, `assets/` y `huertos/`. Esta carpeta ya está lista para subir. No necesitas crear otra carpeta ni renombrarla.
+2. Inicia sesión en [Netlify Drop](https://app.netlify.com/drop) y arrastra **solo la carpeta `dist`**. No subas el repositorio ni el archivo `.env`. Este método no requiere variables de entorno en Netlify.
+3. Copia la URL de producción. En **Render → Environment**, guarda ese origen HTTPS en `FRONTEND_URL`, sin ruta ni barra final. Pulsa **Save and deploy** y espera a que la API esté activa.
+4. Comprueba el sitio con los pasos siguientes. Si necesitas acceso público y el sitio es privado, usa [Make public](https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/) y repite las comprobaciones desde una ventana privada.
+
+### 4. Verificar el despliegue
+
+Prueba estas rutas **en el dominio de Netlify**. Los enlaces corresponden al sitio actual.
+
+| Prueba | Resultado esperado |
+|---|---|
+| [Salud](https://huertos-ec.netlify.app/api/health) | JSON con `"status":"ok"`. Comprueba el reenvío y el servidor. |
+| [Datos](https://huertos-ec.netlify.app/api/plantas?incluirReferencias=true) | Lista JSON con plantas y fichas de consulta. Comprueba la lectura de la base. |
+| [Catálogo](https://huertos-ec.netlify.app/catalogo-plantas) | Al recargar la ruta se mantiene la página y puedes abrir una ficha. |
+| [Inicio](https://huertos-ec.netlify.app/) | Entra con una cuenta de prueba, recarga, abre el mapa y cierra sesión. Sigue el [recorrido del tester](README_TESTERS.md#pruebas-desde-el-navegador). |
+
+### Si falla el despliegue
+
+En **Render → Logs** selecciona el intervalo de la prueba y busca `[PostgreSQL]` junto a la petición fallida. La vista de la compilación puede terminar antes de que llegue la petición.
+
+| Síntoma | Acción |
+|---|---|
+| `28P01` al arrancar | Revisa la pareja usuario y contraseña en `DATABASE_URL`. El usuario lleva el formato `huertos_backend.PROYECTO`. |
+| Salud correcta y catálogo con 503 | Prueba la misma ruta en Render. `42501` indica permisos insuficientes. Revisa los [permisos de la API](#permisos-de-la-api) sobre el esquema, `planta` y `tipo_planta`. Con `42P01`, comprueba `DB_SCHEMA` y las migraciones. |
+| Catálogo vacío `[]` | Comprueba las plantas habilitadas y las políticas de lectura. Con RLS activo y sin una política aplicable, el rol puede ver cero filas. |
+| Netlify devuelve HTML en `/api` o 404 al recargar una pantalla | Revisa el archivo `dist/_redirects`, su orden y el dominio de Render. Vuelve a subir la carpeta corregida. |
+| Se pierde la sesión | Comprueba HTTPS, `FRONTEND_URL`, el secreto estable, la cookie `huertos.sid` y los permisos sobre `sesion_usuario`. Usa siempre la misma URL de Netlify. |
+| La primera solicitud tarda o vence | [Render Free](https://render.com/docs/free) suspende la API tras 15 minutos sin tráfico. El arranque puede tardar cerca de un minuto y el [proxy de Netlify](https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/) espera 26 segundos. Abre la ruta de salud de Render, espera el JSON y vuelve a probar el catálogo. |
+
+### Actualizar una versión
+
+1. Registra el commit y los despliegues actuales. Revisa si hay migraciones pendientes y haz las [pruebas](#pruebas). Mantén una copia de la versión anterior.
+2. Comprueba qué commit publicó Render desde `main`. Si el despliegue automático está desactivado, usa **Manual Deploy → Deploy latest commit**. Verifica las dos rutas de la API.
+3. [Compila la web y copia las reglas](#3-publicar-la-web-en-netlify) con esa misma revisión. En el **proyecto existente** de Netlify, abre **Deploys** y arrastra el nuevo `dist` a la zona de [despliegue manual](https://docs.netlify.com/manage/projects/add-new-project/). Actualizar GitHub por sí solo no cambia esta web.
+4. [Verifica el despliegue](#4-verificar-el-despliegue) y registra el resultado. Si algo falla, recupera las versiones compatibles de la web y la API. Revertir el código no revierte los datos. Coordina cualquier restauración con quien administra Supabase.
 
 ## Contribuir a V2
 
