@@ -47,8 +47,8 @@ function SeleccionGremioContenido({ usuario }) {
             destino="/"
             />
             <main className={styles.contenido}>
-                {error && <p role="alert">{error}</p>}
-                {usuario?.gremioId && !huertoActivo && <p role="status">Tu gremio aún no tiene un huerto configurado.</p>}
+                {error && <p className={styles.aviso} role="alert">{error}</p>}
+                {usuario?.gremioId && !huertoActivo && <p className={styles.aviso} role="status">Tu gremio aún no tiene un huerto configurado.</p>}
                 <Tarjeta ancho={600} aria-labelledby="Selección">
                     <h1 className={styles.titulo}>Selecciona una Opción</h1>
                     <div className={styles.botones}>

@@ -111,14 +111,15 @@ function Gremio() {
     try {
       const usuario = JSON.parse(localStorage.getItem('usuario_actual'))
       const gremioActivo = JSON.parse(localStorage.getItem('gremio_activo'))
-      return { usuario, gremioId: gremioActivo?.id ?? usuario?.gremioId ?? null }
+      const huertoId = localStorage.getItem('huerto_activo_id')
+      return { usuario, gremioId: gremioActivo?.id ?? usuario?.gremioId ?? null, huertoId }
     } catch {
-      return { usuario: null, gremioId: null }
+      return { usuario: null, gremioId: null, huertoId: null }
     }
   })
   if (!sesion.usuario) return <Navigate to="/" replace />
   if (sesion.usuario.rol === 'ministerio') return <ErrorRuta prohibido />
-  if (!sesion.gremioId) return <Navigate to="/seleccion-gremio" replace />
+  if (!sesion.gremioId || !sesion.huertoId) return <Navigate to="/seleccion-gremio" replace />
   return <GremioContenido />
 }
 
