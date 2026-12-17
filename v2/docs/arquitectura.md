@@ -169,6 +169,6 @@ Huertos.ec V2 diferencia dos actores principales: **Jugador** y **Supervisor MSP
 
 ---
 
-## Declaración de apoyo con IA (Issue #51)
+## Apoyo con IA
 
 Se utilizó **Antigravity** para contrastar el esquema base (`01_esquema.sql`), las migraciones de V2 (`001`–`006` y `008`–`012`) y las rutas en `v2/backend/src/routes/`, actualizar los diagramas PlantUML (`mer_conceptual.puml`, `arquitectura_capas.puml`, `despliegue.puml`) y redactar esta actualización de `v2/docs/arquitectura.md`. La verificación de alcance V2 y consistencia con los wireframes (`#50`) corresponde a `2005Kamt`.

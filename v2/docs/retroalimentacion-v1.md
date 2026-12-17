@@ -1,9 +1,20 @@
 # Referencia de retroalimentación V1
 
-Fuente: Retroalimentacion general version1.pdf, ISWD652 Calidad de Software, período 2026B, páginas 1–2. Revisado el 8 de diciembre de 2026.
+Resumen de las observaciones recibidas sobre la versión 1.0 (*ISWD652 Calidad de Software*, período 2026B) y cómo orientaron la segunda entrega.
 
-Por indicación de Óscar, el alcance y las prioridades operativas siguen el plan_gestion_calidad_v2.pdf de Emilio. Esta reorganización no añade funcionalidades, cambia asignaciones ni modifica sus fechas y puntos de control.
+## Aspectos funcionales señalados
 
-La retroalimentación menciona mapa, huerto virtual, rankings, saberes ancestrales, usos medicinales, actividades con evidencias, gamificación, validación MSP, foro moderado, catálogo, bodega, consentimientos y fuentes. En calidad enfatiza interacción, fiabilidad, seguridad, mantenibilidad y flexibilidad. Se conserva como referencia para el analista; el equipo concilia cualquier diferencia con la profesora antes de modificar el alcance aprobado.
+- Ampliar la experiencia del huerto virtual con mapa nacional, rankings, saberes ancestrales, usos medicinales, gamificación y validación institucional (MSP).
+- Fortalecer el catálogo de plantas, el manejo de fuentes y consentimientos, y la trazabilidad de actividades.
 
-La estructura acordada ahora usa v2/backend/ y v2/huertos-ecuador/ para código y v2/docs/ para documentos. La revisión por PR y los criterios de terminado del plan de Emilio se mantienen.
+## Atributos de calidad priorizados
+
+- **Interacción y usabilidad:** Flujos claros en catálogo, selección de plantas, mapa y panel del huerto en escritorio y móvil.
+- **Fiabilidad y seguridad:** Sesiones persistentes, control de acceso por roles, auditoría de operaciones críticas y manejo seguro de errores.
+- **Mantenibilidad y flexibilidad:** Separación modular entre frontend y backend, análisis estático (ESLint + SonarCloud) y pruebas automatizadas.
+
+## Aplicación en V2
+
+- El código y la documentación de la segunda entrega se mantienen en `v2/backend/`, `v2/huertos-ecuador/` y `v2/docs/`, preservando `v1.0` intacta.
+- El alcance operativo y los criterios de terminado siguen el plan de gestión V2 y los tableros de Issues y PRs contra `main`.
+- **Pruebas de V2:** [Huertos.ec V2](https://huertos-ec.netlify.app/) · [Guía para testers (`v2/README_TESTERS.md`)](https://github.com/Quality-Developers-Group/Huertos.ec/blob/main/v2/README_TESTERS.md) · [Casos de prueba y evidencias](casos_prueba.md)

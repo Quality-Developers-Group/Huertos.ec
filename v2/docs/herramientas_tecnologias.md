@@ -1,7 +1,7 @@
 # Listado de Herramientas y Tecnologías de Desarrollo
 
 **Estudiantes:** Aguirre Mateo, Camino Emilio, Jibaja Velky, Mosquera Karen, Oviedo Jorge, Tamayo Oscar<br>
-**Actualización V2:** 16-12-2026
+**Actualización V2:** 17-12-2026
 
 A continuación se describen las herramientas, lenguajes y tecnologías utilizadas durante el desarrollo del proyecto **Huertos.ec** y el motivo por el cual se empleó cada una.
 
@@ -65,10 +65,13 @@ Herramientas de apoyo utilizadas durante la programación y depuración del sist
 
 ## 6. Documentación y Despliegue
 
-Herramientas utilizadas para generar y publicar la documentación del proyecto:
+Herramientas y plataformas utilizadas para desplegar la aplicación en producción, alojar sus recursos y publicar la documentación del proyecto:
 
-- **MkDocs (Material for MkDocs):** Se utilizó para construir el sitio web de documentación a partir de archivos Markdown, organizando las historias de usuario, la arquitectura, las herramientas y los casos de prueba.
-- **GitHub Actions:** Se utilizó para automatizar la compilación y publicación de la página de documentación cada vez que se suben cambios al repositorio.
+- **Netlify (Netlify Drop y reglas `_redirects`):** Plataforma utilizada para publicar el frontend compilado con Vite ([huertos-ecuador](https://huertos-ec.netlify.app/)), sirviendo la carpeta `dist/`, manteniendo la navegación SPA de React Router (`/* /index.html 200`) y reenviando las peticiones `/api/*` hacia el servidor en Render.
+- **Render (Web Service):** Servicio en la nube donde se despliega el backend Node.js/Express ([huertos-ec.onrender.com](https://huertos-ec.onrender.com/api/health)) con Node 24 y configuración de variables de entorno (`DATABASE_URL`, `DB_SCHEMA`, `SESSION_SECRET`, `FRONTEND_URL`).
+- **Supabase (PostgreSQL con Session Pooler y Supabase Storage):** Infraestructura en la nube utilizada en producción para alojar la base de datos relacional PostgreSQL (conectada desde Render mediante Session Pooler) y el almacenamiento público de imágenes e íconos en el bucket `huertos-assets`.
+- **MkDocs (Material for MkDocs):** Se utilizó para construir el sitio web de documentación a partir de los archivos Markdown de `v2/docs/`, organizando las historias de usuario, la arquitectura, las herramientas y los casos de prueba.
+- **GitHub Actions y GitHub Pages:** Se utilizaron para automatizar los controles de calidad en integración continua (`ci.yml`) y la compilación y publicación de la documentación (`docs.yml`) al subir cambios al repositorio.
 
 ## 7. Gestión y aseguramiento de calidad en V2
 
