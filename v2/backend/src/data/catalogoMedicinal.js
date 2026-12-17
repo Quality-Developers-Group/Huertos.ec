@@ -31,6 +31,25 @@ const precaucionesPorEspecie = new Map([
 const texto = (valor) => typeof valor === 'string' && valor.trim() ? valor.trim() : null
 const lista = (valor) => Array.isArray(valor) ? valor.map(texto).filter(Boolean) : []
 
+function precaucionesVerificadasList(especie, extras) {
+  const resultado = []
+  const vistos = new Set()
+  const agregar = (item) => {
+    const t = texto(item?.texto)
+    const f = texto(item?.fuente)
+    const u = texto(item?.url)
+    if (!t || !f || !u || vistos.has(t)) return
+    vistos.add(t)
+    resultado.push({ texto: t, fuente: f, url: u })
+  }
+  const base = precaucionesPorEspecie.get(especie)
+  if (base) agregar(base)
+  if (Array.isArray(extras)) {
+    for (const item of extras) agregar(item)
+  }
+  return resultado
+}
+
 function usoMedicinalResponse(planta) {
   const uso = planta.uso_medicinal
   const fuente = texto(uso?.fuente)
@@ -40,15 +59,18 @@ function usoMedicinalResponse(planta) {
   const especie = texto(planta.nombre_cientifico)?.toLowerCase()
   const clave = `${nombre}|${especie}`
   const preparacion = preparacionesMsp[clave]
-  const precaucion = precaucionesPorEspecie.get(especie)
+
+  const partesJson = lista(uso.partesUsadas)
+  const formasJson = lista(uso.formasPreparacion)
+  const indicacionesJson = lista(uso.indicacionesEstructuradas)
 
   return {
     usos: lista(uso.usos),
-    indicaciones: preparacion?.indicaciones ?? [],
-    partesUsadas: preparacion?.partes ?? [],
-    formasPreparacion: preparacion?.formas ?? [],
+    indicaciones: indicacionesJson.length ? indicacionesJson : (preparacion?.indicaciones ?? []),
+    partesUsadas: partesJson.length ? partesJson : (preparacion?.partes ?? []),
+    formasPreparacion: formasJson.length ? formasJson : (preparacion?.formas ?? []),
     contraindicaciones: lista(uso.contraindicaciones),
-    precaucionesVerificadas: precaucion ? [precaucion] : [],
+    precaucionesVerificadas: precaucionesVerificadasList(especie, uso.precaucionesVerificadas),
     cualidadAndina: texto(uso.cualidadAndina),
     fuente,
     aviso: texto(uso.aviso) ?? AVISO_MSP,
