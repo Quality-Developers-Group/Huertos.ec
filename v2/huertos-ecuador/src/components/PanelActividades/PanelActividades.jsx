@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { cultivosDelChecklist } from '../../data/cultivosChecklist'
-import { EvidenciasHuerto } from '../Evidencias/Evidencias'
+// HU-014/015 (Backlog V3): ocultado temporalmente para la entrega V2
+// import { EvidenciasHuerto } from '../Evidencias/Evidencias'
 import { SaberesHuerto } from '../SaberesAncestrales/SaberesAncestrales'
 import styles from './PanelActividades.module.css'
 
@@ -89,9 +90,11 @@ export default function PanelActividades({checklist,huertoId,ejecutar,conClave,o
       <button aria-pressed={vista==='recordatorios'} onClick={()=>setVista('recordatorios')}>Recordatorios</button>
       <button aria-pressed={vista==='tareas'} onClick={()=>setVista('tareas')}>Actividades</button>
       {huertoId&&<button aria-pressed={vista==='saberes'} onClick={()=>setVista('saberes')}>Saberes ancestrales</button>}
-      {huertoId&&<button aria-pressed={vista==='fotos'} onClick={()=>setVista('fotos')}>Fotos</button>}
+      {/* HU-014/015 (Backlog V3): ocultado temporalmente para la entrega V2
+      {huertoId&&<button aria-pressed={vista==='fotos'} onClick={()=>setVista('fotos')}>Fotos</button>} */}
     </nav>
-    {vista==='fotos' && <EvidenciasHuerto key={huertoId} huertoId={huertoId} />}
+    {/* HU-014/015 (Backlog V3): ocultado temporalmente para la entrega V2
+    {vista==='fotos' && <EvidenciasHuerto key={huertoId} huertoId={huertoId} />} */}
     {vista==='saberes' && <SaberesHuerto key={huertoId} huertoId={huertoId} />}
     {vista!=='fotos' && vista!=='saberes' && <>
     <label>Sección del huerto<select value={seccionId} onChange={e=>setSeccionId(e.target.value)} disabled={ocupado}>
