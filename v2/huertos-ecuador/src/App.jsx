@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
+import ErrorRuta from './pages/ErrorRuta'
 import { usePresencia } from './hooks/usePresencia'
 
 const Login = lazy(() => import('./pages/Login'))
@@ -28,6 +29,7 @@ function App() {
           <Route path="/msp" element={<Ministerio />} />
           <Route path="/mapa" element={<Mapa />} />
           <Route path="/foro" element={<Navigate to="/juego" replace />} />
+          <Route path="*" element={<ErrorRuta />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

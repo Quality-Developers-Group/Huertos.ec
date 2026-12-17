@@ -16,7 +16,7 @@ function leerCacheHuerto(id) {
 export function useHuerto(huertoIdProp) {
   const id = huertoIdProp || localStorage.getItem('huerto_activo_id')
   const cacheInicial = useMemo(() => leerCacheHuerto(id), [id])
-  const { data, cargando, error, recargar } = useApiData(id ? `/api/huertos/${id}` : null)
+  const { data, cargando, error, status, recargar } = useApiData(id ? `/api/huertos/${id}` : null)
 
   useEffect(() => {
     if (!id || !data || typeof sessionStorage === 'undefined') return
@@ -28,5 +28,5 @@ export function useHuerto(huertoIdProp) {
   }, [id, data])
 
   const huerto = data ?? cacheInicial
-  return { huerto, cargando: cargando && !huerto, error: huerto ? '' : error, recargar }
+  return { huerto, cargando: cargando && !huerto, error: huerto ? '' : error, prohibido: status === 403, recargar }
 }

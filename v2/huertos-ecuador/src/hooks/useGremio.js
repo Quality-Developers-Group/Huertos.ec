@@ -20,6 +20,7 @@ export function useGremio() {
   const [gremio, setGremio] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
+  const [prohibido, setProhibido] = useState(false)
   const [intento, setIntento] = useState(0)
 
   useEffect(() => {
@@ -34,10 +35,22 @@ export function useGremio() {
       }, refreshIntervalMs)
     }
     async function cargar() {
+      let detenido = false
       try {
         if (!id) throw new Error('Selecciona un gremio para ver sus miembros.')
         const res = await authenticatedFetch(`/api/gremios/${id}`, { signal: controlador.signal })
-        if (res.status === 401) return
+        if (res.status === 401) {
+          detenido = true
+          return
+        }
+        if (res.status === 403) {
+          detenido = true
+          if (!controlador.signal.aborted) {
+            setProhibido(true)
+            setError('')
+          }
+          return
+        }
         const datos = await res.json()
         if (!res.ok) throw new Error(datos.error || 'No se pudo consultar el gremio.')
         if (controlador.signal.aborted) return
@@ -52,7 +65,7 @@ export function useGremio() {
       } finally {
         if (!controlador.signal.aborted) {
           setCargando(false)
-          programar()
+          if (!detenido) programar()
         }
       }
     }
@@ -76,5 +89,5 @@ export function useGremio() {
     setGremio((prev) => prev ? { ...prev, ...result } : prev)
   }
 
-  return { gremio, cargando, error, reintentar: () => setIntento((n) => n + 1), guardarPerfil }
+  return { gremio, cargando, error, prohibido, reintentar: () => setIntento((n) => n + 1), guardarPerfil }
 }

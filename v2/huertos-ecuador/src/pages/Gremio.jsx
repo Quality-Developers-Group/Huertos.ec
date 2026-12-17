@@ -1,18 +1,19 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { useGremio } from '../hooks/useGremio'
 import Header from '../components/Header/Header'
 import Button from '../components/Button/Button'
 import ModalInvitar from '../components/ModalInvitar/ModalInvitar'
 import PanelGremio from '../components/DatosGremio/PanelGremio'
+import ErrorRuta from './ErrorRuta'
 import styles from './css/Gremio.module.css'
 
 const MAX_DESCRIPCION = 120
 const MAX_ANUNCIO = 160
 
-function Gremio() {
+function GremioContenido() {
   const navigate = useNavigate()
-  const { gremio, cargando, error, reintentar, guardarPerfil } = useGremio()
+  const { gremio, cargando, error, prohibido, reintentar, guardarPerfil } = useGremio()
   const [editando, setEditando] = useState(false)
   const [borrador, setBorrador] = useState({ descripcion: '', anuncios: '' })
   const [guardando, setGuardando] = useState(false)
@@ -41,6 +42,8 @@ function Gremio() {
     } catch (err) { setErrorGuardado(err.message) }
     finally { setGuardando(false) }
   }
+
+  if (prohibido) return <ErrorRuta prohibido />
 
   return (
     <div className="pagina">
@@ -101,6 +104,22 @@ function Gremio() {
       </main>
     </div>
   )
+}
+
+function Gremio() {
+  const [sesion] = useState(() => {
+    try {
+      const usuario = JSON.parse(localStorage.getItem('usuario_actual'))
+      const gremioActivo = JSON.parse(localStorage.getItem('gremio_activo'))
+      return { usuario, gremioId: gremioActivo?.id ?? usuario?.gremioId ?? null }
+    } catch {
+      return { usuario: null, gremioId: null }
+    }
+  })
+  if (!sesion.usuario) return <Navigate to="/" replace />
+  if (sesion.usuario.rol === 'ministerio') return <ErrorRuta prohibido />
+  if (!sesion.gremioId) return <Navigate to="/seleccion-gremio" replace />
+  return <GremioContenido />
 }
 
 export default Gremio

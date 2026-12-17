@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import Header from '../components/Header/Header'
 import Button from '../components/Button/Button'
 import Tarjeta from '../components/Tarjeta/Tarjeta'
 import ModalUnirse from "../components/ModalUnirse/ModalUnirse"
+import ErrorRuta from './ErrorRuta'
 import videoFondo from "../assets/video-fondo.mp4"
 import styles from './css/SeleccionGremio.module.css'
 
-function SeleccionGremio() {
+function SeleccionGremioContenido({ usuario }) {
     const navigate = useNavigate()
     const [error, setError] = useState('')
-    const [usuario] = useState(() => { try { return JSON.parse(localStorage.getItem('usuario_actual')) } catch { return null } })
     const huertoActivo = localStorage.getItem('huerto_activo_id')
     useEffect(() => {
         if (usuario?.gremioId && huertoActivo) {
@@ -62,6 +62,15 @@ function SeleccionGremio() {
         </div>
 
     )
+}
+
+function SeleccionGremio() {
+    const [usuario] = useState(() => {
+        try { return JSON.parse(localStorage.getItem('usuario_actual')) } catch { return null }
+    })
+    if (!usuario) return <Navigate to="/" replace />
+    if (usuario.rol === 'ministerio') return <ErrorRuta prohibido />
+    return <SeleccionGremioContenido usuario={usuario} />
 }
 
 export default SeleccionGremio

@@ -1,7 +1,7 @@
 import IconoHerramienta from './IconoHerramienta'
 import styles from './BotonLateral.module.css'
 
-function BotonLateral({ boton, onSeleccionar, tooltipArriba = false, tooltipMovil = '', activo }) {
+function BotonLateral({ boton, onSeleccionar, tooltipArriba = false, tooltipArribaIzquierda = false, tooltipMovil = '', activo }) {
   const { clave, etiqueta, descripcion, emoji, icono, nombre, cantidad, pulsar } = boton
   const idTooltip = `tooltip-${clave}`
   const claseMovil = tooltipMovil && styles[tooltipMovil] ? styles[tooltipMovil] : ''
@@ -25,7 +25,7 @@ function BotonLateral({ boton, onSeleccionar, tooltipArriba = false, tooltipMovi
       <span
         id={idTooltip}
         role="tooltip"
-        className={`${styles.tooltip} ${tooltipArriba ? styles.arriba : ''} ${claseMovil}`}
+        className={`${styles.tooltip} ${tooltipArriba ? styles.arriba : ''} ${tooltipArribaIzquierda ? styles.arribaIzquierda : ''} ${claseMovil}`}
       >
         {descripcion}
       </span>

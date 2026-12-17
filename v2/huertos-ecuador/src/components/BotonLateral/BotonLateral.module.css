@@ -100,7 +100,8 @@
 }
 
 /* Botones de abajo: el globo sube y la cola apunta hacia abajo */
-.tooltip.arriba {
+.tooltip.arriba,
+.tooltip.arribaIzquierda {
   top: auto;
   right: 0;
   bottom: calc(100% - 4px);
@@ -108,7 +109,14 @@
   transform-origin: bottom right;
 }
 
-.tooltip.arriba::after {
+.tooltip.arribaIzquierda {
+  right: auto;
+  left: 0;
+  transform-origin: bottom left;
+}
+
+.tooltip.arriba::after,
+.tooltip.arribaIzquierda::after {
   top: auto;
   right: 24px;
   bottom: -9px;
@@ -116,6 +124,11 @@
   border-right: 3px solid var(--madera-oscura);
   border-bottom: 3px solid var(--madera-oscura);
   transform: rotate(45deg);
+}
+
+.tooltip.arribaIzquierda::after {
+  right: auto;
+  left: 24px;
 }
 
 .contenedor:hover,
@@ -130,7 +143,9 @@
 }
 
 .contenedor:hover .tooltip.arriba,
-.contenedor:focus-within .tooltip.arriba {
+.contenedor:focus-within .tooltip.arriba,
+.contenedor:hover .tooltip.arribaIzquierda,
+.contenedor:focus-within .tooltip.arribaIzquierda {
   transform: scale(1);
 }
 
